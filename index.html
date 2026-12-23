@@ -1,502 +1,729 @@
 <!DOCTYPE html>
-
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#182126" name="theme-color"/>
-<meta content="dark light" name="color-scheme"/>
-<meta content="rainbow鱼，浙江大学博士在读。探索物理 AI、工程智能体与科学可视化。" name="description"/>
-<meta content="rainbow鱼 · 浙江大学博士在读" property="og:title"/>
-<meta content="把好奇心，做成看得见的作品。" property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://rainbowyuyu.github.io/rainbowyuyu/assets/profile/studio/hero-light.jpg" property="og:image"/>
-<title>
-   rainbow鱼 · 浙江大学博士在读 | Research. Build. Create.
-  </title>
-<link href="assets/profile/rainbow-logo.svg" rel="icon" type="image/svg+xml"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#151d23"/>
+<meta name="color-scheme" content="dark light"/>
+<meta name="description" content="rainbow鱼，浙江大学博士在读。探索物理 AI、工程智能体与科学可视化。"/>
+<meta property="og:title" content="rainbow鱼 · 浙江大学博士在读"/>
+<meta property="og:description" content="让 AI 理解物理，让知识看得见。探索物理 AI、工程智能体与科学可视化。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://rainbowyuyu.github.io/rainbowyuyu/assets/profile/studio/hero-light.jpg"/>
+<title>rainbow鱼 · 浙江大学博士在读 | Research. Build. Create.</title>
+<link rel="icon" href="assets/profile/rainbow-logo.svg" type="image/svg+xml"/>
 <script>
-/* Resolve an explicit v2 choice before paint; older test values stay untouched. */
+/* Resolve explicit v2 theme preference before first paint to prevent theme flash. */
 (() => {
   let saved; try { saved = localStorage.getItem('rainbow-theme-v2'); } catch {}
   const preference = ['system', 'light', 'dark'].includes(saved) ? saved : 'system';
   const theme = preference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
   document.documentElement.dataset.themePreference = preference;
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#182126' : '#faf8f2';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = theme === 'dark' ? '#151d23' : '#faf6eb';
 })();
 </script>
-<link href="styles.css?v=icons-v8" rel="stylesheet"/>
-<script defer="" src="script.js?v=icons-v8-phd-student">
-</script>
+<link rel="stylesheet" href="styles.css?v=flow-v2"/>
+<script defer src="script.js?v=flow-v2"></script>
 </head>
 <body>
-<div aria-hidden="true" class="scroll-progress">
-</div>
-<a class="skip-link" href="#main">
-<span data-en="Skip to main content" data-zh="跳转主要内容">
-    跳转主要内容
-   </span>
-</a>
-<header class="site-header">
-<div class="header-inner wrap">
-<a aria-label="rainbow鱼" class="brand" href="#top">
-<img alt="" height="34" src="assets/profile/rainbow-logo.svg" width="34"/>
-<span>rainbow<span class="brand-fish">鱼</span></span>
-</a>
-<nav aria-label="主导航" class="site-nav" data-label-en="Main navigation" data-label-zh="主导航"><a href="#projects"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="38" src="assets/components/icons/compass.webp" width="38"/><span data-en="Projects" data-zh="作品">作品</span></a><a href="#toolbox"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="38" src="assets/components/icons/toolbox.webp" width="38"/><span data-en="Toolkit" data-zh="技能">技能</span></a><a href="#activity"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="38" src="assets/components/icons/activity.webp" width="38"/><span data-en="Activity" data-zh="日常">日常</span></a><a href="#about"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="38" src="assets/components/icons/notebook.webp" width="38"/><span data-en="About" data-zh="关于">关于</span></a></nav>
-<div class="header-actions">
-<button aria-label="快捷导航" class="icon-button search-trigger" data-label-en="Quick navigation" data-label-zh="快捷导航" hidden="" type="button">
-<img alt="" aria-hidden="true" class="control-icon" decoding="async" height="30" src="assets/components/icons/search.webp" width="30"/>
-<kbd>
-       ⌘ K
-      </kbd>
-</button>
-<div class="theme-control">
-<button aria-controls="theme-menu" aria-expanded="false" aria-haspopup="menu" aria-label="外观：跟随系统" class="icon-button" hidden="" id="theme-toggle" type="button">
-<img alt="" aria-hidden="true" class="control-icon theme-system" decoding="async" height="30" src="assets/components/icons/system.webp" width="30"/>
-<img alt="" aria-hidden="true" class="control-icon theme-sun" decoding="async" height="30" src="assets/components/icons/sun.webp" width="30"/>
-<img alt="" aria-hidden="true" class="control-icon theme-moon" decoding="async" height="30" src="assets/components/icons/moon.webp" width="30"/>
-</button>
-<div aria-label="外观" class="theme-menu" data-label-en="Appearance" data-label-zh="外观" hidden="" id="theme-menu" role="menu">
-<p class="theme-menu-heading" role="presentation"><span data-en="Appearance" data-zh="外观">外观</span><span id="theme-resolved">当前浅色</span></p>
-<button aria-checked="true" class="theme-option" data-theme-choice="system" role="menuitemradio" tabindex="-1" type="button">
-<img alt="" aria-hidden="true" class="control-icon" decoding="async" height="30" src="assets/components/icons/system.webp" width="30"/>
-<span data-en="System" data-zh="跟随系统">跟随系统</span><img alt="" aria-hidden="true" class="theme-check control-icon" decoding="async" height="24" src="assets/components/icons/check.webp" width="24"/>
-</button>
-<button aria-checked="false" class="theme-option" data-theme-choice="light" role="menuitemradio" tabindex="-1" type="button">
-<img alt="" aria-hidden="true" class="control-icon" decoding="async" height="30" src="assets/components/icons/sun.webp" width="30"/>
-<span data-en="Light" data-zh="浅色">浅色</span><img alt="" aria-hidden="true" class="theme-check control-icon" decoding="async" height="24" src="assets/components/icons/check.webp" width="24"/>
-</button>
-<button aria-checked="false" class="theme-option" data-theme-choice="dark" role="menuitemradio" tabindex="-1" type="button">
-<img alt="" aria-hidden="true" class="control-icon" decoding="async" height="30" src="assets/components/icons/moon.webp" width="30"/>
-<span data-en="Dark" data-zh="深色">深色</span><img alt="" aria-hidden="true" class="theme-check control-icon" decoding="async" height="24" src="assets/components/icons/check.webp" width="24"/>
-</button>
-</div>
-</div>
-<button aria-label="Switch to English" class="icon-button language-button" hidden="" id="language-toggle" type="button">
-      EN
-     </button>
-</div>
-</div>
+<div aria-hidden="true" class="paper-grain"></div>
+<div aria-hidden="true" class="scroll-progress"></div>
+<a class="skip-link" href="#main"><span data-en="Skip to main content" data-zh="跳转主要内容">跳转主要内容</span></a>
+
+<header class="site-header" id="site-header">
+  <div class="header-inner wrap">
+    <a aria-label="rainbow鱼" class="brand" href="#top">
+      <img alt="" height="36" src="assets/profile/rainbow-logo.svg" width="32"/>
+      <span>rainbow<span class="brand-fish">鱼</span></span>
+    </a>
+    <nav aria-label="主导航" class="site-nav" data-label-en="Main navigation" data-label-zh="主导航">
+      <a href="#projects"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="32" src="assets/components/icons/compass.webp" width="32"/><span data-en="Projects" data-zh="作品">作品</span></a>
+      <a href="#toolbox"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="32" src="assets/components/icons/toolbox.webp" width="32"/><span data-en="Toolkit" data-zh="技能">技能</span></a>
+      <a href="#activity"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="32" src="assets/components/icons/activity.webp" width="32"/><span data-en="Activity" data-zh="日常">日常</span></a>
+      <a href="#about"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="32" src="assets/components/icons/notebook.webp" width="32"/><span data-en="About" data-zh="关于">关于</span></a>
+    </nav>
+    <div class="header-actions">
+      <button aria-label="快捷导航" class="icon-button search-trigger" data-label-en="Quick navigation" data-label-zh="快捷导航" hidden type="button">
+        <img alt="" aria-hidden="true" class="control-icon" decoding="async" height="24" src="assets/components/icons/search.webp" width="24"/>
+        <kbd>⌘K</kbd>
+      </button>
+      <div class="theme-control">
+        <button aria-controls="theme-menu" aria-expanded="false" aria-haspopup="menu" aria-label="外观：跟随系统" class="icon-button" hidden id="theme-toggle" type="button">
+          <img alt="" aria-hidden="true" class="control-icon theme-system" decoding="async" height="24" src="assets/components/icons/system.webp" width="24"/>
+          <img alt="" aria-hidden="true" class="control-icon theme-sun" decoding="async" height="24" src="assets/components/icons/sun.webp" width="24"/>
+          <img alt="" aria-hidden="true" class="control-icon theme-moon" decoding="async" height="24" src="assets/components/icons/moon.webp" width="24"/>
+        </button>
+        <div aria-label="外观" class="theme-menu" data-label-en="Appearance" data-label-zh="外观" hidden id="theme-menu" role="menu">
+          <p class="theme-menu-heading" role="presentation"><span data-en="Appearance" data-zh="外观">外观</span><span id="theme-resolved">当前浅色</span></p>
+          <button aria-checked="true" class="theme-option" data-theme-choice="system" role="menuitemradio" tabindex="-1" type="button">
+            <img alt="" aria-hidden="true" class="control-icon" decoding="async" height="24" src="assets/components/icons/system.webp" width="24"/>
+            <span data-en="System" data-zh="跟随系统">跟随系统</span>
+            <img alt="" aria-hidden="true" class="theme-check control-icon" decoding="async" height="20" src="assets/components/icons/check.webp" width="20"/>
+          </button>
+          <button aria-checked="false" class="theme-option" data-theme-choice="light" role="menuitemradio" tabindex="-1" type="button">
+            <img alt="" aria-hidden="true" class="control-icon" decoding="async" height="24" src="assets/components/icons/sun.webp" width="24"/>
+            <span data-en="Light" data-zh="浅色">浅色</span>
+            <img alt="" aria-hidden="true" class="theme-check control-icon" decoding="async" height="20" src="assets/components/icons/check.webp" width="20"/>
+          </button>
+          <button aria-checked="false" class="theme-option" data-theme-choice="dark" role="menuitemradio" tabindex="-1" type="button">
+            <img alt="" aria-hidden="true" class="control-icon" decoding="async" height="24" src="assets/components/icons/moon.webp" width="24"/>
+            <span data-en="Dark" data-zh="深色">深色</span>
+            <img alt="" aria-hidden="true" class="theme-check control-icon" decoding="async" height="20" src="assets/components/icons/check.webp" width="20"/>
+          </button>
+        </div>
+      </div>
+      <button aria-label="Switch to English" class="icon-button language-button" hidden id="language-toggle" type="button">EN</button>
+    </div>
+  </div>
 </header>
-<main id="main"><section aria-labelledby="hero-title" class="hero" id="top">
-<div class="hero-content wrap">
-<div class="hero-topline">
-<p class="university-badge">
-<span class="status-dot">
-</span>
-<span>
-        ZJU
-       </span>
-<span data-en="PhD student at Zhejiang University" data-zh="浙江大学博士在读">
-        浙江大学博士在读
-       </span>
-</p>
-</div><div class="studio-hero"><div class="studio-copy"><div class="hero-heading">
-<h1 aria-label="rainbow鱼" id="hero-title">rainbow<span class="hero-fish">鱼</span><span class="title-dot">.</span></h1>
-</div><div class="hero-story">
-<h2>
-<span data-en="AI meets physics." data-zh="让 AI 理解物理，">
-         让 AI 理解物理，
-        </span>
-<br/>
-<span data-en="Ideas you can see." data-zh="让知识看得见。">
-         让知识看得见。
-        </span>
-</h2>
-<p>
-<span data-en="Exploring physical worlds. Building engineering agents. Turning curiosity into code, visuals and stories in motion." data-zh="探索物理世界，构建工程智能体。用代码、图像与动态叙事，把好奇心变成作品。">
-         探索物理世界，构建工程智能体。用代码、图像与动态叙事，把好奇心变成作品。
-        </span>
-</p>
-<div class="hero-actions">
-<a class="button button-primary painted-action" href="#projects"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/compass.webp" width="60"/>
-<span data-en="Explore my work" data-zh="探索我的作品">
-          探索我的作品
-         </span>
-</a>
-<a class="button button-glass painted-action" href="https://github.com/rainbowyuyu" rel="noopener noreferrer" target="_blank"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/github.webp" width="60"/>
-<span data-en="GitHub" data-zh="GitHub">
-          GitHub
-         </span>
-</a>
-</div>
-</div></div><figure class="studio-scene">
-<picture><source data-theme-source="" media="(prefers-color-scheme: dark)" srcset="assets/profile/studio/scene-dark.webp"/><img alt="彩虹、棱镜和科学故事中的手绘小世界" data-alt-en="An illustrated world of rainbows, prisms and scientific curiosity" data-alt-zh="彩虹、棱镜和科学故事中的手绘小世界" data-dark-src="assets/profile/studio/scene-dark.webp" data-light-src="assets/profile/studio/scene-light.webp" decoding="async" fetchpriority="high" height="960" src="assets/profile/studio/scene-light.webp" width="1140"/></picture>
-<svg aria-hidden="true" class="studio-sparkles" viewbox="0 0 600 500"><path class="spark one" d="M38 95q2 10 12 12q-10 2-12 12q-2-10-12-12q10-2 12-12Z"></path><path class="spark two" d="M520 185q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10Z"></path><path class="spark three" d="M412 22q2 7 9 9q-7 2-9 9q-2-7-9-9q7-2 9-9Z"></path></svg></figure></div>
-<div class="hero-bottom">
-<a class="scroll-link" href="#projects">
-<span class="scroll-disc">
-        ↓
-       </span>
-<span data-en="SCROLL TO DISCOVER" data-zh="向下发现更多">
-        向下发现更多
-       </span>
-</a>
-<button aria-pressed="false" class="motion-toggle" hidden="" id="motion-toggle" type="button">
-<span class="motion-icon">
-        Ⅱ
-       </span>
-<span class="motion-label">
-<span data-en="Pause motion" data-zh="暂停动效">
-         暂停动效
-        </span>
-</span>
-</button>
-</div>
-</div>
-</section><section aria-labelledby="projects-title" class="section wrap" id="projects"><img alt="" aria-hidden="true" class="painted-divider" height="100" loading="lazy" src="assets/components/icons/divider-fish.png" width="1200"/><div class="section-heading"><h2 id="projects-title"><span data-en="Ideas, made tangible." data-zh="在好奇心里，动手。">在好奇心里，动手。</span></h2><p data-en="From physics research to visual stories, each project has a colour of its own." data-zh="从物理研究到科学影像，每一页都有自己的颜色。">从物理研究到科学影像，每一页都有自己的颜色。</p></div><div class="collection-actions"><p data-en="Seven research &amp; creative projects" data-zh="7 个研究与创作项目">7 个研究与创作项目</p><button class="text-button" hidden="" id="expand-projects" type="button">展开全部介绍 ＋</button></div><div class="project-list"><article aria-labelledby="title-physcast" class="project-row project-physcast" id="physcast"><details class="project-details"><summary class="folio-summary"><div class="folio-art"><img alt="" class="" decoding="async" height="440" loading="lazy" src="assets/components/illustrations/physcast.webp" width="580"/></div><div class="folio-copy"><div class="folio-brand"><img alt="" height="42" src="assets/projects/physcast.svg" width="42"/><span class="project-state" data-en="Research in progress · private source" data-zh="研究中 · 源码私有">研究中 · 源码私有</span></div><h3 id="title-physcast"><span data-en="PhysCast" data-zh="PhysCast">PhysCast</span></h3><p class="folio-subtitle" data-en="Generative wind forecasting, grounded in physics" data-zh="物理约束的生成式风场预测">物理约束的生成式风场预测</p><span class="folio-opener"><span data-en="Explore this project" data-zh="打开这一页">打开这一页</span><span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span></span></div></summary><div class="folio-expanded"><div class="project-detail-body">
-<p>
-<span data-en="Connecting physical simulation, generative forecasting and independent validation to study wind-field responses to control interventions. Reliability and uncertainty matter as much as the prediction." data-zh="围绕控制干预后的风场响应，将物理仿真、生成式预测与独立验证连接起来。关注模型在什么条件下可靠、何时应表达不确定性。">
-           围绕控制干预后的风场响应，将物理仿真、生成式预测与独立验证连接起来。关注模型在什么条件下可靠、何时应表达不确定性。
-          </span>
-</p>
-<ol class="project-steps">
-<li>
-<span data-en="Observe" data-zh="观测">
-            观测
-           </span>
-</li>
-<li>
-<span data-en="Constrain" data-zh="约束">
-            约束
-           </span>
-</li>
-<li>
-<span data-en="Forecast" data-zh="预测">
-            预测
-           </span>
-</li>
-<li>
-<span data-en="Validate" data-zh="验证">
-            验证
-           </span>
-</li>
-</ol>
-</div><div class="folio-meta"><ul class="painted-tools"><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/python.webp" width="96"/><span class="tool-caption">Python</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/pytorch.webp" width="96"/><span class="tool-caption">PyTorch</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/openfast.webp" width="96"/><span class="tool-caption">OpenFAST<br/>FAST.Farm</span></li></ul><div class="project-actions"><a class="text-button" data-dark-href="assets/showcase/physcast.webp" data-light-href="assets/showcase/physcast-light.webp" href="assets/showcase/physcast-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a></div></div></div></details></article><article aria-labelledby="title-omniforge" class="project-row project-omniforge" id="omniforge"><details class="project-details"><summary class="folio-summary"><div class="folio-art"><img alt="" class="" decoding="async" height="440" loading="lazy" src="assets/components/illustrations/omniforge.webp" width="580"/></div><div class="folio-copy"><div class="folio-brand"><img alt="" height="42" src="assets/projects/omniforge.svg" width="42"/><span class="project-state" data-en="In development · private source" data-zh="持续开发 · 源码私有">持续开发 · 源码私有</span></div><h3 id="title-omniforge"><span data-en="OmniForge" data-zh="OmniForge">OmniForge</span></h3><p class="folio-subtitle" data-en="From engineering intent to an inspectable workflow" data-zh="让工程意图，走向可检查的设计过程">让工程意图，走向可检查的设计过程</p><span class="folio-opener"><span data-en="Explore this project" data-zh="打开这一页">打开这一页</span><span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span></span></div></summary><div class="folio-expanded"><div class="project-detail-body">
-<p>
-<span data-en="An adaptive agent and tool workbench for modeling, computation and validation. Inputs, execution traces, results and reports remain connected, making the engineering process inspectable and reusable." data-zh="围绕建模、计算与验证组织自适应智能体和工程工具。把输入、执行轨迹、结果与报告串在一起，让工程过程保留证据，让经验能够复用。">
-           围绕建模、计算与验证组织自适应智能体和工程工具。把输入、执行轨迹、结果与报告串在一起，让工程过程保留证据，让经验能够复用。
-          </span>
-</p>
-<ol class="project-steps">
-<li>
-<span data-en="Intent" data-zh="需求">
-            需求
-           </span>
-</li>
-<li>
-<span data-en="Model" data-zh="建模">
-            建模
-           </span>
-</li>
-<li>
-<span data-en="Solve" data-zh="求解">
-            求解
-           </span>
-</li>
-<li>
-<span data-en="Deliver" data-zh="交付">
-            交付
-           </span>
-</li>
-</ol>
-</div><div class="folio-meta"><ul class="painted-tools"><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/toolbox.webp" width="96"/><span class="tool-caption">Adaptive Agents</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/threejs.webp" width="96"/><span class="tool-caption">FEM</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/compass.webp" width="96"/><span class="tool-caption">Topology Optimization</span></li></ul><div class="project-actions"><a class="text-button" data-dark-href="assets/showcase/omniforge.webp" data-light-href="assets/showcase/omniforge-light.webp" href="assets/showcase/omniforge-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a></div></div></div></details></article><article aria-labelledby="title-wiscomper" class="project-row project-wiscomper" id="wiscomper"><details class="project-details"><summary class="folio-summary"><div class="folio-art"><img alt="" class="" decoding="async" height="440" loading="lazy" src="assets/components/illustrations/wiscomper.webp" width="580"/></div><div class="folio-copy"><div class="folio-brand"><img alt="" height="42" src="assets/projects/wiscomper.png" width="42"/><span class="project-state" data-en="Open source · Interactive visual workspace" data-zh="开源 · 交互可视化工作台">开源 · 交互可视化工作台</span></div><h3 id="title-wiscomper"><span data-en="Wiscomper" data-zh="Wiscomper">Wiscomper</span></h3><p class="folio-subtitle" data-en="An interactive visual generator for a world of ideas" data-zh="面向万象的交互可视化生成器">面向万象的交互可视化生成器</p><span class="folio-opener"><span data-en="Explore this project" data-zh="打开这一页">打开这一页</span><span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span></span></div></summary><div class="folio-expanded"><div class="project-detail-body">
-<p>
-<span data-en="Start with an idea, an image or a sketch. Agents coordinate Three.js, Canvas 2D, Manim and computational tools to make structures, motion, relationships and knowledge interactive. Rotate the view, adjust parameters, explore step by step and refine with natural language; version history and a knowledge graph connect the creative process." data-zh="从一句想法、一张图片或一幅草图开始。智能体编排 Three.js、Canvas 2D、Manim 与计算工具，将结构、运动、关系和知识转成可交互的画面。可以旋转观察、调节参数、逐步探索，再用自然语言继续修改；作品版本与知识图谱串联整个创作过程。">从一句想法、一张图片或一幅草图开始。智能体编排 Three.js、Canvas 2D、Manim 与计算工具，将结构、运动、关系和知识转成可交互的画面。可以旋转观察、调节参数、逐步探索，再用自然语言继续修改；作品版本与知识图谱串联整个创作过程。</span>
-</p>
-<ol class="project-steps">
-<li>
-<span data-en="Describe" data-zh="表达想法">表达想法</span>
-</li>
-<li>
-<span data-en="Generate" data-zh="生成场景">生成场景</span>
-</li>
-<li>
-<span data-en="Explore" data-zh="交互探索">交互探索</span>
-</li>
-<li>
-<span data-en="Refine" data-zh="迭代作品">迭代作品</span>
-</li>
-</ol>
-</div><div class="folio-meta"><ul class="painted-tools"><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" height="96" src="assets/components/icons/threejs.webp" width="96"/><span class="tool-caption">Three.js</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" height="96" src="assets/components/icons/notebook.webp" width="96"/><span class="tool-caption">Canvas 2D</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" height="96" src="assets/components/icons/manim.webp" width="96"/><span class="tool-caption">Manim</span></li></ul><div class="project-actions"><a class="button button-primary painted-action" href="https://www.wiscomper.com/"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/notebook.webp" width="60"/><span data-en="Visit website" data-zh="访问官网">访问官网</span></a><a class="button button-secondary painted-action" href="https://github.com/rainbowyuyu/Wisdom_Computing_Perspective"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/github.webp" width="60"/><span data-en="Source code" data-zh="查看源码">查看源码</span></a><a class="text-button" data-dark-href="assets/showcase/wiscomper.webp" data-light-href="assets/showcase/wiscomper-light.webp" href="assets/showcase/wiscomper-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a></div></div></div></details></article><article aria-labelledby="title-ai-engineer" class="project-row project-ai-engineer" id="ai-engineer"><details class="project-details"><summary class="folio-summary"><div class="folio-art"><img alt="" class="" decoding="async" height="440" loading="lazy" src="assets/components/illustrations/ai-engineer.webp" width="580"/></div><div class="folio-copy"><div class="folio-brand"><img alt="" height="42" src="assets/projects/ai-engineer.svg" width="42"/><span class="project-state" data-en="Research code · open source" data-zh="研究代码 · 开源">研究代码 · 开源</span></div><h3 id="title-ai-engineer"><span data-en="The AI Engineer" data-zh="The AI Engineer">The AI Engineer</span></h3><p class="folio-subtitle" data-en="Design. Compute. Inspect. Iterate." data-zh="设计之后，继续计算与验证">设计之后，继续计算与验证</p><span class="folio-opener"><span data-en="Explore this project" data-zh="打开这一页">打开这一页</span><span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span></span></div></summary><div class="folio-expanded"><div class="project-detail-body">
-<p>
-<span data-en="Exploring an engineering workflow from natural-language requirements to design deliverables. Geometry processing, finite-element computation and optimization are organized around traceable evidence." data-zh="探索从自然语言需求到设计交付的工程流程。把几何处理、有限元计算和优化任务组织起来，以过程记录和计算结果支持设计判断。">
-           探索从自然语言需求到设计交付的工程流程。把几何处理、有限元计算和优化任务组织起来，以过程记录和计算结果支持设计判断。
-          </span>
-</p>
-<ol class="project-steps">
-<li>
-<span data-en="Intent" data-zh="意图">
-            意图
-           </span>
-</li>
-<li>
-<span data-en="Geometry" data-zh="几何">
-            几何
-           </span>
-</li>
-<li>
-<span data-en="Compute" data-zh="计算">
-            计算
-           </span>
-</li>
-<li>
-<span data-en="Optimize" data-zh="优化">
-            优化
-           </span>
-</li>
-</ol>
-</div><div class="folio-meta"><ul class="painted-tools"><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/threejs.webp" width="96"/><span class="tool-caption">Geometry</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/threejs.webp" width="96"/><span class="tool-caption">FEM</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/compass.webp" width="96"/><span class="tool-caption">Optimization</span></li></ul><div class="project-actions"><a class="button button-primary painted-action" href="https://github.com/rainbowyuyu/ai_engineer"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/github.webp" width="60"/><span data-en="Open project" data-zh="查看项目">查看项目</span></a><a class="text-button" data-dark-href="assets/showcase/ai-engineer.webp" data-light-href="assets/showcase/ai-engineer-light.webp" href="assets/showcase/ai-engineer-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a></div></div></div></details></article><article aria-labelledby="title-ai-revolution" class="project-row project-ai-revolution" id="ai-revolution"><details class="project-details"><summary class="folio-summary"><div class="folio-art"><img alt="" class="" decoding="async" height="440" loading="lazy" src="assets/components/illustrations/ai-revolution.webp" width="580"/></div><div class="folio-copy"><div class="folio-brand"><img alt="" height="42" src="assets/projects/ai-revolution.svg" width="42"/><span class="project-state" data-en="Ongoing series · open source" data-zh="系列创作 · 开源">系列创作 · 开源</span></div><h3 id="title-ai-revolution"><span data-en="The Evolution of AI" data-zh="AI 进化史">AI 进化史</span></h3><p class="folio-subtitle" data-en="A visual journey through the evolution of AI" data-zh="把 AI 的演进，讲成可以看见的故事">把 AI 的演进，讲成可以看见的故事</p><span class="folio-opener"><span data-en="Explore this project" data-zh="打开这一页">打开这一页</span><span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span></span></div></summary><div class="folio-expanded"><div class="project-detail-body">
-<p>
-<span data-en="A six-chapter route through animated explanations, visual narratives and reproducible experiments. Materials for the first five chapters are organized; further work is ongoing." data-zh="以六章路线组织动态演示、视觉叙事与可复现实验，让算法不只停留在名词上。前五章资料已整理，后续内容继续推进。">
-           以六章路线组织动态演示、视觉叙事与可复现实验，让算法不只停留在名词上。前五章资料已整理，后续内容继续推进。
-          </span>
-</p>
-<ol class="project-steps">
-<li>
-<span data-en="Question" data-zh="问题">
-            问题
-           </span>
-</li>
-<li>
-<span data-en="Mechanism" data-zh="机制">
-            机制
-           </span>
-</li>
-<li>
-<span data-en="Experiment" data-zh="实验">
-            实验
-           </span>
-</li>
-<li>
-<span data-en="Explain" data-zh="表达">
-            表达
-           </span>
-</li>
-</ol>
-</div><div class="folio-meta"><ul class="painted-tools"><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/notebook.webp" width="96"/><span class="tool-caption">AI Education</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/film.webp" width="96"/><span class="tool-caption">Visual Narratives</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/toolbox.webp" width="96"/><span class="tool-caption">Experiments</span></li></ul><div class="project-actions"><a class="button button-secondary painted-action" href="https://github.com/rainbowyuyu/AI_revolution"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/github.webp" width="60"/><span data-en="Source code" data-zh="查看源码">查看源码</span></a><a class="text-button" data-dark-href="assets/showcase/ai-revolution.webp" data-light-href="assets/showcase/ai-revolution-light.webp" href="assets/showcase/ai-revolution-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a></div></div></div></details></article><article aria-labelledby="title-science-studio" class="project-row project-science-studio" id="science-studio"><details class="project-details"><summary class="folio-summary"><div class="folio-art"><img alt="" class="" decoding="async" height="440" loading="lazy" src="assets/components/illustrations/science-studio.webp" width="580"/></div><div class="folio-copy"><div class="folio-brand"><img alt="" height="42" src="assets/projects/science-studio.svg" width="42"/><span class="project-state" data-en="Ongoing creation · open source" data-zh="持续创作 · 开源">持续创作 · 开源</span></div><h3 id="title-science-studio"><span data-en="rainbow鱼 · Science Studio" data-zh="rainbow鱼 · 科普工作台">rainbow鱼 · 科普工作台</span></h3><p class="folio-subtitle" data-en="Turning science questions into stories worth exploring" data-zh="把科学问题，变成值得追问的画面">把科学问题，变成值得追问的画面</p><span class="folio-opener"><span data-en="Explore this project" data-zh="打开这一页">打开这一页</span><span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span></span></div></summary><div class="folio-expanded"><div class="project-detail-body">
-<p>
-<span data-en="A workspace for scientific imagery, AI video editing, storyboards and animation components. It brings research material and production together to explain complex knowledge clearly." data-zh="组织科学影像、AI 视频编辑、分镜与动画组件。让选题、材料、画面和制作过程能够协作，让复杂知识有清晰、可信的表达。">
-           组织科学影像、AI 视频编辑、分镜与动画组件。让选题、材料、画面和制作过程能够协作，让复杂知识有清晰、可信的表达。
-          </span>
-</p>
-<ol class="project-steps">
-<li>
-<span data-en="Question" data-zh="选题">
-            选题
-           </span>
-</li>
-<li>
-<span data-en="Script" data-zh="脚本">
-            脚本
-           </span>
-</li>
-<li>
-<span data-en="Visuals" data-zh="画面">
-            画面
-           </span>
-</li>
-<li>
-<span data-en="Produce" data-zh="制作">
-            制作
-           </span>
-</li>
-</ol>
-</div><div class="folio-meta"><ul class="painted-tools"><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/notebook.webp" width="96"/><span class="tool-caption">Science Communication</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/film.webp" width="96"/><span class="tool-caption">Video Tools</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/activity.webp" width="96"/><span class="tool-caption">Motion</span></li></ul><div class="project-actions"><a class="button button-primary painted-action" href="https://space.bilibili.com/343585138"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/film.webp" width="60"/><span data-en="Open project" data-zh="查看项目">查看项目</span></a><a class="button button-secondary painted-action" href="https://github.com/rainbowyuyu/Popula_science_video"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/github.webp" width="60"/><span data-en="Source code" data-zh="查看源码">查看源码</span></a><a class="text-button" data-dark-href="assets/showcase/science-studio.webp" data-light-href="assets/showcase/science-studio-light.webp" href="assets/showcase/science-studio-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a></div></div></div></details></article><article aria-labelledby="title-manim" class="project-row project-manim" id="manim"><details class="project-details"><summary class="folio-summary"><div class="folio-art"><img alt="" class="" decoding="async" height="440" loading="lazy" src="assets/components/illustrations/manim.webp" width="580"/></div><div class="folio-copy"><div class="folio-brand"><img alt="" height="42" src="assets/projects/manim.svg" width="42"/><span class="project-state" data-en="Animation components · open source" data-zh="动画组件 · 开源">动画组件 · 开源</span></div><h3 id="title-manim"><span data-en="Manim Extend Rainbow" data-zh="Manim Extend Rainbow">Manim Extend Rainbow</span></h3><p class="folio-subtitle" data-en="Giving algorithms and structures a visual language" data-zh="让算法和结构，有直观的表达">让算法和结构，有直观的表达</p><span class="folio-opener"><span data-en="Explore this project" data-zh="打开这一页">打开这一页</span><span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span></span></div></summary><div class="folio-expanded"><div class="project-detail-body">
-<p>
-<span data-en="Manim extensions, animation components and examples for mathematics and science communication. Abstract relationships become visible motion, and each production informs the next." data-zh="为数学和科普创作整理 Manim 扩展、动画组件与示例。让抽象关系拥有直观的运动，让制作经验成为下一次创作的起点。">
-           为数学和科普创作整理 Manim 扩展、动画组件与示例。让抽象关系拥有直观的运动，让制作经验成为下一次创作的起点。
-          </span>
-</p>
-<ol class="project-steps">
-<li>
-<span data-en="Abstract" data-zh="抽象">
-            抽象
-           </span>
-</li>
-<li>
-<span data-en="Compose" data-zh="构图">
-            构图
-           </span>
-</li>
-<li>
-<span data-en="Animate" data-zh="运动">
-            运动
-           </span>
-</li>
-<li>
-<span data-en="Reuse" data-zh="复用">
-            复用
-           </span>
-</li>
-</ol>
-</div><div class="folio-meta"><ul class="painted-tools"><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/python.webp" width="96"/><span class="tool-caption">Python</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/manim.webp" width="96"/><span class="tool-caption">Manim</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/manim.webp" width="96"/><span class="tool-caption">Creative Coding</span></li></ul><div class="project-actions"><a class="button button-primary painted-action" href="https://github.com/rainbowyuyu/manim_extend_rainbow"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/github.webp" width="60"/><span data-en="Open project" data-zh="查看项目">查看项目</span></a><a class="text-button" data-dark-href="assets/showcase/manim.webp" data-light-href="assets/showcase/manim-light.webp" href="assets/showcase/manim-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a></div></div></div></details></article></div></section><section aria-labelledby="toolkit-title" class="section toolkit-section wrap" id="toolbox"><img alt="" aria-hidden="true" class="painted-divider" height="100" loading="lazy" src="assets/components/icons/divider-fish.png" width="1200"/><div class="section-heading"><h2 id="toolkit-title"><span data-en="A toolkit for curiosity." data-zh="我的随身工具箱">我的随身工具箱</span></h2><p data-en="Tools for solving problems. Work that shows what they can do." data-zh="用工具解决问题，用作品说明能力。">用工具解决问题，用作品说明能力。</p></div><div class="tool-shelves"><article class="tool-shelf"><img alt="" class="" decoding="async" height="440" loading="lazy" src="assets/components/illustrations/physcast.webp" width="580"/><div class="tool-shelf-copy"><h3><span data-en="Research &amp; computing" data-zh="研究与计算">研究与计算</span></h3><p data-en="From observations and models to inspectable evidence." data-zh="从观测与模型，到可以检查的证据。">从观测与模型，到可以检查的证据。</p><ul class="painted-tools"><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/python.webp" width="96"/><span class="tool-caption">Python</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/pytorch.webp" width="96"/><span class="tool-caption">PyTorch</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/matlab.webp" width="96"/><span class="tool-caption">MATLAB</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/openfast.webp" width="96"/><span class="tool-caption">OpenFAST<br/>FAST.Farm</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/latex.webp" width="96"/><span class="tool-caption">LaTeX</span></li></ul></div></article><article class="tool-shelf"><img alt="" class="" decoding="async" height="440" loading="lazy" src="assets/components/illustrations/omniforge.webp" width="580"/><div class="tool-shelf-copy"><h3><span data-en="Engineering &amp; building" data-zh="工程与构建">工程与构建</span></h3><p data-en="Bringing tools together to make ideas run." data-zh="让工具协作，让想法成为可运行的作品。">让工具协作，让想法成为可运行的作品。</p><ul class="painted-tools"><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/typescript.webp" width="96"/><span class="tool-caption">TypeScript</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/threejs.webp" width="96"/><span class="tool-caption">Three.js</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/docker.webp" width="96"/><span class="tool-caption">Docker</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/git.webp" width="96"/><span class="tool-caption">Git</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/mysql.webp" width="96"/><span class="tool-caption">MySQL</span></li></ul></div></article><article class="tool-shelf"><img alt="" class="" decoding="async" height="440" loading="lazy" src="assets/components/illustrations/science-studio.webp" width="580"/><div class="tool-shelf-copy"><h3><span data-en="Motion &amp; storytelling" data-zh="影像与表达">影像与表达</span></h3><p data-en="Explaining complex ideas through images and motion." data-zh="用图像、动画和故事解释复杂问题。">用图像、动画和故事解释复杂问题。</p><ul class="painted-tools"><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/manim.webp" width="96"/><span class="tool-caption">Manim</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/blender.webp" width="96"/><span class="tool-caption">Blender</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/photoshop.webp" width="96"/><span class="tool-caption">Photoshop</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/premiere.webp" width="96"/><span class="tool-caption">Premiere</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/after-effects.webp" width="96"/><span class="tool-caption">After Effects</span></li></ul></div></article></div><details class="toolbox-more activity-more"><summary><span class="summary-title"><img alt="" aria-hidden="true" class="drawer-icon" decoding="async" height="54" src="assets/components/icons/toolbox.webp" width="54"/><span data-en="More tools I use" data-zh="还有一些熟悉的工具">还有一些熟悉的工具</span></span><span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span></summary><div class="drawer-content"><ul class="painted-tools"><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/c.webp" width="96"/><span class="tool-caption">C</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/cpp.webp" width="96"/><span class="tool-caption">C++</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/java.webp" width="96"/><span class="tool-caption">Java</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/github.webp" width="96"/><span class="tool-caption">GitHub</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/markdown.webp" width="96"/><span class="tool-caption">Markdown</span></li><li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="96" src="assets/components/icons/audition.webp" width="96"/><span class="tool-caption">Audition</span></li></ul></div></details></section><section aria-labelledby="activity-title" class="section activity-section" id="activity"><div class="wrap"><img alt="" aria-hidden="true" class="painted-divider" height="100" loading="lazy" src="assets/components/icons/divider-fish.png" width="1200"/><div class="section-heading"><h2 id="activity-title"><span data-en="Small steps, every day." data-zh="让每一天，留下痕迹。">让每一天，留下痕迹。</span></h2><p data-en="Research, building and creating—one small step at a time." data-zh="研究、构建、创作，慢慢长成自己的风景。">研究、构建、创作，慢慢长成自己的风景。</p></div><p class="activity-status" id="activity-status"></p><div class="activity-dashboard"><div class="metrics-grid"><figure class="metric-card">
-<picture><source data-theme-source="" media="(prefers-color-scheme: dark)" srcset="github-metrics/base-dark.svg?v=icons-v8"/><img alt="GitHub 数据概览" data-activity-source="github-metrics/base.svg" data-alt-en="GitHub at a glance" data-alt-zh="GitHub 数据概览" data-dark-src="github-metrics/base-dark.svg?v=icons-v8" data-light-src="github-metrics/base-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/base-light.svg?v=icons-v8"/></picture>
-<p class="image-unavailable" hidden="">
-<span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">
-         卡片暂不可用，等待下一次更新。
-        </span>
-</p>
-</figure><figure class="metric-card">
-<picture><source data-theme-source="" media="(prefers-color-scheme: dark)" srcset="github-metrics/languages.indepth-dark.svg?v=icons-v8"/><img alt="代码中的语言" data-activity-source="github-metrics/languages.indepth.svg" data-alt-en="Languages in the code" data-alt-zh="代码中的语言" data-dark-src="github-metrics/languages.indepth-dark.svg?v=icons-v8" data-light-src="github-metrics/languages.indepth-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/languages.indepth-light.svg?v=icons-v8"/></picture>
-<p class="image-unavailable" hidden="">
-<span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">
-         卡片暂不可用，等待下一次更新。
-        </span>
-</p>
-</figure><figure class="metric-card">
-<picture><source data-theme-source="" media="(prefers-color-scheme: dark)" srcset="github-metrics/habits.charts-dark.svg?v=icons-v8"/><img alt="编码习惯" data-activity-source="github-metrics/habits.charts.svg" data-alt-en="Coding habits" data-alt-zh="编码习惯" data-dark-src="github-metrics/habits.charts-dark.svg?v=icons-v8" data-light-src="github-metrics/habits.charts-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/habits.charts-light.svg?v=icons-v8"/></picture>
-<p class="image-unavailable" hidden="">
-<span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">
-          卡片暂不可用，等待下一次更新。
-         </span>
-</p>
-</figure><figure class="metric-card">
-<picture><source data-theme-source="" media="(prefers-color-scheme: dark)" srcset="github-metrics/wakatime-dark.svg?v=icons-v8"/><img alt="编码时间 · WakaTime" data-activity-source="github-metrics/wakatime.svg" data-alt-en="Coding time · WakaTime" data-alt-zh="编码时间 · WakaTime" data-dark-src="github-metrics/wakatime-dark.svg?v=icons-v8" data-light-src="github-metrics/wakatime-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/wakatime-light.svg?v=icons-v8"/></picture>
-<p class="image-unavailable" hidden="">
-<span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">
-          卡片暂不可用，等待下一次更新。
-         </span>
-</p>
-<p class="section-footnote">
-<span data-en="Based on real coding activity from the last 7 days. Refer to the card and update status for the reporting time; the latest snapshot is retained if a refresh fails." data-zh="基于最近 7 天的真实编码记录，具体时间以卡片及更新状态为准；更新失败时保留最近一次快照。">
-          基于最近 7 天的真实编码记录，具体时间以卡片及更新状态为准；更新失败时保留最近一次快照。
-         </span>
-</p>
-</figure></div><div class="activity-streak"><figure class="metric-card">
-<picture><source data-theme-source="" media="(prefers-color-scheme: dark)" srcset="github-metrics/streak-dark.svg?v=icons-v8"/><img alt="贡献连续记录" data-activity-source="github-metrics/streak.svg" data-alt-en="Contribution streak" data-alt-zh="贡献连续记录" data-dark-src="github-metrics/streak-dark.svg?v=icons-v8" data-light-src="github-metrics/streak-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/streak-light.svg?v=icons-v8"/></picture>
-<p class="image-unavailable" hidden="">
-<span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">
-          卡片暂不可用，等待下一次更新。
-         </span>
-</p>
-</figure></div></div><div class="contribution-scene"><figure class="metric-card">
-<picture><source data-motion-source="" media="(prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-rainbow-dark.svg?v=studio-v6"/><img alt="三维贡献图景" class="animated-contribution" data-alt-en="Contributions in three dimensions" data-alt-zh="三维贡献图景" data-animated-src="profile-3d-contrib/profile-rainbow-dark.svg?v=studio-v6" data-light-src="profile-3d-contrib/profile-rainbow-light.svg?v=studio-v6" data-light-static-src="profile-3d-contrib/profile-rainbow-light-static.svg?v=studio-v6" data-static-src="profile-3d-contrib/profile-rainbow-dark-static.svg?v=studio-v6" decoding="async" loading="lazy" src="profile-3d-contrib/profile-rainbow-light.svg?v=studio-v6"/></picture>
-<p class="image-unavailable" hidden="">
-<span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">
-         卡片暂不可用，等待下一次更新。
-        </span>
-</p>
-</figure></div><details class="activity-more"><summary><span class="summary-title"><img alt="" aria-hidden="true" class="drawer-icon" decoding="async" height="54" src="assets/components/icons/calendar.webp" width="54"/><span data-en="Contribution animation &amp; full calendar" data-zh="打开贡献动画与完整日历">打开贡献动画与完整日历</span></span><span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span></summary><div class="drawer-content"><figure class="metric-card">
-<picture><source data-motion-source="" media="(prefers-color-scheme: dark)" srcset="profile-snake-contrib/github-contribution-grid-snake-dark.svg"/><img alt="贡献贪吃蛇" class="animated-contribution" data-alt-en="Contribution snake" data-alt-zh="贡献贪吃蛇" data-animated-src="profile-snake-contrib/github-contribution-grid-snake-dark.svg" data-light-src="profile-snake-contrib/github-contribution-grid-snake.svg" data-light-static-src="profile-snake-contrib/github-contribution-grid-snake-static-light.svg" data-static-src="profile-snake-contrib/github-contribution-grid-snake-static.svg" decoding="async" loading="lazy" src="profile-snake-contrib/github-contribution-grid-snake.svg"/></picture>
-<p class="image-unavailable" hidden="">
-<span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">
-         卡片暂不可用，等待下一次更新。
-        </span>
-</p>
-</figure><div class="metrics-grid"><figure class="metric-card">
-<picture><source data-theme-source="" media="(prefers-color-scheme: dark)" srcset="github-metrics/calendar.full-dark.svg?v=icons-v8"/><img alt="全年贡献日历" data-activity-source="github-metrics/calendar.full.svg" data-alt-en="Full-year calendar" data-alt-zh="全年贡献日历" data-dark-src="github-metrics/calendar.full-dark.svg?v=icons-v8" data-light-src="github-metrics/calendar.full-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/calendar.full-light.svg?v=icons-v8"/></picture>
-<p class="image-unavailable" hidden="">
-<span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">
-          卡片暂不可用，等待下一次更新。
-         </span>
-</p>
-</figure><figure class="metric-card">
-<picture><source data-theme-source="" media="(prefers-color-scheme: dark)" srcset="github-metrics/activity-dark.svg?v=icons-v8"/><img alt="近 30 天公开活动" data-activity-source="github-metrics/activity.svg" data-alt-en="Public activity · Last 30 days" data-alt-zh="近 30 天公开活动" data-dark-src="github-metrics/activity-dark.svg?v=icons-v8" data-light-src="github-metrics/activity-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/activity-light.svg?v=icons-v8"/></picture>
-<p class="image-unavailable" hidden="">
-<span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">
-          卡片暂不可用，等待下一次更新。
-         </span>
-</p>
-</figure></div></div></details><details class="activity-more archive-cards"><summary><span class="summary-title"><img alt="" aria-hidden="true" class="drawer-icon" decoding="async" height="54" src="assets/components/icons/archive.webp" width="54"/><span data-en="Archives &amp; update records" data-zh="历史快照与更新记录">历史快照与更新记录</span></span><span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span></summary><div class="drawer-content"><p data-en="Older cards remain in the repository archive with their original dates and data." data-zh="旧卡片保留在仓库档案中，时间与数据以原文件为准。">旧卡片保留在仓库档案中，时间与数据以原文件为准。</p><div class="project-actions"><a class="button button-secondary painted-action" href="https://github.com/rainbowyuyu/rainbowyuyu/tree/main/github-metrics"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/archive.webp" width="60"/><span data-en="Browse archived cards" data-zh="浏览历史卡片">浏览历史卡片</span></a><a class="button button-secondary painted-action" href="https://github.com/rainbowyuyu/rainbowyuyu/actions"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/calendar.webp" width="60"/><span data-en="Update history" data-zh="自动更新记录">自动更新记录</span></a><a class="button button-secondary painted-action" href="assets/profile/activity-status.json"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/activity.webp" width="60"/><span data-en="Data status" data-zh="数据状态">数据状态</span></a></div></div></details><p class="section-footnote" data-en="Daily jobs refresh measured activity. Check card timestamps; unavailable sources retain the last successful snapshot." data-zh="每日任务更新真实记录；以卡片时间判断时效，来源暂不可用时保留上次成功快照。">每日任务更新真实记录；以卡片时间判断时效，来源暂不可用时保留上次成功快照。</p></div></section><section aria-labelledby="about-title" class="section about-section wrap" id="about"><img alt="" aria-hidden="true" class="painted-divider" height="100" loading="lazy" src="assets/components/icons/divider-fish.png" width="1200"/><div class="about-art"><img alt="" class="" decoding="async" height="440" loading="lazy" src="assets/components/illustrations/notebook.webp" width="580"/></div><div class="about-copy"><h2 id="about-title"><span data-en="Science meets imagination." data-zh="连接科学与想象。">连接科学与想象。</span></h2><p class="about-lead" data-en="I’m rainbow鱼, a PhD student at Zhejiang University." data-zh="我是 rainbow鱼，浙江大学博士在读。">我是 rainbow鱼，浙江大学博士在读。</p><p data-en="I explore AI, physical simulation and engineering, and turn complex ideas into visual, interactive work. Rigour in research; imagination in expression." data-zh="在 AI、物理仿真与工程之间探索，也把复杂知识做成可视、可交互的作品。研究需要严谨，表达可以有想象力。">在 AI、物理仿真与工程之间探索，也把复杂知识做成可视、可交互的作品。研究需要严谨，表达可以有想象力。</p></div></section><section aria-labelledby="contact-title" class="contact-section" id="contact"><div class="wrap contact-inner"><div><h2 id="contact-title"><span data-en="Let’s write the next page." data-zh="下一页，一起写。">下一页，一起写。</span></h2><p data-en="For research, engineering tools, or an idea worth building." data-zh="关于研究、工程工具，或一个值得动手的想法。">关于研究、工程工具，或一个值得动手的想法。</p></div><div class="contact-actions"><a class="button button-primary painted-action" href="https://github.com/rainbowyuyu"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/github.webp" width="60"/><span data-en="GitHub" data-zh="GitHub">GitHub</span></a><a class="button button-secondary painted-action" href="https://space.bilibili.com/343585138"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/film.webp" width="60"/><span data-en="Science films" data-zh="科学影像">科学影像</span></a><a class="button button-secondary painted-action" href="https://www.wiscomper.com/"><img alt="" aria-hidden="true" class="action-icon" decoding="async" height="60" src="assets/components/icons/notebook.webp" width="60"/><span data-en="Wiscomper" data-zh="智算视界">智算视界</span></a></div></div></section></main>
-<footer class="site-footer wrap"><a class="footer-brand" href="#top"><img alt="" data-dark-src="assets/profile/studio/logo-dark.png" data-light-src="assets/profile/studio/logo-light.png" height="36" src="assets/profile/studio/logo-light.png" width="30"/>rainbow鱼</a><p>© <span id="copyright-year">2026</span> · <span data-en="Stay curious. Keep creating." data-zh="保持好奇，持续创造。">保持好奇，持续创造。</span></p><a class="text-button" href="THIRD_PARTY_NOTICES.md"><span data-en="Credits" data-zh="素材与组件">素材与组件</span> ↗</a></footer>
+
+<main id="main">
+  <section aria-labelledby="hero-title" class="hero" id="top">
+    <div class="hero-stage wrap">
+      <div aria-hidden="true" class="prism-glow"></div>
+      <figure class="hero-cinema">
+        <picture class="hero-poster-picture">
+          <source data-theme-source media="(prefers-color-scheme: dark)" srcset="assets/profile/studio/scene-dark.webp?v=flow-v2"/>
+          <img alt="彩虹、棱镜和科学故事中的手绘小世界" class="hero-poster" data-alt-en="An illustrated living world of rainbows, prisms and scientific curiosity" data-alt-zh="彩虹、棱镜和科学故事中的手绘小世界" data-dark-src="assets/profile/studio/scene-dark.webp?v=flow-v2" data-light-src="assets/profile/studio/scene-light.webp?v=flow-v2" decoding="async" fetchpriority="high" height="810" src="assets/profile/studio/scene-light.webp?v=flow-v2" width="1440"/>
+        </picture>
+        <video aria-hidden="true" autoplay class="hero-video flow-video" data-dark-poster="assets/profile/studio/scene-dark.webp?v=flow-v2" data-dark-video="assets/profile/flow/hero-dark-loop.mp4?v=flow-v2" data-light-poster="assets/profile/studio/scene-light.webp?v=flow-v2" data-light-video="assets/profile/flow/hero-light-loop.mp4?v=flow-v2" id="hero-video" loop muted playsinline poster="assets/profile/studio/scene-light.webp?v=flow-v2" preload="auto"></video>
+      </figure>
+
+      <div class="hero-copy">
+        <div class="hero-badges">
+          <p class="university-badge">
+            <span class="status-dot"></span>
+            <span class="badge-code">ZJU</span>
+            <span data-en="PhD student at Zhejiang University" data-zh="浙江大学博士在读">浙江大学博士在读</span>
+          </p>
+        </div>
+
+        <div class="hero-heading">
+          <h1 aria-label="rainbow鱼" id="hero-title">rainbow<span class="hero-fish">鱼</span><span class="title-dot">.</span></h1>
+          <img alt="" aria-hidden="true" class="hero-brush" height="22" src="assets/components/icons/divider-brush.png" width="400"/>
+        </div>
+
+        <div class="hero-story">
+          <h2>
+            <span data-en="AI meets physics." data-zh="让 AI 理解物理，">让 AI 理解物理，</span><br/>
+            <span data-en="Ideas you can see." data-zh="让知识看得见。">让知识看得见。</span>
+          </h2>
+          <p data-en="Exploring physical worlds. Building engineering agents. Turning curiosity into code, visuals and stories in motion." data-zh="探索物理世界，构建工程智能体。用代码、图像与动态叙事，把好奇心变成作品。">探索物理世界，构建工程智能体。用代码、图像与动态叙事，把好奇心变成作品。</p>
+          <div class="hero-actions">
+            <a class="pill-button pill-primary" href="#projects">
+              <img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="32" src="assets/components/icons/compass.webp" width="32"/>
+              <span data-en="Explore my work" data-zh="探索我的作品">探索我的作品</span>
+              <span aria-hidden="true" class="pill-arrow">→</span>
+            </a>
+            <a class="pill-button pill-secondary" href="https://github.com/rainbowyuyu" rel="noopener noreferrer" target="_blank">
+              <img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="32" src="assets/components/icons/github.webp" width="32"/>
+              <span data-en="GitHub" data-zh="GitHub">GitHub</span>
+              <span aria-hidden="true" class="pill-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <a class="scroll-link" href="#projects">
+          <span class="scroll-disc">↓</span>
+          <span data-en="SCROLL TO DISCOVER" data-zh="向下发现更多">向下发现更多</span>
+        </a>
+        <button aria-pressed="false" class="motion-toggle" hidden id="motion-toggle" type="button">
+          <span class="motion-icon"></span>
+          <span class="motion-label"><span data-en="Pause motion" data-zh="暂停动效">暂停动效</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="projects-title" class="section wrap" id="projects">
+    <div aria-hidden="true" class="divider-wrap"><img alt="" class="painted-divider" height="80" loading="lazy" src="assets/components/icons/divider-fish.png" width="1200"/></div>
+    <div class="section-heading">
+      <div>
+        <p class="section-eyebrow" data-en="SELECTED ARCHIVE" data-zh="精选作品集">精选作品集</p>
+        <h2 id="projects-title"><span data-en="Ideas, made tangible." data-zh="在好奇心里，动手。">在好奇心里，动手。</span></h2>
+      </div>
+      <p data-en="From physics research to visual stories, each project lives in a palette and rhythm of its own." data-zh="从物理研究到科学影像，每一页都有自己的颜色与流动。">从物理研究到科学影像，每一页都有自己的颜色与流动。</p>
+    </div>
+
+    <div class="collection-actions">
+      <p data-en="Seven research &amp; creative projects · 3 living scenes" data-zh="7 个研究与创作项目 · 3 个动态水彩场景">7 个研究与创作项目 · 3 个动态水彩场景</p>
+      <button class="text-button" hidden id="expand-projects" type="button">展开全部介绍</button>
+    </div>
+
+    <div class="project-list">
+      <article aria-labelledby="title-physcast" class="project-row project-physcast has-flow" id="physcast">
+        <details class="project-details">
+          <summary class="folio-summary">
+            <div class="folio-art">
+              <div class="art-frame">
+                <img alt="PhysCast 海上风电与尾流水彩图景" class="art-poster" data-alt-en="PhysCast watercolor coastal wind farm and wake dynamics" data-alt-zh="PhysCast 海上风电与尾流水彩图景" decoding="async" height="540" loading="lazy" src="assets/components/illustrations/physcast.webp?v=flow-v2" width="960"/>
+                <video aria-hidden="true" class="art-video flow-video" data-src="assets/profile/flow/physcast-loop.mp4?v=flow-v2" loop muted playsinline poster="assets/components/illustrations/physcast.webp?v=flow-v2" preload="none"></video>
+                <span aria-hidden="true" class="flow-chip"><span class="flow-dot"></span>FLOW</span>
+              </div>
+            </div>
+            <div class="folio-copy">
+              <div class="folio-brand">
+                <img alt="" height="40" src="assets/projects/physcast.svg" width="40"/>
+                <div class="folio-brand-meta">
+                  <span class="project-tag">PHYSICAL AI</span>
+                  <span class="project-state" data-en="Research in progress · Private source" data-zh="研究中 · 源码私有">研究中 · 源码私有</span>
+                </div>
+              </div>
+              <h3 id="title-physcast"><span data-en="PhysCast" data-zh="PhysCast">PhysCast</span></h3>
+              <p class="folio-subtitle" data-en="Generative wind forecasting, grounded in physics" data-zh="物理约束的生成式风场预测">物理约束的生成式风场预测</p>
+              <span class="folio-opener">
+                <span data-en="Explore this project" data-zh="打开这一页">打开这一页</span>
+                <span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span>
+              </span>
+            </div>
+          </summary>
+          <div class="folio-expanded">
+            <div class="project-detail-body">
+              <p><span data-en="Connecting physical simulation, generative forecasting and independent validation to study wind-field responses to control interventions. Reliability and uncertainty matter as much as the prediction." data-zh="围绕控制干预后的风场响应，将物理仿真、生成式预测与独立验证连接起来。关注模型在什么条件下可靠、何时应表达不确定性。">围绕控制干预后的风场响应，将物理仿真、生成式预测与独立验证连接起来。关注模型在什么条件下可靠、何时应表达不确定性。</span></p>
+              <ol class="project-steps">
+                <li><span data-en="Observe" data-zh="观测">观测</span></li>
+                <li><span data-en="Constrain" data-zh="约束">约束</span></li>
+                <li><span data-en="Forecast" data-zh="预测">预测</span></li>
+                <li><span data-en="Validate" data-zh="验证">验证</span></li>
+              </ol>
+            </div>
+            <div class="folio-meta">
+              <ul class="painted-tools">
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/python.webp" width="80"/><span class="tool-caption">Python</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/pytorch.webp" width="80"/><span class="tool-caption">PyTorch</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/openfast.webp" width="80"/><span class="tool-caption">OpenFAST<br/>FAST.Farm</span></li>
+              </ul>
+              <div class="project-actions">
+                <a class="text-button" data-dark-href="assets/showcase/physcast.webp" data-light-href="assets/showcase/physcast-light.webp" href="assets/showcase/physcast-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article aria-labelledby="title-omniforge" class="project-row project-omniforge has-flow" id="omniforge">
+        <details class="project-details">
+          <summary class="folio-summary">
+            <div class="folio-art">
+              <div class="art-frame">
+                <img alt="OmniForge 万象工坊黄铜工坊水彩图景" class="art-poster" data-alt-en="OmniForge brass automaton crafting topology-optimized structure" data-alt-zh="OmniForge 万象工坊黄铜工坊水彩图景" decoding="async" height="540" loading="lazy" src="assets/components/illustrations/omniforge.webp?v=flow-v2" width="960"/>
+                <video aria-hidden="true" class="art-video flow-video" data-src="assets/profile/flow/omniforge-loop.mp4?v=flow-v2" loop muted playsinline poster="assets/components/illustrations/omniforge.webp?v=flow-v2" preload="none"></video>
+                <span aria-hidden="true" class="flow-chip"><span class="flow-dot"></span>FLOW</span>
+              </div>
+            </div>
+            <div class="folio-copy">
+              <div class="folio-brand">
+                <img alt="" height="40" src="assets/projects/omniforge.svg" width="40"/>
+                <div class="folio-brand-meta">
+                  <span class="project-tag">AGENTIC ENGINEERING</span>
+                  <span class="project-state" data-en="In development · Private source" data-zh="持续开发 · 源码私有">持续开发 · 源码私有</span>
+                </div>
+              </div>
+              <h3 id="title-omniforge"><span data-en="OmniForge" data-zh="OmniForge · 万象工坊">OmniForge · 万象工坊</span></h3>
+              <p class="folio-subtitle" data-en="From engineering intent to an inspectable workflow" data-zh="让工程意图，走向可检查的设计过程">让工程意图，走向可检查的设计过程</p>
+              <span class="folio-opener">
+                <span data-en="Explore this project" data-zh="打开这一页">打开这一页</span>
+                <span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span>
+              </span>
+            </div>
+          </summary>
+          <div class="folio-expanded">
+            <div class="project-detail-body">
+              <p><span data-en="An adaptive agent and tool workbench for modeling, computation and validation. Inputs, execution traces, results and reports remain connected, making the engineering process inspectable and reusable." data-zh="围绕建模、计算与验证组织自适应智能体和工程工具。把输入、执行轨迹、结果与报告串在一起，让工程过程保留证据，让经验能够复用。">围绕建模、计算与验证组织自适应智能体和工程工具。把输入、执行轨迹、结果与报告串在一起，让工程过程保留证据，让经验能够复用。</span></p>
+              <ol class="project-steps">
+                <li><span data-en="Intent" data-zh="需求">需求</span></li>
+                <li><span data-en="Model" data-zh="建模">建模</span></li>
+                <li><span data-en="Solve" data-zh="求解">求解</span></li>
+                <li><span data-en="Deliver" data-zh="交付">交付</span></li>
+              </ol>
+            </div>
+            <div class="folio-meta">
+              <ul class="painted-tools">
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/toolbox.webp" width="80"/><span class="tool-caption">Adaptive Agents</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/threejs.webp" width="80"/><span class="tool-caption">FEM</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/compass.webp" width="80"/><span class="tool-caption">Topology Optimization</span></li>
+              </ul>
+              <div class="project-actions">
+                <a class="text-button" data-dark-href="assets/showcase/omniforge.webp" data-light-href="assets/showcase/omniforge-light.webp" href="assets/showcase/omniforge-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article aria-labelledby="title-wiscomper" class="project-row project-wiscomper has-flow" id="wiscomper">
+        <details class="project-details">
+          <summary class="folio-summary">
+            <div class="folio-art">
+              <div class="art-frame">
+                <img alt="Wiscomper 智算视界紫晶几何手账水彩图景" class="art-poster" data-alt-en="Wiscomper floating crystal polyhedron above geometric sketchbook" data-alt-zh="Wiscomper 智算视界紫晶几何手账水彩图景" decoding="async" height="540" loading="lazy" src="assets/components/illustrations/wiscomper.webp?v=flow-v2" width="960"/>
+                <video aria-hidden="true" class="art-video flow-video" data-src="assets/profile/flow/wiscomper-loop.mp4?v=flow-v2" loop muted playsinline poster="assets/components/illustrations/wiscomper.webp?v=flow-v2" preload="none"></video>
+                <span aria-hidden="true" class="flow-chip"><span class="flow-dot"></span>FLOW</span>
+              </div>
+            </div>
+            <div class="folio-copy">
+              <div class="folio-brand">
+                <img alt="" height="40" src="assets/projects/wiscomper.png" width="40"/>
+                <div class="folio-brand-meta">
+                  <span class="project-tag">INTERACTIVE VISUALIZATION</span>
+                  <span class="project-state" data-en="Open source · Interactive visual workspace" data-zh="开源 · 交互可视化工作台">开源 · 交互可视化工作台</span>
+                </div>
+              </div>
+              <h3 id="title-wiscomper"><span data-en="Wiscomper" data-zh="Wiscomper · 智算视界">Wiscomper · 智算视界</span></h3>
+              <p class="folio-subtitle" data-en="An interactive visual generator for a world of ideas" data-zh="面向万象的交互可视化生成器">面向万象的交互可视化生成器</p>
+              <span class="folio-opener">
+                <span data-en="Explore this project" data-zh="打开这一页">打开这一页</span>
+                <span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span>
+              </span>
+            </div>
+          </summary>
+          <div class="folio-expanded">
+            <div class="project-detail-body">
+              <p><span data-en="Start with an idea, an image or a sketch. Agents coordinate Three.js, Canvas 2D, Manim and computational tools to make structures, motion, relationships and knowledge interactive. Rotate the view, adjust parameters, explore step by step and refine with natural language; version history and a knowledge graph connect the creative process." data-zh="从一句想法、一张图片或一幅草图开始。智能体编排 Three.js、Canvas 2D、Manim 与计算工具，将结构、运动、关系和知识转成可交互的画面。可以旋转观察、调节参数、逐步探索，再用自然语言继续修改；作品版本与知识图谱串联整个创作过程。">从一句想法、一张图片或一幅草图开始。智能体编排 Three.js、Canvas 2D、Manim 与计算工具，将结构、运动、关系和知识转成可交互的画面。可以旋转观察、调节参数、逐步探索，再用自然语言继续修改；作品版本与知识图谱串联整个创作过程。</span></p>
+              <ol class="project-steps">
+                <li><span data-en="Describe" data-zh="表达想法">表达想法</span></li>
+                <li><span data-en="Generate" data-zh="生成场景">生成场景</span></li>
+                <li><span data-en="Explore" data-zh="交互探索">交互探索</span></li>
+                <li><span data-en="Refine" data-zh="迭代作品">迭代作品</span></li>
+              </ol>
+            </div>
+            <div class="folio-meta">
+              <ul class="painted-tools">
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" height="80" src="assets/components/icons/threejs.webp" width="80"/><span class="tool-caption">Three.js</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" height="80" src="assets/components/icons/notebook.webp" width="80"/><span class="tool-caption">Canvas 2D</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" height="80" src="assets/components/icons/manim.webp" width="80"/><span class="tool-caption">Manim</span></li>
+              </ul>
+              <div class="project-actions">
+                <a class="pill-button pill-subtle" href="https://www.wiscomper.com/"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/notebook.webp" width="28"/><span data-en="Visit website" data-zh="访问官网">访问官网</span></a>
+                <a class="pill-button pill-subtle" href="https://github.com/rainbowyuyu/Wisdom_Computing_Perspective"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/github.webp" width="28"/><span data-en="Source code" data-zh="查看源码">查看源码</span></a>
+                <a class="text-button" data-dark-href="assets/showcase/wiscomper.webp" data-light-href="assets/showcase/wiscomper-light.webp" href="assets/showcase/wiscomper-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article aria-labelledby="title-ai-engineer" class="project-row project-ai-engineer" id="ai-engineer">
+        <details class="project-details">
+          <summary class="folio-summary">
+            <div class="folio-art">
+              <div class="art-frame">
+                <img alt="The AI Engineer 拱桥结构与游标卡尺水彩画" class="art-poster" decoding="async" height="540" loading="lazy" src="assets/components/illustrations/ai-engineer.webp?v=flow-v2" width="960"/>
+              </div>
+            </div>
+            <div class="folio-copy">
+              <div class="folio-brand">
+                <img alt="" height="40" src="assets/projects/ai-engineer.svg" width="40"/>
+                <div class="folio-brand-meta">
+                  <span class="project-tag">COMPUTATIONAL DESIGN</span>
+                  <span class="project-state" data-en="Research code · Open source" data-zh="研究代码 · 开源">研究代码 · 开源</span>
+                </div>
+              </div>
+              <h3 id="title-ai-engineer"><span data-en="The AI Engineer" data-zh="The AI Engineer">The AI Engineer</span></h3>
+              <p class="folio-subtitle" data-en="Design. Compute. Inspect. Iterate." data-zh="设计之后，继续计算与验证">设计之后，继续计算与验证</p>
+              <span class="folio-opener">
+                <span data-en="Explore this project" data-zh="打开这一页">打开这一页</span>
+                <span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span>
+              </span>
+            </div>
+          </summary>
+          <div class="folio-expanded">
+            <div class="project-detail-body">
+              <p><span data-en="Exploring an engineering workflow from natural-language requirements to design deliverables. Geometry processing, finite-element computation and optimization are organized around traceable evidence." data-zh="探索从自然语言需求到设计交付的工程流程。把几何处理、有限元计算和优化任务组织起来，以过程记录和计算结果支持设计判断。">探索从自然语言需求到设计交付的工程流程。把几何处理、有限元计算和优化任务组织起来，以过程记录和计算结果支持设计判断。</span></p>
+              <ol class="project-steps">
+                <li><span data-en="Intent" data-zh="意图">意图</span></li>
+                <li><span data-en="Geometry" data-zh="几何">几何</span></li>
+                <li><span data-en="Compute" data-zh="计算">计算</span></li>
+                <li><span data-en="Optimize" data-zh="优化">优化</span></li>
+              </ol>
+            </div>
+            <div class="folio-meta">
+              <ul class="painted-tools">
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/threejs.webp" width="80"/><span class="tool-caption">Geometry</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/threejs.webp" width="80"/><span class="tool-caption">FEM</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/compass.webp" width="80"/><span class="tool-caption">Optimization</span></li>
+              </ul>
+              <div class="project-actions">
+                <a class="pill-button pill-subtle" href="https://github.com/rainbowyuyu/ai_engineer"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/github.webp" width="28"/><span data-en="Open project" data-zh="查看项目">查看项目</span></a>
+                <a class="text-button" data-dark-href="assets/showcase/ai-engineer.webp" data-light-href="assets/showcase/ai-engineer-light.webp" href="assets/showcase/ai-engineer-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article aria-labelledby="title-ai-revolution" class="project-row project-ai-revolution" id="ai-revolution">
+        <details class="project-details">
+          <summary class="folio-summary">
+            <div class="folio-art">
+              <div class="art-frame">
+                <img alt="AI 进化史 胶片与折纸水晶鸟水彩画" class="art-poster" decoding="async" height="540" loading="lazy" src="assets/components/illustrations/ai-revolution.webp?v=flow-v2" width="960"/>
+              </div>
+            </div>
+            <div class="folio-copy">
+              <div class="folio-brand">
+                <img alt="" height="40" src="assets/projects/ai-revolution.svg" width="40"/>
+                <div class="folio-brand-meta">
+                  <span class="project-tag">IDEAS IN MOTION</span>
+                  <span class="project-state" data-en="Ongoing series · Open source" data-zh="系列创作 · 开源">系列创作 · 开源</span>
+                </div>
+              </div>
+              <h3 id="title-ai-revolution"><span data-en="The Evolution of AI" data-zh="AI 进化史">AI 进化史</span></h3>
+              <p class="folio-subtitle" data-en="A visual journey through the evolution of AI" data-zh="把 AI 的演进，讲成可以看见的故事">把 AI 的演进，讲成可以看见的故事</p>
+              <span class="folio-opener">
+                <span data-en="Explore this project" data-zh="打开这一页">打开这一页</span>
+                <span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span>
+              </span>
+            </div>
+          </summary>
+          <div class="folio-expanded">
+            <div class="project-detail-body">
+              <p><span data-en="A six-chapter route through animated explanations, visual narratives and reproducible experiments. Materials for the first five chapters are organized; further work is ongoing." data-zh="以六章路线组织动态演示、视觉叙事与可复现实验，让算法不只停留在名词上。前五章资料已整理，后续内容继续推进。">以六章路线组织动态演示、视觉叙事与可复现实验，让算法不只停留在名词上。前五章资料已整理，后续内容继续推进。</span></p>
+              <ol class="project-steps">
+                <li><span data-en="Question" data-zh="问题">问题</span></li>
+                <li><span data-en="Mechanism" data-zh="机制">机制</span></li>
+                <li><span data-en="Experiment" data-zh="实验">实验</span></li>
+                <li><span data-en="Explain" data-zh="表达">表达</span></li>
+              </ol>
+            </div>
+            <div class="folio-meta">
+              <ul class="painted-tools">
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/notebook.webp" width="80"/><span class="tool-caption">AI Education</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/film.webp" width="80"/><span class="tool-caption">Visual Narratives</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/toolbox.webp" width="80"/><span class="tool-caption">Experiments</span></li>
+              </ul>
+              <div class="project-actions">
+                <a class="pill-button pill-subtle" href="https://github.com/rainbowyuyu/AI_revolution"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/github.webp" width="28"/><span data-en="Source code" data-zh="查看源码">查看源码</span></a>
+                <a class="text-button" data-dark-href="assets/showcase/ai-revolution.webp" data-light-href="assets/showcase/ai-revolution-light.webp" href="assets/showcase/ai-revolution-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article aria-labelledby="title-science-studio" class="project-row project-science-studio" id="science-studio">
+        <details class="project-details">
+          <summary class="folio-summary">
+            <div class="folio-art">
+              <div class="art-frame">
+                <img alt="rainbow鱼科普工作台 摄影机望远镜与彩虹水彩画" class="art-poster" decoding="async" height="540" loading="lazy" src="assets/components/illustrations/science-studio.webp?v=flow-v2" width="960"/>
+              </div>
+            </div>
+            <div class="folio-copy">
+              <div class="folio-brand">
+                <img alt="" height="40" src="assets/projects/science-studio.svg" width="40"/>
+                <div class="folio-brand-meta">
+                  <span class="project-tag">SCIENCE / STORYTELLING</span>
+                  <span class="project-state" data-en="Ongoing creation · Open source" data-zh="持续创作 · 开源">持续创作 · 开源</span>
+                </div>
+              </div>
+              <h3 id="title-science-studio"><span data-en="rainbow鱼 · Science Studio" data-zh="rainbow鱼 · 科普工作台">rainbow鱼 · 科普工作台</span></h3>
+              <p class="folio-subtitle" data-en="Turning science questions into stories worth exploring" data-zh="把科学问题，变成值得追问的画面">把科学问题，变成值得追问的画面</p>
+              <span class="folio-opener">
+                <span data-en="Explore this project" data-zh="打开这一页">打开这一页</span>
+                <span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span>
+              </span>
+            </div>
+          </summary>
+          <div class="folio-expanded">
+            <div class="project-detail-body">
+              <p><span data-en="A workspace for scientific imagery, AI video editing, storyboards and animation components. It brings research material and production together to explain complex knowledge clearly." data-zh="组织科学影像、AI 视频编辑、分镜与动画组件。让选题、材料、画面和制作过程能够协作，让复杂知识有清晰、可信的表达。">组织科学影像、AI 视频编辑、分镜与动画组件。让选题、材料、画面和制作过程能够协作，让复杂知识有清晰、可信的表达。</span></p>
+              <ol class="project-steps">
+                <li><span data-en="Question" data-zh="选题">选题</span></li>
+                <li><span data-en="Script" data-zh="脚本">脚本</span></li>
+                <li><span data-en="Visuals" data-zh="画面">画面</span></li>
+                <li><span data-en="Produce" data-zh="制作">制作</span></li>
+              </ol>
+            </div>
+            <div class="folio-meta">
+              <ul class="painted-tools">
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/notebook.webp" width="80"/><span class="tool-caption">Science Communication</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/film.webp" width="80"/><span class="tool-caption">Video Tools</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/activity.webp" width="80"/><span class="tool-caption">Motion</span></li>
+              </ul>
+              <div class="project-actions">
+                <a class="pill-button pill-subtle" href="https://space.bilibili.com/343585138"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/film.webp" width="28"/><span data-en="Open project" data-zh="查看项目">查看项目</span></a>
+                <a class="pill-button pill-subtle" href="https://github.com/rainbowyuyu/Popula_science_video"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/github.webp" width="28"/><span data-en="Source code" data-zh="查看源码">查看源码</span></a>
+                <a class="text-button" data-dark-href="assets/showcase/science-studio.webp" data-light-href="assets/showcase/science-studio-light.webp" href="assets/showcase/science-studio-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article aria-labelledby="title-manim" class="project-row project-manim" id="manim">
+        <details class="project-details">
+          <summary class="folio-summary">
+            <div class="folio-art">
+              <div class="art-frame">
+                <img alt="Manim Extend Rainbow 翡翠立方体与轨道水彩画" class="art-poster" decoding="async" height="540" loading="lazy" src="assets/components/illustrations/manim.webp?v=flow-v2" width="960"/>
+              </div>
+            </div>
+            <div class="folio-copy">
+              <div class="folio-brand">
+                <img alt="" height="40" src="assets/projects/manim.svg" width="40"/>
+                <div class="folio-brand-meta">
+                  <span class="project-tag">VISUAL LEARNING TOOLS</span>
+                  <span class="project-state" data-en="Animation components · Open source" data-zh="动画组件 · 开源">动画组件 · 开源</span>
+                </div>
+              </div>
+              <h3 id="title-manim"><span data-en="Manim Extend Rainbow" data-zh="Manim Extend Rainbow">Manim Extend Rainbow</span></h3>
+              <p class="folio-subtitle" data-en="Giving algorithms and structures a visual language" data-zh="让算法和结构，有直观的表达">让算法和结构，有直观的表达</p>
+              <span class="folio-opener">
+                <span data-en="Explore this project" data-zh="打开这一页">打开这一页</span>
+                <span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span>
+              </span>
+            </div>
+          </summary>
+          <div class="folio-expanded">
+            <div class="project-detail-body">
+              <p><span data-en="Manim extensions, animation components and examples for mathematics and science communication. Abstract relationships become visible motion, and each production informs the next." data-zh="为数学和科普创作整理 Manim 扩展、动画组件与示例。让抽象关系拥有直观的运动，让制作经验成为下一次创作的起点。">为数学和科普创作整理 Manim 扩展、动画组件与示例。让抽象关系拥有直观的运动，让制作经验成为下一次创作的起点。</span></p>
+              <ol class="project-steps">
+                <li><span data-en="Abstract" data-zh="抽象">抽象</span></li>
+                <li><span data-en="Compose" data-zh="构图">构图</span></li>
+                <li><span data-en="Animate" data-zh="运动">运动</span></li>
+                <li><span data-en="Reuse" data-zh="复用">复用</span></li>
+              </ol>
+            </div>
+            <div class="folio-meta">
+              <ul class="painted-tools">
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/python.webp" width="80"/><span class="tool-caption">Python</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/manim.webp" width="80"/><span class="tool-caption">Manim</span></li>
+                <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="80" src="assets/components/icons/manim.webp" width="80"/><span class="tool-caption">Creative Coding</span></li>
+              </ul>
+              <div class="project-actions">
+                <a class="pill-button pill-subtle" href="https://github.com/rainbowyuyu/manim_extend_rainbow"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/github.webp" width="28"/><span data-en="Open project" data-zh="查看项目">查看项目</span></a>
+                <a class="text-button" data-dark-href="assets/showcase/manim.webp" data-light-href="assets/showcase/manim-light.webp" href="assets/showcase/manim-light.webp" rel="noopener" target="_blank"><span data-en="Original project artwork" data-zh="原始项目封面">原始项目封面</span> ↗</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="toolkit-title" class="section toolkit-section wrap" id="toolbox">
+    <div aria-hidden="true" class="divider-wrap"><img alt="" class="painted-divider" height="80" loading="lazy" src="assets/components/icons/divider-fish.png" width="1200"/></div>
+    <div class="section-heading">
+      <div>
+        <p class="section-eyebrow" data-en="CRAFT &amp; INSTRUMENTS" data-zh="研究与创作工具">研究与创作工具</p>
+        <h2 id="toolkit-title"><span data-en="A toolkit for curiosity." data-zh="我的随身工具箱">我的随身工具箱</span></h2>
+      </div>
+      <p data-en="Tools for solving problems. Work that shows what they can do." data-zh="用工具解决问题，用作品说明能力。">用工具解决问题，用作品说明能力。</p>
+    </div>
+
+    <div class="tool-shelves">
+      <article class="tool-shelf">
+        <div class="tool-shelf-copy">
+          <h3><span data-en="Research &amp; computing" data-zh="研究与计算">研究与计算</span></h3>
+          <p data-en="From observations and models to inspectable evidence." data-zh="从观测与模型，到可以检查的证据。">从观测与模型，到可以检查的证据。</p>
+          <ul class="painted-tools">
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/python.webp" width="88"/><span class="tool-caption">Python</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/pytorch.webp" width="88"/><span class="tool-caption">PyTorch</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/matlab.webp" width="88"/><span class="tool-caption">MATLAB</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/openfast.webp" width="88"/><span class="tool-caption">OpenFAST<br/>FAST.Farm</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/latex.webp" width="88"/><span class="tool-caption">LaTeX</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="tool-shelf">
+        <div class="tool-shelf-copy">
+          <h3><span data-en="Engineering &amp; building" data-zh="工程与构建">工程与构建</span></h3>
+          <p data-en="Bringing tools together to make ideas run." data-zh="让工具协作，让想法成为可运行的作品。">让工具协作，让想法成为可运行的作品。</p>
+          <ul class="painted-tools">
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/typescript.webp" width="88"/><span class="tool-caption">TypeScript</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/threejs.webp" width="88"/><span class="tool-caption">Three.js</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/docker.webp" width="88"/><span class="tool-caption">Docker</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/git.webp" width="88"/><span class="tool-caption">Git</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/mysql.webp" width="88"/><span class="tool-caption">MySQL</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="tool-shelf">
+        <div class="tool-shelf-copy">
+          <h3><span data-en="Motion &amp; storytelling" data-zh="影像与表达">影像与表达</span></h3>
+          <p data-en="Explaining complex ideas through images and motion." data-zh="用图像、动画和故事解释复杂问题。">用图像、动画和故事解释复杂问题。</p>
+          <ul class="painted-tools">
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/manim.webp" width="88"/><span class="tool-caption">Manim</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/blender.webp" width="88"/><span class="tool-caption">Blender</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/photoshop.webp" width="88"/><span class="tool-caption">Photoshop</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/premiere.webp" width="88"/><span class="tool-caption">Premiere</span></li>
+            <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="88" src="assets/components/icons/after-effects.webp" width="88"/><span class="tool-caption">After Effects</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <details class="toolbox-more activity-more">
+      <summary>
+        <span class="summary-title"><img alt="" aria-hidden="true" class="drawer-icon" decoding="async" height="48" src="assets/components/icons/toolbox.webp" width="48"/><span data-en="More tools I use" data-zh="还有一些熟悉的工具">还有一些熟悉的工具</span></span>
+        <span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span>
+      </summary>
+      <div class="drawer-content">
+        <ul class="painted-tools">
+          <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="84" src="assets/components/icons/c.webp" width="84"/><span class="tool-caption">C</span></li>
+          <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="84" src="assets/components/icons/cpp.webp" width="84"/><span class="tool-caption">C++</span></li>
+          <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="84" src="assets/components/icons/java.webp" width="84"/><span class="tool-caption">Java</span></li>
+          <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="84" src="assets/components/icons/github.webp" width="84"/><span class="tool-caption">GitHub</span></li>
+          <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="84" src="assets/components/icons/markdown.webp" width="84"/><span class="tool-caption">Markdown</span></li>
+          <li class="painted-tool"><img alt="" aria-hidden="true" class="tool-glyph" decoding="async" height="84" src="assets/components/icons/audition.webp" width="84"/><span class="tool-caption">Audition</span></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section aria-labelledby="activity-title" class="section activity-section" id="activity">
+    <div class="wrap">
+      <div aria-hidden="true" class="divider-wrap"><img alt="" class="painted-divider" height="80" loading="lazy" src="assets/components/icons/divider-fish.png" width="1200"/></div>
+      <div class="section-heading">
+        <div>
+          <p class="section-eyebrow" data-en="OBSERVATORY" data-zh="公开记录">公开记录</p>
+          <h2 id="activity-title"><span data-en="Small steps, every day." data-zh="让每一天，留下痕迹。">让每一天，留下痕迹。</span></h2>
+        </div>
+        <p data-en="Research, building and creating—one small step at a time." data-zh="研究、构建、创作，慢慢长成自己的风景。">研究、构建、创作，慢慢长成自己的风景。</p>
+      </div>
+      <p class="activity-status" id="activity-status"></p>
+
+      <div class="activity-dashboard">
+        <div class="metrics-grid">
+          <figure class="metric-card">
+            <picture><source data-theme-source media="(prefers-color-scheme: dark)" srcset="github-metrics/base-dark.svg?v=icons-v8"/><img alt="GitHub 数据概览" data-activity-source="github-metrics/base.svg" data-alt-en="GitHub at a glance" data-alt-zh="GitHub 数据概览" data-dark-src="github-metrics/base-dark.svg?v=icons-v8" data-light-src="github-metrics/base-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/base-light.svg?v=icons-v8"/></picture>
+            <p class="image-unavailable" hidden><span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">卡片暂不可用，等待下一次更新。</span></p>
+          </figure>
+          <figure class="metric-card">
+            <picture><source data-theme-source media="(prefers-color-scheme: dark)" srcset="github-metrics/languages.indepth-dark.svg?v=icons-v8"/><img alt="代码中的语言" data-activity-source="github-metrics/languages.indepth.svg" data-alt-en="Languages in the code" data-alt-zh="代码中的语言" data-dark-src="github-metrics/languages.indepth-dark.svg?v=icons-v8" data-light-src="github-metrics/languages.indepth-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/languages.indepth-light.svg?v=icons-v8"/></picture>
+            <p class="image-unavailable" hidden><span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">卡片暂不可用，等待下一次更新。</span></p>
+          </figure>
+          <figure class="metric-card">
+            <picture><source data-theme-source media="(prefers-color-scheme: dark)" srcset="github-metrics/habits.charts-dark.svg?v=icons-v8"/><img alt="编码习惯" data-activity-source="github-metrics/habits.charts.svg" data-alt-en="Coding habits" data-alt-zh="编码习惯" data-dark-src="github-metrics/habits.charts-dark.svg?v=icons-v8" data-light-src="github-metrics/habits.charts-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/habits.charts-light.svg?v=icons-v8"/></picture>
+            <p class="image-unavailable" hidden><span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">卡片暂不可用，等待下一次更新。</span></p>
+          </figure>
+          <figure class="metric-card">
+            <picture><source data-theme-source media="(prefers-color-scheme: dark)" srcset="github-metrics/wakatime-dark.svg?v=icons-v8"/><img alt="编码时间 · WakaTime" data-activity-source="github-metrics/wakatime.svg" data-alt-en="Coding time · WakaTime" data-alt-zh="编码时间 · WakaTime" data-dark-src="github-metrics/wakatime-dark.svg?v=icons-v8" data-light-src="github-metrics/wakatime-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/wakatime-light.svg?v=icons-v8"/></picture>
+            <p class="image-unavailable" hidden><span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">卡片暂不可用，等待下一次更新。</span></p>
+            <p class="section-footnote"><span data-en="Based on real coding activity from the last 7 days. Refer to the card and update status for the reporting time; the latest snapshot is retained if a refresh fails." data-zh="基于最近 7 天的真实编码记录，具体时间以卡片及更新状态为准；更新失败时保留最近一次快照。">基于最近 7 天的真实编码记录，具体时间以卡片及更新状态为准；更新失败时保留最近一次快照。</span></p>
+          </figure>
+        </div>
+        <div class="activity-streak">
+          <figure class="metric-card">
+            <picture><source data-theme-source media="(prefers-color-scheme: dark)" srcset="github-metrics/streak-dark.svg?v=icons-v8"/><img alt="贡献连续记录" data-activity-source="github-metrics/streak.svg" data-alt-en="Contribution streak" data-alt-zh="贡献连续记录" data-dark-src="github-metrics/streak-dark.svg?v=icons-v8" data-light-src="github-metrics/streak-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/streak-light.svg?v=icons-v8"/></picture>
+            <p class="image-unavailable" hidden><span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">卡片暂不可用，等待下一次更新。</span></p>
+          </figure>
+        </div>
+      </div>
+
+      <div class="contribution-scene">
+        <figure class="metric-card">
+          <picture><source data-motion-source media="(prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-rainbow-dark.svg?v=studio-v6"/><img alt="三维贡献图景" class="animated-contribution" data-alt-en="Contributions in three dimensions" data-alt-zh="三维贡献图景" data-animated-src="profile-3d-contrib/profile-rainbow-dark.svg?v=studio-v6" data-light-src="profile-3d-contrib/profile-rainbow-light.svg?v=studio-v6" data-light-static-src="profile-3d-contrib/profile-rainbow-light-static.svg?v=studio-v6" data-static-src="profile-3d-contrib/profile-rainbow-dark-static.svg?v=studio-v6" decoding="async" loading="lazy" src="profile-3d-contrib/profile-rainbow-light.svg?v=studio-v6"/></picture>
+          <p class="image-unavailable" hidden><span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">卡片暂不可用，等待下一次更新。</span></p>
+        </figure>
+      </div>
+
+      <details class="activity-more">
+        <summary>
+          <span class="summary-title"><img alt="" aria-hidden="true" class="drawer-icon" decoding="async" height="48" src="assets/components/icons/calendar.webp" width="48"/><span data-en="Contribution animation &amp; full calendar" data-zh="打开贡献动画与完整日历">打开贡献动画与完整日历</span></span>
+          <span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span>
+        </summary>
+        <div class="drawer-content">
+          <figure class="metric-card">
+            <picture><source data-motion-source media="(prefers-color-scheme: dark)" srcset="profile-snake-contrib/github-contribution-grid-snake-dark.svg"/><img alt="贡献贪吃蛇" class="animated-contribution" data-alt-en="Contribution snake" data-alt-zh="贡献贪吃蛇" data-animated-src="profile-snake-contrib/github-contribution-grid-snake-dark.svg" data-light-src="profile-snake-contrib/github-contribution-grid-snake.svg" data-light-static-src="profile-snake-contrib/github-contribution-grid-snake-static-light.svg" data-static-src="profile-snake-contrib/github-contribution-grid-snake-static.svg" decoding="async" loading="lazy" src="profile-snake-contrib/github-contribution-grid-snake.svg"/></picture>
+            <p class="image-unavailable" hidden><span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">卡片暂不可用，等待下一次更新。</span></p>
+          </figure>
+          <div class="metrics-grid">
+            <figure class="metric-card">
+              <picture><source data-theme-source media="(prefers-color-scheme: dark)" srcset="github-metrics/calendar.full-dark.svg?v=icons-v8"/><img alt="全年贡献日历" data-activity-source="github-metrics/calendar.full.svg" data-alt-en="Full-year calendar" data-alt-zh="全年贡献日历" data-dark-src="github-metrics/calendar.full-dark.svg?v=icons-v8" data-light-src="github-metrics/calendar.full-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/calendar.full-light.svg?v=icons-v8"/></picture>
+              <p class="image-unavailable" hidden><span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">卡片暂不可用，等待下一次更新。</span></p>
+            </figure>
+            <figure class="metric-card">
+              <picture><source data-theme-source media="(prefers-color-scheme: dark)" srcset="github-metrics/activity-dark.svg?v=icons-v8"/><img alt="近 30 天公开活动" data-activity-source="github-metrics/activity.svg" data-alt-en="Public activity · Last 30 days" data-alt-zh="近 30 天公开活动" data-dark-src="github-metrics/activity-dark.svg?v=icons-v8" data-light-src="github-metrics/activity-light.svg?v=icons-v8" decoding="async" loading="lazy" src="github-metrics/activity-light.svg?v=icons-v8"/></picture>
+              <p class="image-unavailable" hidden><span data-en="This card is unavailable; awaiting a future update." data-zh="卡片暂不可用，等待下一次更新。">卡片暂不可用，等待下一次更新。</span></p>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="activity-more archive-cards">
+        <summary>
+          <span class="summary-title"><img alt="" aria-hidden="true" class="drawer-icon" decoding="async" height="48" src="assets/components/icons/archive.webp" width="48"/><span data-en="Archives &amp; update records" data-zh="历史快照与更新记录">历史快照与更新记录</span></span>
+          <span class="disclosure-action"><span class="disclosure-label">展开</span><span aria-hidden="true" class="plus"></span></span>
+        </summary>
+        <div class="drawer-content">
+          <p data-en="Older cards remain in the repository archive with their original dates and data." data-zh="旧卡片保留在仓库档案中，时间与数据以原文件为准。">旧卡片保留在仓库档案中，时间与数据以原文件为准。</p>
+          <div class="project-actions">
+            <a class="pill-button pill-subtle" href="https://github.com/rainbowyuyu/rainbowyuyu/tree/main/github-metrics"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/archive.webp" width="28"/><span data-en="Browse archived cards" data-zh="浏览历史卡片">浏览历史卡片</span></a>
+            <a class="pill-button pill-subtle" href="https://github.com/rainbowyuyu/rainbowyuyu/actions"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/calendar.webp" width="28"/><span data-en="Update history" data-zh="自动更新记录">自动更新记录</span></a>
+            <a class="pill-button pill-subtle" href="assets/profile/activity-status.json"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/activity.webp" width="28"/><span data-en="Data status" data-zh="数据状态">数据状态</span></a>
+          </div>
+        </div>
+      </details>
+
+      <p class="section-footnote" data-en="Daily jobs refresh measured activity. Check card timestamps; unavailable sources retain the last successful snapshot." data-zh="每日任务更新真实记录；以卡片时间判断时效，来源暂不可用时保留上次成功快照。">每日任务更新真实记录；以卡片时间判断时效，来源暂不可用时保留上次成功快照。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="about-title" class="section about-section wrap" id="about">
+    <div aria-hidden="true" class="divider-wrap"><img alt="" class="painted-divider" height="80" loading="lazy" src="assets/components/icons/divider-fish.png" width="1200"/></div>
+    <div class="about-art">
+      <div class="art-frame">
+        <img alt="手绘笔记本、棱镜彩虹与画笔静物" data-alt-en="Linen field journal, crystal prism spectrum and watercolor brushes" data-alt-zh="手绘笔记本、棱镜彩虹与画笔静物" decoding="async" height="540" loading="lazy" src="assets/components/illustrations/notebook.webp?v=flow-v2" width="960"/>
+      </div>
+    </div>
+    <div class="about-copy">
+      <p class="section-eyebrow" data-en="ATELIER NOTE" data-zh="关于工作室">关于工作室</p>
+      <h2 id="about-title"><span data-en="Science meets imagination." data-zh="连接科学与想象。">连接科学与想象。</span></h2>
+      <p class="about-lead" data-en="I’m rainbow鱼, a PhD student at Zhejiang University." data-zh="我是 rainbow鱼，浙江大学博士在读。">我是 rainbow鱼，浙江大学博士在读。</p>
+      <p data-en="I explore AI, physical simulation and engineering, and turn complex ideas into visual, interactive work. Rigour in research; imagination in expression." data-zh="在 AI、物理仿真与工程之间探索，也把复杂知识做成可视、可交互的作品。研究需要严谨，表达可以有想象力。">在 AI、物理仿真与工程之间探索，也把复杂知识做成可视、可交互的作品。研究需要严谨，表达可以有想象力。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="contact-title" class="contact-section" id="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <h2 id="contact-title"><span data-en="Let’s write the next page." data-zh="下一页，一起写。">下一页，一起写。</span></h2>
+        <p data-en="For research, engineering tools, or an idea worth building." data-zh="关于研究、工程工具，或一个值得动手的想法。">关于研究、工程工具，或一个值得动手的想法。</p>
+      </div>
+      <div class="contact-actions">
+        <a class="pill-button pill-primary" href="https://github.com/rainbowyuyu"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/github.webp" width="28"/><span data-en="GitHub" data-zh="GitHub">GitHub</span></a>
+        <a class="pill-button pill-secondary" href="https://space.bilibili.com/343585138"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/film.webp" width="28"/><span data-en="Science films" data-zh="科学影像">科学影像</span></a>
+        <a class="pill-button pill-secondary" href="https://www.wiscomper.com/"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/notebook.webp" width="28"/><span data-en="Wiscomper" data-zh="智算视界">智算视界</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap">
+  <a class="footer-brand" href="#top"><img alt="" data-dark-src="assets/profile/studio/logo-dark.png" data-light-src="assets/profile/studio/logo-light.png" height="34" src="assets/profile/studio/logo-light.png" width="28"/>rainbow鱼</a>
+  <p>© <span id="copyright-year">2026</span> · <span data-en="Stay curious. Keep creating." data-zh="保持好奇，持续创造。">保持好奇，持续创造。</span></p>
+  <a class="text-button" href="THIRD_PARTY_NOTICES.md"><span data-en="Credits" data-zh="素材与组件">素材与组件</span> ↗</a>
+</footer>
+
 <dialog aria-labelledby="command-title" class="command-dialog" id="command-dialog">
-<div class="command-header">
-<h2 class="command-heading" id="command-title">
-<span data-en="Jump to" data-zh="快速前往">
-      快速前往
-     </span>
-</h2>
-<button aria-label="关闭快捷导航" class="icon-button" data-label-en="Close quick navigation" data-label-zh="关闭快捷导航" id="command-close" type="button">
-     ×
-    </button>
-</div>
-<label class="sr-only" for="command-search">
-<span data-en="Search projects or pages" data-zh="搜索项目或页面">
-     搜索项目或页面
-    </span>
-</label>
-<input autocomplete="off" data-placeholder-en="Search projects or pages…" data-placeholder-zh="搜索项目或页面…" id="command-search" placeholder="搜索项目或页面…" type="search"/>
-<div class="command-list" id="command-list">
-<a data-search="toolkit skills 技能 工具箱 Python Manim Blender" href="#toolbox"><span><span data-en="My toolkit" data-zh="我的工具箱">我的工具箱</span></span><small>Toolkit</small></a><a data-search="projects 作品 Work" href="#projects">
-<span data-en="Work" data-zh="作品">
-      作品
-     </span>
-<span aria-hidden="true"><img alt="" aria-hidden="true" class="command-icon" decoding="async" height="30" src="assets/components/icons/compass.webp" width="30"/></span>
-</a>
-<a data-search="activity 动态与统计 Activity &amp; statistics" href="#activity">
-<span data-en="Activity &amp; statistics" data-zh="动态与统计">
-      动态与统计
-     </span>
-<span aria-hidden="true"><img alt="" aria-hidden="true" class="command-icon" decoding="async" height="30" src="assets/components/icons/compass.webp" width="30"/></span>
-</a>
-<a data-search="about 关于 · 浙江大学博士在读 About · ZJU PhD student" href="#about">
-<span data-en="About · ZJU PhD student" data-zh="关于 · 浙江大学博士在读">
-      关于 · 浙江大学博士在读
-     </span>
-<span aria-hidden="true"><img alt="" aria-hidden="true" class="command-icon" decoding="async" height="30" src="assets/components/icons/compass.webp" width="30"/></span>
-</a>
-<a data-search="contact 联系 Connect" href="#contact">
-<span data-en="Connect" data-zh="联系">
-      联系
-     </span>
-<span aria-hidden="true"><img alt="" aria-hidden="true" class="command-icon" decoding="async" height="30" src="assets/components/icons/compass.webp" width="30"/></span>
-</a>
-<a data-search="physcast PhysCast PhysCast" href="#physcast">
-<span data-en="PhysCast" data-zh="PhysCast">
-      PhysCast
-     </span>
-<span aria-hidden="true"><img alt="" aria-hidden="true" class="command-icon" decoding="async" height="30" src="assets/components/icons/compass.webp" width="30"/></span>
-</a>
-<a data-search="omniforge OmniForge · 万象工坊 OmniForge" href="#omniforge">
-<span data-en="OmniForge" data-zh="OmniForge · 万象工坊">
-      OmniForge · 万象工坊
-     </span>
-<span aria-hidden="true"><img alt="" aria-hidden="true" class="command-icon" decoding="async" height="30" src="assets/components/icons/compass.webp" width="30"/></span>
-</a>
-<a data-search="wiscomper Wiscomper · 智算视界 Wiscomper" href="#wiscomper">
-<span data-en="Wiscomper" data-zh="Wiscomper · 智算视界">
-      Wiscomper · 智算视界
-     </span>
-<span aria-hidden="true"><img alt="" aria-hidden="true" class="command-icon" decoding="async" height="30" src="assets/components/icons/compass.webp" width="30"/></span>
-</a>
-<a data-search="ai-engineer The AI Engineer The AI Engineer" href="#ai-engineer">
-<span data-en="The AI Engineer" data-zh="The AI Engineer">
-      The AI Engineer
-     </span>
-<span aria-hidden="true"><img alt="" aria-hidden="true" class="command-icon" decoding="async" height="30" src="assets/components/icons/compass.webp" width="30"/></span>
-</a>
-<a data-search="ai-revolution AI 进化史 The Evolution of AI" href="#ai-revolution">
-<span data-en="The Evolution of AI" data-zh="AI 进化史">
-      AI 进化史
-     </span>
-<span aria-hidden="true"><img alt="" aria-hidden="true" class="command-icon" decoding="async" height="30" src="assets/components/icons/compass.webp" width="30"/></span>
-</a>
-<a data-search="science-studio rainbow鱼科普工作台 rainbow鱼 Science Studio" href="#science-studio">
-<span data-en="rainbow鱼 Science Studio" data-zh="rainbow鱼科普工作台">
-      rainbow鱼科普工作台
-     </span>
-<span aria-hidden="true"><img alt="" aria-hidden="true" class="command-icon" decoding="async" height="30" src="assets/components/icons/compass.webp" width="30"/></span>
-</a>
-<a data-search="manim Manim Extend Rainbow Manim Extend Rainbow" href="#manim">
-<span data-en="Manim Extend Rainbow" data-zh="Manim Extend Rainbow">
-      Manim Extend Rainbow
-     </span>
-<span aria-hidden="true"><img alt="" aria-hidden="true" class="command-icon" decoding="async" height="30" src="assets/components/icons/compass.webp" width="30"/></span>
-</a>
-</div>
-<p class="command-empty" hidden="" id="command-empty">
-<span data-en="No matches. Try a project name." data-zh="没有匹配结果，试试项目名称。">
-     没有匹配结果，试试项目名称。
-    </span>
-</p>
-<p class="command-footer">
-<span data-en="Type to search · Arrows to select · Enter to go · Esc to close" data-zh="输入搜索 · 方向键选择 · Enter 前往 · Esc 关闭">
-     输入搜索 · 方向键选择 · Enter 前往 · Esc 关闭
-    </span>
-</p>
+  <div class="command-header">
+    <h2 class="command-heading" id="command-title"><span data-en="Jump to" data-zh="快速前往">快速前往</span></h2>
+    <button aria-label="关闭快捷导航" class="icon-button" data-label-en="Close quick navigation" data-label-zh="关闭快捷导航" id="command-close" type="button">×</button>
+  </div>
+  <label class="sr-only" for="command-search"><span data-en="Search projects or pages" data-zh="搜索项目或页面">搜索项目或页面</span></label>
+  <input autocomplete="off" data-placeholder-en="Search projects or pages…" data-placeholder-zh="搜索项目或页面…" id="command-search" placeholder="搜索项目或页面…" type="search"/>
+  <div class="command-list" id="command-list">
+    <a data-search="projects 作品 Work" href="#projects"><span data-en="Work" data-zh="作品">作品</span><small>Projects</small></a>
+    <a data-search="toolkit skills 技能 工具箱 Python Manim Blender" href="#toolbox"><span data-en="My toolkit" data-zh="我的工具箱">我的工具箱</span><small>Toolkit</small></a>
+    <a data-search="activity 动态与统计 Activity &amp; statistics" href="#activity"><span data-en="Activity &amp; statistics" data-zh="动态与统计">动态与统计</span><small>Activity</small></a>
+    <a data-search="about 关于 · 浙江大学博士在读 About · ZJU PhD student" href="#about"><span data-en="About · ZJU PhD student" data-zh="关于 · 浙江大学博士在读">关于 · 浙江大学博士在读</span><small>About</small></a>
+    <a data-search="contact 联系 Connect" href="#contact"><span data-en="Connect" data-zh="联系">联系</span><small>Connect</small></a>
+    <a data-search="physcast PhysCast 风电 尾流" href="#physcast"><span data-en="PhysCast" data-zh="PhysCast">PhysCast</span><small>Flow</small></a>
+    <a data-search="omniforge OmniForge 万象工坊 拓扑优化" href="#omniforge"><span data-en="OmniForge" data-zh="OmniForge · 万象工坊">OmniForge · 万象工坊</span><small>Flow</small></a>
+    <a data-search="wiscomper Wiscomper 智算视界 Three.js" href="#wiscomper"><span data-en="Wiscomper" data-zh="Wiscomper · 智算视界">Wiscomper · 智算视界</span><small>Flow</small></a>
+    <a data-search="ai-engineer The AI Engineer 有限元" href="#ai-engineer"><span data-en="The AI Engineer" data-zh="The AI Engineer">The AI Engineer</span><small>Project</small></a>
+    <a data-search="ai-revolution AI 进化史 The Evolution of AI" href="#ai-revolution"><span data-en="The Evolution of AI" data-zh="AI 进化史">AI 进化史</span><small>Project</small></a>
+    <a data-search="science-studio rainbow鱼科普工作台 Science Studio" href="#science-studio"><span data-en="rainbow鱼 Science Studio" data-zh="rainbow鱼 · 科普工作台">rainbow鱼 · 科普工作台</span><small>Project</small></a>
+    <a data-search="manim Manim Extend Rainbow" href="#manim"><span data-en="Manim Extend Rainbow" data-zh="Manim Extend Rainbow">Manim Extend Rainbow</span><small>Project</small></a>
+  </div>
+  <p class="command-empty" hidden id="command-empty"><span data-en="No matches. Try a project name." data-zh="没有匹配结果，试试项目名称。">没有匹配结果，试试项目名称。</span></p>
+  <p class="command-footer"><span data-en="Type to search · Arrows to select · Enter to go · Esc to close" data-zh="输入搜索 · 方向键选择 · Enter 前往 · Esc 关闭">输入搜索 · 方向键选择 · Enter 前往 · Esc 关闭</span></p>
 </dialog>
 </body>
 </html>

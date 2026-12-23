@@ -64,20 +64,20 @@
       "sha256": "0fcaea723d207600e3247c55dfcbb97509765a0754557fe62d55e341e63369e7"
     },
     "hero-dark.jpg": {
-      "bytes": 158367,
-      "sha256": "e4a0378dd1fb91e8a72f1afc325acfcfcead374aedd55c597b5e988b1a0177d1"
+      "bytes": 226038,
+      "sha256": "25763d4eec2db095d0b13aeec285a32896c4ea2f178b095ccb051452fdfae6f4"
     },
     "hero-dark.webp": {
-      "bytes": 151310,
-      "sha256": "1281b9b9cdf16f04bc585d13a91822dd07b34d011ff2108883d4af42a6e4686e"
+      "bytes": 131622,
+      "sha256": "923aa17c365defbe838514c76bbb11c216b6985428cab72df50006937ca8f6b3"
     },
     "hero-light.jpg": {
-      "bytes": 169026,
-      "sha256": "6802e932fc4fffd873a6e4df84c5dd118dcb285353b727902ff6a07a9f2a8fcc"
+      "bytes": 212152,
+      "sha256": "7cd73e90255d0ee0befe4dbda369a56ca46476b045e785c18bc11731b58f0a16"
     },
     "hero-light.webp": {
-      "bytes": 186182,
-      "sha256": "af4de8126c64a7435e19fd404d9632ce13cd2c48ef8ddde9b9a19d470a19996d"
+      "bytes": 118486,
+      "sha256": "c00946f44f587057a1c7a7ddc9fd41300315add4f78219218448f94e2bcaad1f"
     },
     "hourglass.png": {
       "bytes": 54558,
@@ -100,12 +100,64 @@
       "sha256": "84c9cbaf025f81de143b7c2211bb5896fdc403e7a403a230591d038dcccf887a"
     },
     "scene-dark.webp": {
-      "bytes": 154690,
-      "sha256": "e7b3b95cb3bde3c0e1316d2eb35993d3e18b430aa2c1c61c46ce02d6c56cf304"
+      "bytes": 131622,
+      "sha256": "923aa17c365defbe838514c76bbb11c216b6985428cab72df50006937ca8f6b3"
     },
     "scene-light.webp": {
-      "bytes": 190562,
-      "sha256": "b65da48fa04e476e5c5613c768ea7bef6dbc1c913bfcd37f6d6ca24a0dda3409"
+      "bytes": 118486,
+      "sha256": "c00946f44f587057a1c7a7ddc9fd41300315add4f78219218448f94e2bcaad1f"
+    }
+  },
+  "updated_at": "2026-12-23",
+  "v2_edition": {
+    "date": "2026-12-23",
+    "models": {
+      "illustration": "Nano Banana 3 (gemini-nano-banana-3)",
+      "animation": "Google Flow (Omni 1.2 Flash, 16:9 720p -> seamless crossfade loops)"
+    },
+    "use": "Original hand-painted concept illustrations and subtle living cinema loops for rainbow鱼 public homepage and GitHub profile; not experiment outputs or generated portraits.",
+    "character_continuity": "Preserves the existing rainbow鱼 curious scholar character, iconic R-fish logo, and distinct per-project palettes (PhysCast cerulean-teal, OmniForge warm amber-copper, Wiscomper amethyst-violet)."
+  },
+  "flow_assets": {
+    "assets/profile/flow/hero-dark-loop.mp4": {
+      "bytes": 460511,
+      "sha256": "c79f469a824f5b1a24ddb8fed55d21bfdea75a8c933bf1df479393b92614c720"
+    },
+    "assets/profile/flow/hero-light-loop.mp4": {
+      "bytes": 440735,
+      "sha256": "a4cc676b1adcf815c0e610fa61c1a56853d95b9fea0ed1bac6a19129e0de851e"
+    },
+    "assets/profile/flow/omniforge-flow.webp": {
+      "bytes": 1123994,
+      "sha256": "e09bca13487a35be856184bc4ba431fa9b1ba2bce0db65eec3c8c5f2d7011301"
+    },
+    "assets/profile/flow/omniforge-loop.mp4": {
+      "bytes": 445307,
+      "sha256": "edd150f209c78cb1ab01afadc88c542f657397cee04aa858519382e96f31fc8b"
+    },
+    "assets/profile/flow/physcast-flow.webp": {
+      "bytes": 763660,
+      "sha256": "b7b736c83a4784a05c061307d8525e3a8d4e1cd67454129e8ed8627117ef526f"
+    },
+    "assets/profile/flow/physcast-loop.mp4": {
+      "bytes": 451330,
+      "sha256": "babde520069c421ba49082d5ab603ac1ccfee374d9bfa0618a7c56c7f8262c59"
+    },
+    "assets/profile/flow/wiscomper-flow.webp": {
+      "bytes": 864498,
+      "sha256": "bcb7ba1ce1ec31d62552c8987c72df1ae5677c6f05b76ef86df6305e879c059a"
+    },
+    "assets/profile/flow/wiscomper-loop.mp4": {
+      "bytes": 383348,
+      "sha256": "81a69e11ed4b3c96dcc2e638985700a84e465bf6e8ac95b064c676e0c9ee38a1"
+    },
+    "assets/readme/profile-banner-dark-flow.webp": {
+      "bytes": 1345626,
+      "sha256": "8dd773db3b447044b5fc5f99fbbd4765ee25a72f611bf4dc308e68c62442c0a6"
+    },
+    "assets/readme/profile-banner-light-flow.webp": {
+      "bytes": 1303596,
+      "sha256": "3ec8964bdd01e404f7924f8d80ee3e51c5b22d23f6ef2b6892adf0547c70f35b"
     }
   }
 }
