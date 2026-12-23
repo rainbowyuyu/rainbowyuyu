@@ -116,48 +116,49 @@
       "animation": "Google Flow (Omni 1.2 Flash, 16:9 720p -> seamless crossfade loops)"
     },
     "use": "Original hand-painted concept illustrations and subtle living cinema loops for rainbow鱼 public homepage and GitHub profile; not experiment outputs or generated portraits.",
-    "character_continuity": "Preserves the existing rainbow鱼 curious scholar character, iconic R-fish logo, and distinct per-project palettes (PhysCast cerulean-teal, OmniForge warm amber-copper, Wiscomper amethyst-violet)."
+    "character_continuity": "Preserves the existing rainbow鱼 curious scholar character, iconic R-fish logo, and distinct per-project palettes (PhysCast cerulean-teal, OmniForge warm amber-copper, Wiscomper amethyst-violet).",
+    "animation": "Google Flow /animate First=Last Frame closed loops (Omni 1.2 Flash 16:9 720p, 6s native seamless cycle, CAS contrast-adaptive sharpening, zero xfade ghosting)"
   },
   "flow_assets": {
     "assets/profile/flow/hero-dark-loop.mp4": {
-      "bytes": 460511,
-      "sha256": "c79f469a824f5b1a24ddb8fed55d21bfdea75a8c933bf1df479393b92614c720"
+      "bytes": 2383779,
+      "sha256": "a8fd4734dd314de1234f54e708ae8e060a6e1b964cce19f49c4fe552336205b2"
     },
     "assets/profile/flow/hero-light-loop.mp4": {
-      "bytes": 440735,
-      "sha256": "a4cc676b1adcf815c0e610fa61c1a56853d95b9fea0ed1bac6a19129e0de851e"
+      "bytes": 2436447,
+      "sha256": "d146cdf5547fdf3066c9b4de6d8e9bc75c4ac318dcdba26d8f5ec7ee3f9f0d67"
     },
     "assets/profile/flow/omniforge-flow.webp": {
-      "bytes": 1123994,
-      "sha256": "e09bca13487a35be856184bc4ba431fa9b1ba2bce0db65eec3c8c5f2d7011301"
+      "bytes": 4221174,
+      "sha256": "844cfbf362d837e050ffdf5391510e588f037014f9518df65e7bbece88b09881"
     },
     "assets/profile/flow/omniforge-loop.mp4": {
-      "bytes": 445307,
-      "sha256": "edd150f209c78cb1ab01afadc88c542f657397cee04aa858519382e96f31fc8b"
+      "bytes": 4030622,
+      "sha256": "394594b1b6f5a0be7fb025663f62afdc26c1ad24364b778d6dd3ff58837afe5a"
     },
     "assets/profile/flow/physcast-flow.webp": {
-      "bytes": 763660,
-      "sha256": "b7b736c83a4784a05c061307d8525e3a8d4e1cd67454129e8ed8627117ef526f"
+      "bytes": 2941514,
+      "sha256": "4da97fe9c0b4cc753dd8ef47832bad769707307c72ec5400e58b349f4afbb8d5"
     },
     "assets/profile/flow/physcast-loop.mp4": {
-      "bytes": 451330,
-      "sha256": "babde520069c421ba49082d5ab603ac1ccfee374d9bfa0618a7c56c7f8262c59"
+      "bytes": 3853312,
+      "sha256": "b4f135e2773c05ff0a914c93b182988d8a06729f4920835e9629a76156d5a8fd"
     },
     "assets/profile/flow/wiscomper-flow.webp": {
-      "bytes": 864498,
-      "sha256": "bcb7ba1ce1ec31d62552c8987c72df1ae5677c6f05b76ef86df6305e879c059a"
+      "bytes": 3570512,
+      "sha256": "0e551f7d2eb875136bf3627743852a399cccefaabafed6ad4088aa2e5e3527bd"
     },
     "assets/profile/flow/wiscomper-loop.mp4": {
-      "bytes": 383348,
-      "sha256": "81a69e11ed4b3c96dcc2e638985700a84e465bf6e8ac95b064c676e0c9ee38a1"
+      "bytes": 3611032,
+      "sha256": "2a8a4f6660797131ee4ef9bac8ec78f9fb53eba5e04d7b3fa93dd77dc1cb253c"
     },
     "assets/readme/profile-banner-dark-flow.webp": {
-      "bytes": 1345626,
-      "sha256": "8dd773db3b447044b5fc5f99fbbd4765ee25a72f611bf4dc308e68c62442c0a6"
+      "bytes": 4231568,
+      "sha256": "55f5178b5aeadcb1a455551fc0b87f7b89578ba6aa5099c084fd6d981c01a24d"
     },
     "assets/readme/profile-banner-light-flow.webp": {
-      "bytes": 1303596,
-      "sha256": "3ec8964bdd01e404f7924f8d80ee3e51c5b22d23f6ef2b6892adf0547c70f35b"
+      "bytes": 3714242,
+      "sha256": "99ab6cd004a50762b66108399d64f7c35b308f467fff1fce836b32c04a8546ed"
     }
   }
 }

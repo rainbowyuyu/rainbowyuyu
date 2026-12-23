@@ -1,4 +1,4 @@
-"""Rainbow Atelier: shared, editable artwork for the profile component system."""
+"""Rainbow Atelier v3: crisp vector pills, 3-pillar identity strip, badges, and Retina folios."""
 from pathlib import Path
 from html import escape
 import base64, json, re, textwrap
@@ -12,10 +12,10 @@ FLOW_SLUGS = {'physcast', 'omniforge', 'wiscomper'}
 
 # (light_accent, dark_accent, light_surface, dark_surface, light_border, dark_border)
 COLOURS = {
-    'physcast':      ('#26698a', '#8cd0e6', '#edf5f7', '#1d2b33', '#c8dfe6', '#2e4653'),
-    'omniforge':     ('#b85c22', '#f0b16c', '#faf1e4', '#30251c', '#ecd6ba', '#4e3c2b'),
-    'wiscomper':     ('#6b529e', '#c9b4f2', '#f2eef9', '#272336', '#dbd2ee', '#403857'),
-    'ai-engineer':   ('#2e6799', '#94c8f0', '#ebf2f9', '#1e2b38', '#c9ddef', '#31465c'),
+    'physcast':      ('#26698a', '#8cd0e6', '#edf5f7', '#1d2b33', '#c4dde5', '#2f4856'),
+    'omniforge':     ('#b85c22', '#f0b16c', '#faf1e4', '#30251c', '#ecd5b7', '#523e2c'),
+    'wiscomper':     ('#6b529e', '#c9b4f2', '#f2eef9', '#272336', '#dbd1ee', '#433b5b'),
+    'ai-engineer':   ('#2e6799', '#94c8f0', '#ebf2f9', '#1e2b38', '#c8ddef', '#31465c'),
     'ai-revolution': ('#9d5a34', '#ebb489', '#f9efe5', '#342721', '#e9d4c0', '#503c32'),
     'science-studio':('#287663', '#96dcc4', '#eaf5f0', '#1d302a', '#c6e2d7', '#2f4d43'),
     'manim':         ('#437a51', '#acd49a', '#eff6ec', '#233025', '#d0e3ca', '#374c3a'),
@@ -43,7 +43,6 @@ def framed_art(name, x, y, w, h, radius=20, frame_stroke='#d6dfd8', clip_id='art
     rel = f'assets/components/illustrations/{name}.jpg' if jpg.exists() else f'assets/components/illustrations/{name}.png'
     return (
         f'<defs><clipPath id="{clip_id}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}"/></clipPath></defs>'
-        f'<rect x="{x-3}" y="{y-3}" width="{w+6}" height="{h+6}" rx="{radius+3}" fill="{frame_stroke}" opacity="0.38"/>'
         f'<image x="{x}" y="{y}" width="{w}" height="{h}" clip-path="url(#{clip_id})" '
         f'preserveAspectRatio="xMidYMid slice" href="{uri(rel)}"/>'
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="none" stroke="{frame_stroke}" stroke-width="1.6"/>'
@@ -62,7 +61,7 @@ def logo(slug, x, y, size):
         raw = re.sub(r'<svg\b([^>]*)>', lambda m: '<svg ' + re.sub(r'\b(?:width|height)="[^"]*"', '', m.group(1)) + f' x="{x}" y="{y}" width="{size}" height="{size}">', raw, count=1)
     return raw
 
-def text(x, y, value, size=24, fill='#1f353d', weight=400, family=None, spacing=None):
+def text(x, y, value, size=24, fill='#193039', weight=400, family=None, spacing=None):
     fam = f' font-family="{family}"' if family else ''
     sp = f' letter-spacing="{spacing}"' if spacing else ''
     return f'<text x="{x}" y="{y}" fill="{fill}" font-size="{size}" font-weight="{weight}"{fam}{sp}>{escape(value)}</text>'
@@ -73,29 +72,114 @@ def lines(value, limit):
 def svg(w, h, label, body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label, quote=True)}"><g font-family="{FONT}">{body}</g></svg>'
 
-def project_card(p, lang, theme, mobile=False):
+def identity_pillars(lang, theme, mobile=False):
+    """Crisp 3-pillar prism spectrum strip introducing rainbow鱼's intersecting worlds."""
+    dark = theme == 'dark'
+    bg = '#1b252c' if dark else '#f6f2e8'
+    border = '#2e3e47' if dark else '#dfd9c8'
+    ink = '#f0f3ee' if dark else '#193039'
+    muted = '#aec0c6' if dark else '#4c626a'
+    items = [
+        ('01', 'PHYSICAL AI', '物理智能 · PhysCast' if lang == 'zh' else 'Physics & World Models',
+         '流体尾流预测、条件扩散与可核验物理约束' if lang == 'zh' else 'Wind wakes, conditional diffusion & physical rigor',
+         '#8cd0e6' if dark else '#26698a'),
+        ('02', 'AGENTIC ENGINEERING', '工程智能体 · 万象工坊' if lang == 'zh' else 'Engineering Agents · OmniForge',
+         '从自然意图到建模、有限元与拓扑优化闭环' if lang == 'zh' else 'Intent to modeling, FEM & topology optimization',
+         '#f0b16c' if dark else '#b85c22'),
+        ('03', 'VISUAL SCIENCE', '视觉与科普 · 智算视界' if lang == 'zh' else 'Interactive Visual Science',
+         '将公式、算法与机制化为可交互的动态故事' if lang == 'zh' else 'Turning math, algorithms & research into living stories',
+         '#c9b4f2' if dark else '#6b529e'),
+    ]
+    if mobile:
+        w, h = 640, 324
+        body = f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="24" fill="{bg}" stroke="{border}" stroke-width="2"/>'
+        for idx, (num, tag, title, desc, col) in enumerate(items):
+            y = 20 + idx * 98
+            if idx > 0:
+                body += f'<line x1="28" y1="{y-8}" x2="{w-28}" y2="{y-8}" stroke="{border}" stroke-width="1.2"/>'
+            body += f'<rect x="28" y="{y+6}" width="6" height="64" rx="3" fill="{col}"/>'
+            body += text(48, y + 22, f'{num} · {tag}', 14, col, 700, spacing='1.5')
+            body += text(48, y + 48, title, 22, ink, 700, family=SERIF if lang == 'zh' else FONT)
+            body += text(48, y + 73, desc, 16, muted)
+        return svg(w, h, 'Physical AI · Agentic Engineering · Visual Science', body)
+
+    w, h = 1200, 134
+    body = f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="24" fill="{bg}" stroke="{border}" stroke-width="2"/>'
+    col_w = (w - 48) / 3
+    for idx, (num, tag, title, desc, col) in enumerate(items):
+        x = 28 + idx * col_w
+        if idx > 0:
+            body += f'<line x1="{x-12:.1f}" y1="26" x2="{x-12:.1f}" y2="{h-26}" stroke="{border}" stroke-width="1.2"/>'
+        body += f'<rect x="{x:.1f}" y="26" width="40" height="4" rx="2" fill="{col}"/>'
+        body += text(x, 52, f'{num} · {tag}', 13, col, 700, spacing='1.6')
+        body += text(x, 82, title, 22, ink, 700, family=SERIF if lang == 'zh' else FONT)
+        body += text(x, 108, desc, 15, muted)
+    return svg(w, h, 'Physical AI · Agentic Engineering · Visual Science', body)
+
+def project_badge(p, index_label, theme):
+    """Compact crisp project emblem + index + domain pill for live homepage spreads."""
     dark = theme == 'dark'
     a, b, bg, db, lb, dbr = COLOURS[p['slug']]
     accent = b if dark else a
     surface = db if dark else bg
     border = dbr if dark else lb
-    ink = '#eff3ee' if dark else '#1b313a'
+    mount = '#313d44' if dark else '#ffffff'
+    tag = f"{index_label} · {p['tag'].replace(' × ', ' / ')}"
+    w = max(196, int(round(80 + len(tag) * 10.4)))
+    h = 46
+    body = (
+        f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="23" fill="{surface}" stroke="{border}" stroke-width="1.5"/>'
+        f'<rect x="7" y="5" width="36" height="36" rx="11" fill="{mount}" stroke="{border}" stroke-width="1"/>'
+        + logo(p['slug'], 11, 9, 28)
+        + text(54, 29, tag, 14, accent, 700, spacing='1.4')
+    )
+    return svg(w, h, tag, body)
+
+def pill_button(label, theme, icon='arrow', primary=False, slug=None):
+    """Sleek horizontal editorial pill button (crisp, compact, single-row friendly)."""
+    dark = theme == 'dark'
+    if slug and slug in COLOURS:
+        a, b, bg, db, lb, dbr = COLOURS[slug]
+        accent = b if dark else a
+        fill = accent if primary else (db if dark else bg)
+        stroke = accent if primary else (dbr if dark else lb)
+        ink = (db if dark else '#ffffff') if primary else ('#eff3ee' if dark else '#193039')
+    else:
+        accent = '#94dac2' if dark else '#1f7266'
+        fill = accent if primary else ('#1f2c33' if dark else '#f4f0e5')
+        stroke = accent if primary else ('#344750' if dark else '#d8d3c3')
+        ink = ('#132a24' if dark else '#ffffff') if primary else ('#e6f0ec' if dark else '#193039')
+    name = {'arrow': 'compass', 'code': 'github', 'book': 'notebook', 'play': 'film',
+            'leaf': 'fish', 'tools': 'toolbox', 'archive': 'archive', 'status': 'activity'}.get(icon, icon)
+    vis_len = sum(1.72 if ord(ch) > 127 else 0.96 for ch in label)
+    w = max(122, int(round(58 + vis_len * 10.2)))
+    h = 44
+    body = (
+        f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="22" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+        + painted_icon(name, 11, 8, 28)
+        + text(46, 28, label, 15.5, ink, 650)
+    )
+    return svg(w, h, label, body)
+
+def project_card(p, lang, theme, mobile=False):
+    """Retina-crisp static SVG project card (preserved for component compatibility & fallback)."""
+    dark = theme == 'dark'
+    a, b, bg, db, lb, dbr = COLOURS[p['slug']]
+    accent = b if dark else a
+    surface = db if dark else bg
+    border = dbr if dark else lb
+    ink = '#eff3ee' if dark else '#193039'
     muted = '#b7c6c9' if dark else '#4d636b'
     has_flow = p['slug'] in FLOW_SLUGS
     title = p['en'] if lang == 'en' else p['name']
     title = {'rainbow鱼 · Science Studio': 'Science Studio', 'rainbow鱼 · 科普工作台': 'rainbow鱼 · 科普工作台'}.get(title, title)
     subtitle = p['title'] if lang == 'en' else p['zh']
     status_short = ('Private source' if not p['repo'] else 'Open source') if lang == 'en' else ('源码私有' if not p['repo'] else '开源项目')
-    cta = ('Watch & explore' if has_flow else 'Explore / fold') if lang == 'en' else ('展开看动态介绍' if has_flow else '展开项目介绍')
+    cta = ('Explore project' if has_flow else 'Explore / fold') if lang == 'en' else ('查看项目' if has_flow else '展开项目介绍')
 
     if mobile:
         body = f'<rect x="1.5" y="1.5" width="637" height="717" rx="30" fill="{surface}" stroke="{border}" stroke-width="2"/>'
         body += framed_art(p['slug'], 30, 28, 580, 326, radius=22, frame_stroke=border, clip_id=f'm_{p["slug"]}')
-        if has_flow:
-            pill_bg = '#1b262ccc' if dark else '#faf6ebe6'
-            body += f'<rect x="46" y="44" width="126" height="34" rx="17" fill="{pill_bg}" stroke="{accent}" stroke-width="1.2"/>'
-            body += f'<circle cx="64" cy="61" r="4.5" fill="{accent}"/>'
-            body += text(78, 67, 'FLOW LIVE', 14, ink, 700, spacing='1.2')
         mount = '#334048' if dark else '#ffffff'
         body += f'<rect x="34" y="382" width="46" height="46" rx="13" fill="{mount}" stroke="{border}" stroke-width="1"/>'
         body += logo(p['slug'], 39, 387, 36)
@@ -106,22 +190,18 @@ def project_card(p, lang, theme, mobile=False):
         y = 528 if len(title_lines) == 1 else 564
         for i, line in enumerate(lines(subtitle, 34 if lang == 'en' else 19)):
             body += text(34, y + i * 36, line, 26, muted)
-        btn_w = 278 if has_flow else 258
+        btn_w = 248
         body += f'<rect x="34" y="630" width="{btn_w}" height="56" rx="28" fill="{accent}"/>'
-        body += text(58, 666, cta, 24, db if dark else '#ffffff', 650)
-        body += painted_icon('expand', 34 + btn_w - 44, 641, 34)
+        body += text(60, 666, cta, 24, db if dark else '#ffffff', 650)
         body += text(34 + btn_w + 22, 666, status_short, 23, muted)
         return svg(640, 720, title + ' — ' + subtitle, body)
 
-    # Desktop 1200 x 456 editorial museum folio
     body = f'<rect x="1.5" y="1.5" width="1197" height="453" rx="30" fill="{surface}" stroke="{border}" stroke-width="2"/>'
-    # Delicate left spectrum/accent accent line
     body += f'<rect x="44" y="42" width="48" height="4" rx="2" fill="{accent}"/>'
     mount = '#313d44' if dark else '#ffffff'
     body += f'<rect x="44" y="66" width="52" height="52" rx="14" fill="{mount}" stroke="{border}" stroke-width="1.2"/>'
     body += logo(p['slug'], 50, 72, 40)
     body += text(112, 99, p['tag'].replace(' × ', ' / '), 16, accent, 700, spacing='1.6')
-
     title_lines = lines(title, 25 if lang == 'en' else 18)
     tsize = 42 if len(title) > 18 else 48
     for i, line in enumerate(title_lines):
@@ -129,60 +209,40 @@ def project_card(p, lang, theme, mobile=False):
     y = 242 if len(title_lines) == 1 else 284
     for i, line in enumerate(lines(subtitle, 38 if lang == 'en' else 21)):
         body += text(46, y + i * 34, line, 23, muted)
-
-    btn_w = 240 if has_flow else 216
+    btn_w = 216
     body += f'<rect x="44" y="362" width="{btn_w}" height="52" rx="26" fill="{accent}"/>'
-    body += text(68, 395, cta, 19, db if dark else '#ffffff', 650)
-    body += painted_icon('expand', 44 + btn_w - 40, 374, 28)
+    body += text(72, 395, cta, 19, db if dark else '#ffffff', 650)
     body += text(44 + btn_w + 22, 395, status_short, 18, muted)
-
-    # Right 16:9 Cinema Plate (576 x 324 — exact 16:9 zero-crop beauty!)
     body += framed_art(p['slug'], 586, 66, 576, 324, radius=22, frame_stroke=border, clip_id=f'd_{p["slug"]}')
-    if has_flow:
-        pill_bg = '#1b262cd9' if dark else '#faf6ebea'
-        body += f'<rect x="604" y="82" width="122" height="32" rx="16" fill="{pill_bg}" stroke="{accent}" stroke-width="1.2"/>'
-        body += f'<circle cx="621" cy="98" r="4" fill="{accent}"/>'
-        body += text(634, 103, 'FLOW LIVE', 13, ink, 700, spacing='1.2')
     return svg(1200, 456, title + ' — ' + subtitle, body)
 
 def skill_card(s, lang, theme, mobile=False):
     dark = theme == 'dark'
-    ink = '#eff3ee' if dark else '#1b313a'
+    ink = '#eff3ee' if dark else '#193039'
     muted = '#b7c6c9' if dark else '#4d636b'
-    bg = '#1e292f' if dark else '#f5f1e6'
-    border = '#32444a' if dark else '#dcd7c9'
-    w, h = (640, 688) if mobile else (1120, 348)
+    bg = '#1c262d' if dark else '#f5f1e6'
+    border = '#2f4048' if dark else '#dcd6c6'
+    w, h = (640, 688) if mobile else (1120, 344)
     cols = 3 if mobile else len(s['tools'])
     step = (w - 56) / cols
     body = f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="28" fill="{bg}" stroke="{border}" stroke-width="2"/>'
-    body += text(36, 58, s['en'] if lang == 'en' else s['zh'], 34 if mobile else 31, ink, 700, family=SERIF if lang == 'zh' else FONT)
+    body += text(36, 56, s['en'] if lang == 'en' else s['zh'], 34 if mobile else 30, ink, 700, family=SERIF if lang == 'zh' else FONT)
     for i, line in enumerate(lines(s['en_desc'] if lang == 'en' else s['desc'], 42 if mobile and lang == 'en' else 23 if mobile else 90)):
-        body += text(36, 98 + i * 30, line, 24 if mobile else 21, muted)
-    body += brush_divider(34, 134 if mobile else 112, w - 68, 20)
+        body += text(36, 96 + i * 30, line, 24 if mobile else 20, muted)
+    body += brush_divider(34, 132 if mobile else 110, w - 68, 18)
     for i, tool in enumerate(s['tools']):
         x = 28 + (i % cols) * step
-        y = (172 if mobile else 146) + (i // cols) * 234
-        size = 138 if mobile else 118
+        y = (172 if mobile else 144) + (i // cols) * 234
+        size = 136 if mobile else 114
         cx = x + step / 2
         body += painted_icon(TOOL_ICONS[tool], cx - size / 2, y, size)
         names = tool.split(' / ') if ' / ' in tool else tool.split(' ') if mobile and tool == 'After Effects' else [tool]
         for j, name in enumerate(names):
-            body += text(cx, y + size + 32 + j * 30, name, 27 if mobile else 22, ink, 600).replace('<text ', '<text text-anchor="middle" ', 1)
+            body += text(cx, y + size + 32 + j * 30, name, 27 if mobile else 21, ink, 600).replace('<text ', '<text text-anchor="middle" ', 1)
     return svg(w, h, (s['en'] if lang == 'en' else s['zh']) + ' · ' + ', '.join(s['tools']), body)
 
 def button(label, theme, accent='#1f7266', width=204, icon='arrow'):
-    dark = theme == 'dark'
-    bg = '#202e32' if dark else '#f4f1e8'
-    border = '#354b4d' if dark else '#d8d8cc'
-    ink = '#e2efe9' if dark else '#1d4c45'
-    name = {'arrow': 'compass', 'code': 'github', 'book': 'notebook', 'play': 'film',
-            'leaf': 'fish', 'tools': 'toolbox', 'archive': 'archive', 'status': 'activity'}.get(icon, icon)
-    body = (
-        f'<rect x="2" y="2" width="{width-4}" height="118" rx="22" fill="{bg}" stroke="{border}" stroke-width="1.8"/>'
-        + painted_icon(name, width / 2 - 32, 12, 64)
-        + text(width / 2, 102, label, 19, ink, 650).replace('<text ', '<text text-anchor="middle" ', 1)
-    )
-    return svg(width, 122, label, body)
+    return pill_button(label, theme, icon=icon)
 
 def generate():
     OUT.mkdir(exist_ok=True)
@@ -191,13 +251,18 @@ def generate():
         for lang in ('zh', 'en'):
             for mobile in (False, True):
                 suffix = '-mobile' if mobile else ''
+                (OUT / f'identity-pillars-{lang}{suffix}-{theme}.svg').write_text(
+                    identity_pillars(lang, theme, mobile), encoding='utf-8')
                 for p in projects:
                     (OUT / f'project-{p["slug"]}-{lang}{suffix}-{theme}.svg').write_text(
                         project_card(p, lang, theme, mobile), encoding='utf-8')
                 for s in SKILLS:
                     (OUT / f'skills-{s["id"]}-{lang}{suffix}-{theme}.svg').write_text(
                         skill_card(s, lang, theme, mobile), encoding='utf-8')
-    print('Generated 56 project folios and 24 tool shelves.')
+        for idx, p in enumerate(projects, 1):
+            (OUT / f'badge-{p["slug"]}-{theme}.svg').write_text(
+                project_badge(p, f'{idx:02d}', theme), encoding='utf-8')
+    print('Generated identity strips, project badges, 56 project folios and 24 tool shelves.')
 
 if __name__ == '__main__':
     generate()
