@@ -1,4 +1,4 @@
-"""Rainbow Atelier v3: crisp vector pills, 3-pillar identity strip, badges, and Retina folios."""
+"""Rainbow Atelier v6: airy 4-world ribbon, crisp vector pills, badges, and Retina folios."""
 from pathlib import Path
 from html import escape
 import base64, json, re, textwrap
@@ -8,13 +8,15 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/components'
 FONT = 'Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif'
 SERIF = 'Noto Serif SC,Songti SC,Georgia,serif'
-FLOW_SLUGS = {'physcast', 'omniforge', 'wiscomper'}
+FLOW_SLUGS = {'physcast', 'omniforge', 'wiscomper', 'tenet'}
 
 # (light_accent, dark_accent, light_surface, dark_surface, light_border, dark_border)
 COLOURS = {
     'physcast':      ('#26698a', '#8cd0e6', '#edf5f7', '#1d2b33', '#c4dde5', '#2f4856'),
     'omniforge':     ('#b85c22', '#f0b16c', '#faf1e4', '#30251c', '#ecd5b7', '#523e2c'),
     'wiscomper':     ('#6b529e', '#c9b4f2', '#f2eef9', '#272336', '#dbd1ee', '#433b5b'),
+    'tenet':         ('#335482', '#95b8e8', '#eef2f8', '#1b2433', '#c8d6ea', '#314561'),
+    'rainbow-skill': ('#1f7266', '#94dac2', '#ebf5f1', '#1b2d28', '#c3e2d8', '#2e4d45'),
     'ai-engineer':   ('#2e6799', '#94c8f0', '#ebf2f9', '#1e2b38', '#c8ddef', '#31465c'),
     'ai-revolution': ('#9d5a34', '#ebb489', '#f9efe5', '#342721', '#e9d4c0', '#503c32'),
     'science-studio':('#287663', '#96dcc4', '#eaf5f0', '#1d302a', '#c6e2d7', '#2f4d43'),
@@ -33,10 +35,12 @@ SKILLS = [
          tools=['Manim', 'Blender', 'Photoshop', 'Premiere', 'After Effects'], more=['Audition']),
 ]
 
+
 def uri(path):
     p = ROOT / path
     mime = {'.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml'}[p.suffix]
     return 'data:' + mime + ';base64,' + base64.b64encode(p.read_bytes()).decode('ascii')
+
 
 def framed_art(name, x, y, w, h, radius=20, frame_stroke='#d6dfd8', clip_id='artclip'):
     jpg = ROOT / 'assets/components/illustrations' / f'{name}.jpg'
@@ -47,6 +51,7 @@ def framed_art(name, x, y, w, h, radius=20, frame_stroke='#d6dfd8', clip_id='art
         f'preserveAspectRatio="xMidYMid slice" href="{uri(rel)}"/>'
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="none" stroke="{frame_stroke}" stroke-width="1.6"/>'
     )
+
 
 def logo(slug, x, y, size):
     path = ROOT / 'assets/projects' / f'{slug}.svg'
@@ -61,150 +66,70 @@ def logo(slug, x, y, size):
         raw = re.sub(r'<svg\b([^>]*)>', lambda m: '<svg ' + re.sub(r'\b(?:width|height)="[^"]*"', '', m.group(1)) + f' x="{x}" y="{y}" width="{size}" height="{size}">', raw, count=1)
     return raw
 
+
 def text(x, y, value, size=24, fill='#193039', weight=400, family=None, spacing=None):
     fam = f' font-family="{family}"' if family else ''
     sp = f' letter-spacing="{spacing}"' if spacing else ''
     return f'<text x="{x}" y="{y}" fill="{fill}" font-size="{size}" font-weight="{weight}"{fam}{sp}>{escape(value)}</text>'
 
+
 def lines(value, limit):
     return textwrap.wrap(value, limit, break_long_words=False) if re.search('[a-zA-Z]{4}', value) else [value[i:i+limit] for i in range(0, len(value), limit)]
+
 
 def svg(w, h, label, body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label, quote=True)}"><g font-family="{FONT}">{body}</g></svg>'
 
+
 def identity_pillars(lang, theme, mobile=False):
-    """Crisp 3-pillar prism spectrum strip introducing rainbow鱼's intersecting worlds."""
+    """Airy, whisper-light 4-world prism ribbon connecting rainbow鱼's four living worlds."""
     dark = theme == 'dark'
     bg = '#1b252c' if dark else '#f6f2e8'
     border = '#2e3e47' if dark else '#dfd9c8'
     ink = '#f0f3ee' if dark else '#193039'
     muted = '#aec0c6' if dark else '#4c626a'
     items = [
-        ('01', 'OCEAN WORLD & DIFFUSION', '海洋世界模型 · OceanForge × PhysCast' if lang == 'zh' else 'Ocean World & Diffusion Physics',
-         '通用扩散物理引擎、海浪/台风/风场与跨尺度潜航' if lang == 'zh' else 'OceanForge.org & PhysCast multi-physics diffusion',
+        ('01', 'OCEAN WORLD', '海洋世界 · 扩散物理' if lang == 'zh' else 'Ocean World & Physics',
+         'PhysCast × OceanForge' if lang == 'zh' else 'PhysCast × OceanForge',
          '#8cd0e6' if dark else '#26698a'),
-        ('02', 'COMPUTABLE ASSEMBLIES', '可计算构件 · 万象工坊 × 智算视界' if lang == 'zh' else 'Computable Assemblies & Agents',
-         '三维构件编译、可打印性检验、有限元与拓扑优化' if lang == 'zh' else '3D assembly compilation, OmniForge & Wiscomper',
+        ('02', 'ASSEMBLIES', '可计算构件 · 万象' if lang == 'zh' else 'Computable Assemblies',
+         'OmniForge · 工程智能体' if lang == 'zh' else 'OmniForge · Print / FEM',
          '#f0b16c' if dark else '#b85c22'),
-        ('03', 'COMPUTATIONAL WORLDS', '计算世界与前沿 · TENET × 开源生态' if lang == 'zh' else 'Computational Worlds & Science',
-         '演化可执行思维、神经奇点、技能库与科学影像' if lang == 'zh' else 'TENET, Neural Acupoints, open skills & films',
+        ('03', 'VISUAL WORLD', '智算视界 · 3D 编译' if lang == 'zh' else '3D Visual Worlds',
+         'Wiscomper · 开源工作台' if lang == 'zh' else 'Wiscomper · Open Source',
          '#c9b4f2' if dark else '#6b529e'),
+        ('04', 'THOUGHT & AI', '计算世界 · 机理诊断' if lang == 'zh' else 'Computational Worlds',
+         'TENET × Neural Acupoints' if lang == 'zh' else 'TENET × Neural Acupoints',
+         '#95b8e8' if dark else '#335482'),
     ]
     if mobile:
-        w, h = 640, 324
+        w, h = 640, 396
         body = f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="24" fill="{bg}" stroke="{border}" stroke-width="2"/>'
         for idx, (num, tag, title, desc, col) in enumerate(items):
-            y = 20 + idx * 98
+            y = 18 + idx * 92
             if idx > 0:
-                body += f'<line x1="28" y1="{y-8}" x2="{w-28}" y2="{y-8}" stroke="{border}" stroke-width="1.2"/>'
-            body += f'<rect x="28" y="{y+6}" width="6" height="64" rx="3" fill="{col}"/>'
-            body += text(48, y + 22, f'{num} · {tag}', 14, col, 700, spacing='1.5')
-            body += text(48, y + 48, title, 22, ink, 700, family=SERIF if lang == 'zh' else FONT)
-            body += text(48, y + 73, desc, 16, muted)
-        return svg(w, h, 'Physical AI · Agentic Engineering · Visual Science', body)
+                body += f'<line x1="28" y1="{y-7}" x2="{w-28}" y2="{y-7}" stroke="{border}" stroke-width="1.2"/>'
+            body += f'<rect x="28" y="{y+8}" width="5" height="58" rx="2.5" fill="{col}"/>'
+            body += text(48, y + 22, f'{num} · {tag}', 13.5, col, 700, spacing='1.4')
+            body += text(48, y + 47, title, 21, ink, 700, family=SERIF if lang == 'zh' else FONT)
+            body += text(48, y + 70, desc, 15, muted)
+        return svg(w, h, 'Ocean World · Computable Assemblies · Visual Worlds · TENET', body)
 
-    w, h = 1200, 134
+    w, h = 1200, 128
     body = f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="24" fill="{bg}" stroke="{border}" stroke-width="2"/>'
-    col_w = (w - 48) / 3
+    col_w = (w - 48) / 4
     for idx, (num, tag, title, desc, col) in enumerate(items):
         x = 28 + idx * col_w
         if idx > 0:
-            body += f'<line x1="{x-12:.1f}" y1="26" x2="{x-12:.1f}" y2="{h-26}" stroke="{border}" stroke-width="1.2"/>'
-        body += f'<rect x="{x:.1f}" y="26" width="40" height="4" rx="2" fill="{col}"/>'
-        body += text(x, 52, f'{num} · {tag}', 13, col, 700, spacing='1.6')
-        body += text(x, 82, title, 22, ink, 700, family=SERIF if lang == 'zh' else FONT)
-        body += text(x, 108, desc, 15, muted)
-    return svg(w, h, 'Physical AI · Agentic Engineering · Visual Science', body)
+            body += f'<line x1="{x-14:.1f}" y1="24" x2="{x-14:.1f}" y2="{h-24}" stroke="{border}" stroke-width="1.2"/>'
+        body += f'<rect x="{x:.1f}" y="24" width="38" height="3.5" rx="1.8" fill="{col}"/>'
+        body += text(x, 49, f'{num} · {tag}', 12, col, 700, spacing='1.5')
+        body += text(x, 78, title, 19.5, ink, 700, family=SERIF if lang == 'zh' else FONT)
+        body += text(x, 102, desc, 14, muted)
+    return svg(w, h, 'Ocean World · Computable Assemblies · Visual Worlds · TENET', body)
 
-def research_ecosystem(lang, theme, mobile=False):
-    """Unified poster-style architecture map linking Ocean World Model, Computable Assemblies & Computational Worlds."""
-    dark = theme == 'dark'
-    bg = '#172128' if dark else '#f8f4ea'
-    card_bg = '#1f2b33' if dark else '#ffffff'
-    base_bg = '#223039' if dark else '#efeae0'
-    border = '#2f414b' if dark else '#ded7c6'
-    ink = '#f0f3ee' if dark else '#193039'
-    muted = '#aec0c6' if dark else '#4d636b'
-    quiet = '#859ba3' if dark else '#6b7e84'
-    c1 = '#8cd0e6' if dark else '#26698a'
-    c2 = '#f0b16c' if dark else '#b85c22'
-    c3 = '#c9b4f2' if dark else '#6b529e'
-    c4 = '#94dac2' if dark else '#1f7266'
-    zh = lang == 'zh'
-
-    header = '研究体系与项目关联地图 · 一眼看懂我在做什么' if zh else 'RESEARCH ARCHITECTURE · HOW MY PROJECTS CONNECT'
-    cols = [
-        ('01 · 物理世界底座' if zh else '01 · PHYSICAL WORLD',
-         '海洋世界模型与扩散物理' if zh else 'Ocean World & Diffusion Physics',
-         c1,
-         [('OceanForge (oceanforge.org)', '跨尺度海洋世界交互宣言与实景潜航' if zh else 'Interactive Ocean World Model showcase'),
-          ('PhysCast · 私有源码' if zh else 'PhysCast · Private', '通用扩散物理引擎：风场/海浪/台风/多物理场' if zh else 'General diffusion engine: wind, waves, typhoons')]),
-        ('02 · 工程与构件主干' if zh else '02 · ASSEMBLIES & AGENTS',
-         '可计算构件与工程智能体' if zh else 'Computable Assemblies & Agents',
-         c2,
-         [('OmniForge · 万象工坊 (私有)' if zh else 'OmniForge · Private', '主控工作台 · 可打印构件 · FEM/拓扑优化' if zh else 'Host workbench · printability · FEM/topology'),
-          ('Wiscomper · 智算视界 (开源)' if zh else 'Wiscomper · Open Source', '三维场景构件编译与交互可视化 (wiscomper.com)' if zh else '3D assembly compiler & visual world (wiscomper.com)')]),
-        ('03 · 计算世界前沿' if zh else '03 · COMPUTATIONAL WORLDS',
-         '演化思维与机理诊断' if zh else 'Executable Thought & Diagnostics',
-         c3,
-         [('TENET / Genesis · 私有' if zh else 'TENET / Genesis · Private', '演化可执行思维网络 · 权重分解与可复核重算' if zh else 'Evolving executable thought & reproducible audits'),
-          ('Neural Acupoints · 私有' if zh else 'Neural Acupoints · Private', '基础模型非局部稳态奇点与概率演化诊断' if zh else 'Non-local control singularities & hallucination dynamics')]),
-    ]
-    base_title = '开源工具与科学表达底座 · OPEN TOOLS & SCIENCE COMMUNICATION' if zh else 'OPEN-SOURCE TOOLCHAIN & SCIENCE COMMUNICATION'
-    base_items = ('rainbow-skill（工程与科研技能库） · ai_engineer（计算设计后端） · Manim Extend（动画组件） · AI 进化史 · B站硬核科普'
-                  if zh else
-                  'rainbow-skill (AI/research skills) · ai_engineer (FEM backend) · Manim Extend · Evolution of AI · Bilibili Science Films')
-
-    if mobile:
-        w, h = 640, 620
-        body = f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="26" fill="{bg}" stroke="{border}" stroke-width="2"/>'
-        body += text(28, 42, header, 16, quiet, 700, spacing='1.2')
-        y = 62
-        for tag, title, col, subs in cols:
-            body += f'<rect x="24" y="{y}" width="{w-48}" height="140" rx="18" fill="{card_bg}" stroke="{border}" stroke-width="1.4"/>'
-            body += f'<rect x="24" y="{y}" width="8" height="140" rx="4" fill="{col}"/>'
-            body += text(46, y + 26, tag, 13, col, 700, spacing='1.2')
-            body += text(46, y + 52, title, 21, ink, 700, family=SERIF if zh else FONT)
-            for j, (sn, sd) in enumerate(subs):
-                sy = y + 82 + j * 30
-                body += text(46, sy, f'▸ {sn}', 14.5, ink, 600)
-                body += text(46, sy + 16, sd, 12.5, muted)
-            y += 152
-        body += f'<rect x="24" y="{y+4}" width="{w-48}" height="82" rx="16" fill="{base_bg}" stroke="{border}" stroke-width="1.2"/>'
-        body += f'<rect x="24" y="{y+4}" width="8" height="82" rx="4" fill="{c4}"/>'
-        body += text(46, y + 28, base_title, 12.5, c4, 700, spacing='1.0')
-        for i, ln in enumerate(lines(base_items, 38 if zh else 58)[:2]):
-            body += text(46, y + 52 + i * 20, ln, 13, muted)
-        return svg(w, h, header, body)
-
-    w, h = 1200, 326
-    body = f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="28" fill="{bg}" stroke="{border}" stroke-width="2"/>'
-    body += text(34, 42, header, 14.5, quiet, 700, spacing='1.5')
-    card_w = 356
-    gap = 32
-    start_x = 34
-    for idx, (tag, title, col, subs) in enumerate(cols):
-        x = start_x + idx * (card_w + gap)
-        body += f'<rect x="{x}" y="60" width="{card_w}" height="176" rx="20" fill="{card_bg}" stroke="{border}" stroke-width="1.4"/>'
-        body += f'<rect x="{x+20}" y="60" width="72" height="4" rx="2" fill="{col}"/>'
-        body += text(x + 20, 86, tag, 12.5, col, 700, spacing='1.3')
-        body += text(x + 20, 114, title, 20, ink, 700, family=SERIF if zh else FONT)
-        for j, (sn, sd) in enumerate(subs):
-            sy = 148 + j * 44
-            body += text(x + 20, sy, f'▸ {sn}', 14.5, ink, 650)
-            body += text(x + 32, sy + 20, sd, 12.5, muted)
-        if idx < 2:
-            ax = x + card_w + 5
-            body += text(ax, 152, '⇄', 20, quiet, 700)
-    # Bottom open-source & communication foundation bar
-    body += f'<rect x="34" y="252" width="{w-68}" height="52" rx="16" fill="{base_bg}" stroke="{border}" stroke-width="1.2"/>'
-    body += f'<rect x="34" y="252" width="8" height="52" rx="4" fill="{c4}"/>'
-    body += text(54, 273, base_title, 12, c4, 700, spacing='1.2')
-    body += text(54, 294, base_items, 13.5, muted)
-    return svg(w, h, header, body)
 
 def project_badge(p, index_label, theme):
-    """Compact crisp project emblem + index + domain pill for live homepage spreads."""
     dark = theme == 'dark'
     a, b, bg, db, lb, dbr = COLOURS[p['slug']]
     accent = b if dark else a
@@ -222,8 +147,8 @@ def project_badge(p, index_label, theme):
     )
     return svg(w, h, tag, body)
 
+
 def pill_button(label, theme, icon='arrow', primary=False, slug=None):
-    """Sleek horizontal editorial pill button (crisp, compact, single-row friendly)."""
     dark = theme == 'dark'
     if slug and slug in COLOURS:
         a, b, bg, db, lb, dbr = COLOURS[slug]
@@ -248,8 +173,8 @@ def pill_button(label, theme, icon='arrow', primary=False, slug=None):
     )
     return svg(w, h, label, body)
 
+
 def project_card(p, lang, theme, mobile=False):
-    """Retina-crisp static SVG project card (preserved for component compatibility & fallback)."""
     dark = theme == 'dark'
     a, b, bg, db, lb, dbr = COLOURS[p['slug']]
     accent = b if dark else a
@@ -258,6 +183,7 @@ def project_card(p, lang, theme, mobile=False):
     ink = '#eff3ee' if dark else '#193039'
     muted = '#b7c6c9' if dark else '#4d636b'
     has_flow = p['slug'] in FLOW_SLUGS
+    art_name = p.get('art', p['slug'])
     title = p['en'] if lang == 'en' else p['name']
     title = {'rainbow鱼 · Science Studio': 'Science Studio', 'rainbow鱼 · 科普工作台': 'rainbow鱼 · 科普工作台'}.get(title, title)
     subtitle = p['title'] if lang == 'en' else p['zh']
@@ -266,7 +192,7 @@ def project_card(p, lang, theme, mobile=False):
 
     if mobile:
         body = f'<rect x="1.5" y="1.5" width="637" height="717" rx="30" fill="{surface}" stroke="{border}" stroke-width="2"/>'
-        body += framed_art(p['slug'], 30, 28, 580, 326, radius=22, frame_stroke=border, clip_id=f'm_{p["slug"]}')
+        body += framed_art(art_name, 30, 28, 580, 326, radius=22, frame_stroke=border, clip_id=f'm_{p["slug"]}')
         mount = '#334048' if dark else '#ffffff'
         body += f'<rect x="34" y="382" width="46" height="46" rx="13" fill="{mount}" stroke="{border}" stroke-width="1"/>'
         body += logo(p['slug'], 39, 387, 36)
@@ -300,8 +226,9 @@ def project_card(p, lang, theme, mobile=False):
     body += f'<rect x="44" y="362" width="{btn_w}" height="52" rx="26" fill="{accent}"/>'
     body += text(72, 395, cta, 19, db if dark else '#ffffff', 650)
     body += text(44 + btn_w + 22, 395, status_short, 18, muted)
-    body += framed_art(p['slug'], 586, 66, 576, 324, radius=22, frame_stroke=border, clip_id=f'd_{p["slug"]}')
+    body += framed_art(art_name, 586, 66, 576, 324, radius=22, frame_stroke=border, clip_id=f'd_{p["slug"]}')
     return svg(1200, 456, title + ' — ' + subtitle, body)
+
 
 def skill_card(s, lang, theme, mobile=False):
     dark = theme == 'dark'
@@ -328,8 +255,10 @@ def skill_card(s, lang, theme, mobile=False):
             body += text(cx, y + size + 32 + j * 30, name, 27 if mobile else 21, ink, 600).replace('<text ', '<text text-anchor="middle" ', 1)
     return svg(w, h, (s['en'] if lang == 'en' else s['zh']) + ' · ' + ', '.join(s['tools']), body)
 
+
 def button(label, theme, accent='#1f7266', width=204, icon='arrow'):
     return pill_button(label, theme, icon=icon)
+
 
 def generate():
     OUT.mkdir(exist_ok=True)
@@ -340,8 +269,6 @@ def generate():
                 suffix = '-mobile' if mobile else ''
                 (OUT / f'identity-pillars-{lang}{suffix}-{theme}.svg').write_text(
                     identity_pillars(lang, theme, mobile), encoding='utf-8')
-                (OUT / f'ecosystem-{lang}{suffix}-{theme}.svg').write_text(
-                    research_ecosystem(lang, theme, mobile), encoding='utf-8')
                 for p in projects:
                     (OUT / f'project-{p["slug"]}-{lang}{suffix}-{theme}.svg').write_text(
                         project_card(p, lang, theme, mobile), encoding='utf-8')
@@ -351,7 +278,8 @@ def generate():
         for idx, p in enumerate(projects, 1):
             (OUT / f'badge-{p["slug"]}-{theme}.svg').write_text(
                 project_badge(p, f'{idx:02d}', theme), encoding='utf-8')
-    print('Generated identity strips, project badges, 56 project folios and 24 tool shelves.')
+    print('Generated v6 4-world ribbons, project badges, Retina folios and tool shelves.')
+
 
 if __name__ == '__main__':
     generate()

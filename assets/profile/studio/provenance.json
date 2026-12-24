@@ -108,7 +108,7 @@
       "sha256": "c00946f44f587057a1c7a7ddc9fd41300315add4f78219218448f94e2bcaad1f"
     }
   },
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "v2_edition": {
     "date": "2026-12-23",
     "models": {
@@ -120,6 +120,14 @@
     "animation": "Google Flow /animate First=Last Frame closed loops (Omni 1.2 Flash 16:9 720p, 6s native seamless cycle, CAS contrast-adaptive sharpening, zero xfade ghosting)"
   },
   "flow_assets": {
+    "assets/profile/flow/atelier-flow.webp": {
+      "bytes": 3690608,
+      "sha256": "29e30c66e20dcae7040a967d651a58e66ceec70c5fd94b8bef647d8829a5f2ec"
+    },
+    "assets/profile/flow/atelier-loop.mp4": {
+      "bytes": 3543840,
+      "sha256": "df1fa44a63f5344766bf2d0c8e4f507e0bf053bef0bf8463e9cb22d4274895b5"
+    },
     "assets/profile/flow/hero-dark-loop.mp4": {
       "bytes": 2383779,
       "sha256": "a8fd4734dd314de1234f54e708ae8e060a6e1b964cce19f49c4fe552336205b2"
@@ -137,28 +145,40 @@
       "sha256": "394594b1b6f5a0be7fb025663f62afdc26c1ad24364b778d6dd3ff58837afe5a"
     },
     "assets/profile/flow/physcast-flow.webp": {
-      "bytes": 2941514,
-      "sha256": "4da97fe9c0b4cc753dd8ef47832bad769707307c72ec5400e58b349f4afbb8d5"
+      "bytes": 3777784,
+      "sha256": "680073b9b66e7c3d7248832ff5cd91515b9b51c3fc1dac71fe9e96838b962d95"
     },
     "assets/profile/flow/physcast-loop.mp4": {
-      "bytes": 3853312,
-      "sha256": "b4f135e2773c05ff0a914c93b182988d8a06729f4920835e9629a76156d5a8fd"
+      "bytes": 4556548,
+      "sha256": "7123697743b34e31158848e312b1054b308349c63db1669c294106689fa51281"
+    },
+    "assets/profile/flow/tenet-flow.webp": {
+      "bytes": 3986070,
+      "sha256": "3cee97c2b80cc128b2b5889b1a5fcf33687f7d55bddebb29a8d3b0ad85440088"
+    },
+    "assets/profile/flow/tenet-loop.mp4": {
+      "bytes": 4902750,
+      "sha256": "d3f046b62fc9c59361de9731796acda4bf8141012444a3d44e6fca51b8344c30"
     },
     "assets/profile/flow/wiscomper-flow.webp": {
-      "bytes": 3570512,
-      "sha256": "0e551f7d2eb875136bf3627743852a399cccefaabafed6ad4088aa2e5e3527bd"
+      "bytes": 3512466,
+      "sha256": "927546d3d2879bce620222e649b03aa6e710a85bb53dd42b24329ed0b08ef69a"
     },
     "assets/profile/flow/wiscomper-loop.mp4": {
-      "bytes": 3611032,
-      "sha256": "2a8a4f6660797131ee4ef9bac8ec78f9fb53eba5e04d7b3fa93dd77dc1cb253c"
+      "bytes": 3825786,
+      "sha256": "5d5947e65d8b054010b6ed61e08dcff6fd23d660ff2aeb40c542f2f404dea105"
     },
     "assets/readme/profile-banner-dark-flow.webp": {
-      "bytes": 4231568,
-      "sha256": "55f5178b5aeadcb1a455551fc0b87f7b89578ba6aa5099c084fd6d981c01a24d"
+      "bytes": 3557720,
+      "sha256": "ccc5f8e1edf03c06e24605d8415e6027e58a0d79b8781451c395ba8df92c51e6"
     },
     "assets/readme/profile-banner-light-flow.webp": {
-      "bytes": 3714242,
-      "sha256": "99ab6cd004a50762b66108399d64f7c35b308f467fff1fce836b32c04a8546ed"
+      "bytes": 3372374,
+      "sha256": "50e06050ce6a7a48f6a33095ea2697cab54c11e6497269f08818844ad1e83e88"
     }
+  },
+  "v6_edition": {
+    "plates": "Google Flow Nano Banana 3 (2K 16:9 hand-painted mineral watercolor): oceanworld (PhysCast x OceanForge), assemblies (Wiscomper), tenet (TENET Computational Worlds), atelier (Collaboration Atelier)",
+    "animation": "Google Flow /animate First=Last Frame seamless closed loops + CAS sharpening, zero xfade ghosting"
   }
 }

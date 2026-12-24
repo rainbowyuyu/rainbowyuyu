@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="371" height="46" viewBox="0 0 371 46" role="img" aria-label="05 · OPEN AI SKILL ECOSYSTEM"><g font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif"><rect x="1" y="1" width="369" height="44" rx="23" fill="#1b2d28" stroke="#2e4d45" stroke-width="1.5"/><rect x="7" y="5" width="36" height="36" rx="11" fill="#313d44" stroke="#2e4d45" stroke-width="1"/><svg  xmlns="http://www.w3.org/2000/svg" viewBox="10 10 80 80" fill="none" role="img" aria-labelledby="skill-icon-title" x="11" y="9" width="28" height="28">
+  <title id="skill-icon-title">rainbow-skill</title>
+  <defs>
+    <linearGradient id="skill-grad" x1="16" y1="18" x2="84" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1f7266"/>
+      <stop offset="0.5" stop-color="#4c8cb5"/>
+      <stop offset="1" stop-color="#d49844"/>
+    </linearGradient>
+  </defs>
+  <polygon points="50,16 80,74 20,74" stroke="url(#skill-grad)" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M22 46 L46 46" stroke="#1f7266" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M54 42 L80 32" stroke="#d4745c" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M55 48 L82 48" stroke="#4ea38b" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M54 54 L80 64" stroke="#7f69b2" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="50" cy="48" r="4" fill="#d49844"/>
+</svg>
+<text x="54" y="29" fill="#94dac2" font-size="14" font-weight="700" letter-spacing="1.4">05 · OPEN AI SKILL ECOSYSTEM</text></g></svg>

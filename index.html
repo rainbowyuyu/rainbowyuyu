@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="theme-color" content="#151d23"/>
 <meta name="color-scheme" content="dark light"/>
-<meta name="description" content="rainbow鱼，浙江大学博士在读。研究方向：海洋世界模型与通用扩散物理引擎（OceanForge × PhysCast）、可计算构件与工程智能体（OmniForge × Wiscomper）、演化计算世界（TENET）。"/>
+<meta name="description" content="rainbow鱼，浙江大学博士在读。研究方向：海洋世界模型与通用扩散物理引擎（PhysCast × OceanForge）、可计算构件与工程智能体（OmniForge × Wiscomper）、演化计算世界与模型机理（TENET）。"/>
 <meta property="og:title" content="rainbow鱼 · 浙江大学博士在读"/>
 <meta property="og:description" content="海洋世界模型 · 通用扩散物理引擎 · 可计算构件与工程智能体 · 演化计算世界。"/>
 <meta property="og:type" content="website"/>
@@ -23,8 +23,8 @@
   if (meta) meta.content = theme === 'dark' ? '#151d23' : '#faf6eb';
 })();
 </script>
-<link rel="stylesheet" href="styles.css?v=flow-v5"/>
-<script defer src="script.js?v=flow-v5"></script>
+<link rel="stylesheet" href="styles.css?v=flow-v6"/>
+<script defer src="script.js?v=flow-v6"></script>
 </head>
 <body>
 <div aria-hidden="true" class="paper-grain"></div>
@@ -38,8 +38,8 @@
       <span>rainbow<span class="brand-fish">鱼</span></span>
     </a>
     <nav aria-label="主导航" class="site-nav" data-label-en="Main navigation" data-label-zh="主导航">
-      <a href="#ecosystem"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="28" src="assets/components/icons/notebook.webp" width="28"/><span data-en="Map" data-zh="体系">体系</span></a>
-      <a href="#projects"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="28" src="assets/components/icons/compass.webp" width="28"/><span data-en="Showcase" data-zh="作品">作品</span></a>
+      <a href="#projects"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="28" src="assets/components/icons/compass.webp" width="28"/><span data-en="Worlds" data-zh="作品">作品</span></a>
+      <a href="#open-archive"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="28" src="assets/components/icons/notebook.webp" width="28"/><span data-en="Open Source" data-zh="开源">开源</span></a>
       <a href="#toolbox"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="28" src="assets/components/icons/toolbox.webp" width="28"/><span data-en="Toolkit" data-zh="技能">技能</span></a>
       <a href="#activity"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="28" src="assets/components/icons/activity.webp" width="28"/><span data-en="Activity" data-zh="日常">日常</span></a>
       <a href="#collaborate"><img alt="" aria-hidden="true" class="nav-icon" decoding="async" height="28" src="assets/components/icons/fish.webp" width="28"/><span data-en="Collaborate" data-zh="合作">合作</span></a>
@@ -86,10 +86,10 @@
       <div aria-hidden="true" class="prism-glow"></div>
       <figure class="hero-cinema">
         <picture class="hero-poster-picture">
-          <source data-theme-source media="(prefers-color-scheme: dark)" srcset="assets/profile/studio/scene-dark.webp?v=flow-v3"/>
-          <img alt="彩虹、棱镜和科学故事中的手绘小世界" class="hero-poster" data-alt-en="An illustrated living world of rainbows, prisms and scientific curiosity" data-alt-zh="彩虹、棱镜和科学故事中的手绘小世界" data-dark-src="assets/profile/studio/scene-dark.webp?v=flow-v3" data-light-src="assets/profile/studio/scene-light.webp?v=flow-v3" decoding="async" fetchpriority="high" height="756" src="assets/profile/studio/scene-light.webp?v=flow-v3" width="1344"/>
+          <source data-theme-source media="(prefers-color-scheme: dark)" srcset="assets/profile/studio/scene-dark.webp?v=flow-v6"/>
+          <img alt="彩虹、棱镜和科学故事中的手绘小世界" class="hero-poster" data-alt-en="An illustrated living world of rainbows, prisms and scientific curiosity" data-alt-zh="彩虹、棱镜和科学故事中的手绘小世界" data-dark-src="assets/profile/studio/scene-dark.webp?v=flow-v6" data-light-src="assets/profile/studio/scene-light.webp?v=flow-v6" decoding="async" fetchpriority="high" height="756" src="assets/profile/studio/scene-light.webp?v=flow-v6" width="1344"/>
         </picture>
-        <video aria-hidden="true" autoplay class="hero-video flow-video" data-dark-poster="assets/profile/studio/scene-dark.webp?v=flow-v3" data-dark-video="assets/profile/flow/hero-dark-loop.mp4?v=flow-v3" data-light-poster="assets/profile/studio/scene-light.webp?v=flow-v3" data-light-video="assets/profile/flow/hero-light-loop.mp4?v=flow-v3" id="hero-video" loop muted playsinline poster="assets/profile/studio/scene-light.webp?v=flow-v3" preload="auto"></video>
+        <video aria-hidden="true" autoplay class="hero-video flow-video" data-dark-poster="assets/profile/studio/scene-dark.webp?v=flow-v6" data-dark-video="assets/profile/flow/hero-dark-loop.mp4?v=flow-v6" data-light-poster="assets/profile/studio/scene-light.webp?v=flow-v6" data-light-video="assets/profile/flow/hero-light-loop.mp4?v=flow-v6" id="hero-video" loop muted playsinline poster="assets/profile/studio/scene-light.webp?v=flow-v6" preload="auto"></video>
       </figure>
 
       <div class="hero-copy">
@@ -108,22 +108,23 @@
 
         <div class="hero-story">
           <h2>
-            <span data-en="Physical worlds, computable assemblies," data-zh="从海洋世界模型，">从海洋世界模型，</span><br/>
-            <span data-en="and verifiable intelligence." data-zh="到可计算构件与计算世界。">到可计算构件与计算世界。</span>
+            <span data-en="Make physics computable," data-zh="让物理可计算，">让物理可计算，</span><br/>
+            <span data-en="and thought visible." data-zh="让思想看得见。">让思想看得见。</span>
           </h2>
-          <p data-en="Building general diffusion physics engines (PhysCast × OceanForge), computable 3D assemblies &amp; engineering agents (OmniForge × Wiscomper), and evolving computational worlds (TENET)." data-zh="围绕通用扩散物理引擎（PhysCast × OceanForge）、可计算构件与工程智能体（万象工坊 × 智算视界）以及演化计算世界（TENET），把严谨计算做成看得见、可协作的作品。">围绕通用扩散物理引擎（PhysCast × OceanForge）、可计算构件与工程智能体（万象工坊 × 智算视界）以及演化计算世界（TENET），把严谨计算做成看得见、可协作的作品。</p>
+          <p data-en="Ocean world models &amp; diffusion physics (PhysCast × OceanForge), computable 3D assemblies &amp; engineering agents (OmniForge × Wiscomper), and evolving computational worlds (TENET)." data-zh="从海洋世界模型与通用扩散物理（PhysCast × OceanForge）、可计算构件与工程智能体（万象工坊 × 智算视界），到演化计算世界（TENET）与硬核科学表达。">从海洋世界模型与通用扩散物理（PhysCast × OceanForge）、可计算构件与工程智能体（万象工坊 × 智算视界），到演化计算世界（TENET）与硬核科学表达。</p>
 
-          <!-- Three Spectral World Shortcuts -->
+          <!-- Four Spectral World Shortcuts -->
           <div class="spectrum-links">
-            <a class="spectrum-chip chip-teal" href="#physcast"><span class="chip-dot"></span><span data-en="01 Ocean World &amp; Diffusion" data-zh="01 海洋世界与扩散物理">01 海洋世界与扩散物理</span></a>
-            <a class="spectrum-chip chip-amber" href="#omniforge"><span class="chip-dot"></span><span data-en="02 Computable Assemblies" data-zh="02 可计算构件与智能体">02 可计算构件与智能体</span></a>
-            <a class="spectrum-chip chip-violet" href="#frontiers"><span class="chip-dot"></span><span data-en="03 Computational Worlds" data-zh="03 计算世界与前沿">03 计算世界与前沿</span></a>
+            <a class="spectrum-chip chip-teal" href="#physcast"><span class="chip-dot"></span><span data-en="01 Ocean World" data-zh="01 海洋世界">01 海洋世界</span></a>
+            <a class="spectrum-chip chip-amber" href="#omniforge"><span class="chip-dot"></span><span data-en="02 OmniForge" data-zh="02 万象工坊">02 万象工坊</span></a>
+            <a class="spectrum-chip chip-violet" href="#wiscomper"><span class="chip-dot"></span><span data-en="03 Wiscomper" data-zh="03 智算视界">03 智算视界</span></a>
+            <a class="spectrum-chip chip-indigo" href="#tenet"><span class="chip-dot"></span><span data-en="04 TENET" data-zh="04 计算世界">04 计算世界</span></a>
           </div>
 
           <div class="hero-actions">
-            <a class="pill-button pill-primary" href="#ecosystem">
+            <a class="pill-button pill-primary" href="#projects">
               <img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="28" src="assets/components/icons/compass.webp" width="28"/>
-              <span data-en="Research map" data-zh="研究体系全景">研究体系全景</span>
+              <span data-en="Explore 4 worlds" data-zh="漫游四座世界">漫游四座世界</span>
               <span aria-hidden="true" class="pill-arrow">→</span>
             </a>
             <a class="pill-button pill-secondary" href="https://oceanforge.org/" rel="noopener noreferrer" target="_blank">
@@ -141,7 +142,7 @@
       </div>
 
       <div class="hero-bottom">
-        <a class="scroll-link" href="#projects">
+        <a class="scroll-link" href="#ecosystem">
           <span class="scroll-disc">↓</span>
           <span data-en="SCROLL TO EXPLORE" data-zh="向下发现更多">向下发现更多</span>
         </a>
@@ -153,88 +154,52 @@
     </div>
   </section>
 
-  <!-- ACT 0.5 · UNIFIED RESEARCH ARCHITECTURE MAP -->
-  <section aria-labelledby="ecosystem-title" class="section ecosystem-section wrap" id="ecosystem">
-    <div class="section-heading">
-      <div>
-        <p class="section-eyebrow" data-en="RESEARCH ARCHITECTURE · ONE CONNECTED SYSTEM" data-zh="研究体系全景 · 项目如何彼此咬合">研究体系全景 · 项目如何彼此咬合</p>
-        <h2 id="ecosystem-title"><span data-en="Three worlds, one thread." data-zh="三条主线，一套体系。">三条主线，一套体系。</span></h2>
-      </div>
-      <p data-en="Every repository belongs to a connected map: physical world models at the base, computable engineering assemblies in the middle, and evolving computational worlds &amp; open science at the frontier." data-zh="我的所有工作围绕同一根主轴展开：底层是面向真实物理场的扩散引擎与海洋世界模型，中层是可计算三维构件与工程智能体，上层是演化计算世界、机理诊断与开源科学表达。">我的所有工作围绕同一根主轴展开：底层是面向真实物理场的扩散引擎与海洋世界模型，中层是可计算三维构件与工程智能体，上层是演化计算世界、机理诊断与开源科学表达。</p>
-    </div>
+  <!-- WHISPER-LIGHT 4-WORLD THREAD RIBBON (AIRY EDITORIAL INDEX, ZERO HEAVY BOXES) -->
+  <nav aria-label="研究主线导航" class="world-ribbon wrap" data-label-en="Research threads" data-label-zh="研究主线导航" id="ecosystem">
+    <a class="ribbon-item ribbon-teal" href="#physcast">
+      <span class="ribbon-bar"></span>
+      <span class="ribbon-index">01 · OCEAN WORLD</span>
+      <strong data-en="Diffusion Physics" data-zh="海洋世界与扩散物理">海洋世界与扩散物理</strong>
+      <small>PhysCast × OceanForge</small>
+    </a>
+    <a class="ribbon-item ribbon-amber" href="#omniforge">
+      <span class="ribbon-bar"></span>
+      <span class="ribbon-index">02 · ASSEMBLIES</span>
+      <strong data-en="Engineering Agents" data-zh="可计算构件与智能体">可计算构件与智能体</strong>
+      <small data-en="OmniForge · Print / FEM" data-zh="OmniForge · 万象工坊">OmniForge · 万象工坊</small>
+    </a>
+    <a class="ribbon-item ribbon-violet" href="#wiscomper">
+      <span class="ribbon-bar"></span>
+      <span class="ribbon-index">03 · 3D VISUAL WORLD</span>
+      <strong data-en="Scene Compilation" data-zh="三维构件编译视界">三维构件编译视界</strong>
+      <small data-en="Wiscomper · Open Source" data-zh="Wiscomper · 智算视界">Wiscomper · 智算视界</small>
+    </a>
+    <a class="ribbon-item ribbon-indigo" href="#tenet">
+      <span class="ribbon-bar"></span>
+      <span class="ribbon-index">04 · THOUGHT &amp; AI</span>
+      <strong data-en="Computational Worlds" data-zh="演化思维与机理诊断">演化思维与机理诊断</strong>
+      <small>TENET × Neural Acupoints</small>
+    </a>
+  </nav>
 
-    <div class="ecosystem-grid">
-      <article class="eco-card eco-teal">
-        <span class="eco-eyebrow" data-en="01 · Physical World Base" data-zh="01 · 物理世界底座">01 · 物理世界底座</span>
-        <h3><span data-en="Ocean World &amp; Diffusion Physics" data-zh="海洋世界模型与扩散物理">海洋世界模型与扩散物理</span></h3>
-        <ul class="eco-list">
-          <li><strong>OceanForge (oceanforge.org)</strong>：<span data-en="Interactive 3D ocean-world dive &amp; historical data replay." data-zh="海洋世界模型交互宣言、跨尺度三维潜航与可复算历史回放。">海洋世界模型交互宣言、跨尺度三维潜航与可复算历史回放。</span></li>
-          <li><strong>PhysCast</strong>（<span data-en="Private" data-zh="私有">私有</span>）：<span data-en="General physics-constrained diffusion engine across wind, waves, typhoons &amp; coupled fields." data-zh="通用扩散物理引擎，覆盖风场尾流、海浪破碎波、台风演变与方程条件多物理场。">通用扩散物理引擎，覆盖风场尾流、海浪破碎波、台风演变与方程条件多物理场。</span></li>
-        </ul>
-        <div class="eco-links">
-          <a href="https://oceanforge.org/" rel="noopener" target="_blank"><span data-en="Visit oceanforge.org" data-zh="访问 oceanforge.org">访问 oceanforge.org</span> ↗</a>
-          <a href="#physcast"><span data-en="Details" data-zh="查看详情">查看详情</span> →</a>
-        </div>
-      </article>
-
-      <article class="eco-card eco-amber">
-        <span class="eco-eyebrow" data-en="02 · Computable Assemblies" data-zh="02 · 构件与工程主干">02 · 构件与工程主干</span>
-        <h3><span data-en="Computable Assemblies &amp; Agents" data-zh="可计算构件与工程智能体">可计算构件与工程智能体</span></h3>
-        <ul class="eco-list">
-          <li><strong>OmniForge · 万象工坊</strong>（<span data-en="Private" data-zh="私有">私有</span>）：<span data-en="Host engineering workbench for printable assemblies, FEM, topology optimization &amp; traceable evidence." data-zh="工程智能体主控工作台，串联可打印构件、有限元、拓扑优化与可溯源版本链。">工程智能体主控工作台，串联可打印构件、有限元、拓扑优化与可溯源版本链。</span></li>
-          <li><strong>Wiscomper · 智算视界</strong>（<span data-en="Open" data-zh="开源">开源</span>）：<span data-en="3D scene-assembly compilation &amp; interactive computational visualization." data-zh="面向万象的三维场景构件编译、实体装配与交互计算世界（wiscomper.com）。">面向万象的三维场景构件编译、实体装配与交互计算世界（wiscomper.com）。</span></li>
-        </ul>
-        <div class="eco-links">
-          <a href="https://www.wiscomper.com/" rel="noopener" target="_blank"><span data-en="Visit wiscomper.com" data-zh="访问 wiscomper.com">访问 wiscomper.com</span> ↗</a>
-          <a href="#omniforge"><span data-en="OmniForge" data-zh="万象工坊">万象工坊</span> →</a>
-          <a href="#ai-engineer"><span data-en="AI Engineer" data-zh="计算后端">计算后端</span> →</a>
-        </div>
-      </article>
-
-      <article class="eco-card eco-violet">
-        <span class="eco-eyebrow" data-en="03 · Computational Worlds" data-zh="03 · 计算世界前沿">03 · 计算世界前沿</span>
-        <h3><span data-en="Evolving Thought &amp; Diagnostics" data-zh="计算世界与模型机理">计算世界与模型机理</span></h3>
-        <ul class="eco-list">
-          <li><strong>TENET / TENET Genesis</strong>（<span data-en="Private" data-zh="私有">私有</span>）：<span data-en="Evolving Networks of Executable Thought, baseline-ranking separation &amp; reproducible audits." data-zh="演化可执行思维网络、权重个体基线与排序分离及离线复核重算。">演化可执行思维网络、权重个体基线与排序分离及离线复核重算。</span></li>
-          <li><strong>Neural Acupoints</strong>（<span data-en="Private" data-zh="私有">私有</span>）：<span data-en="Non-local homeostatic control singularities &amp; probability density dynamics in foundation models." data-zh="基础模型非局部双向稳态控制奇点与概率密度演化诊断。">基础模型非局部双向稳态控制奇点与概率密度演化诊断。</span></li>
-        </ul>
-        <div class="eco-links">
-          <a href="#frontiers"><span data-en="Frontier tracks" data-zh="前沿项目">前沿项目</span> →</a>
-          <a href="#collaborate"><span data-en="Discuss research" data-zh="科研合作">科研合作</span> →</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="eco-base">
-      <span class="eco-base-label" data-en="OPEN TOOLCHAIN &amp; SCIENCE COMMUNICATION" data-zh="开源工具链与科学表达底座">开源工具链与科学表达底座</span>
-      <div class="eco-base-links">
-        <a href="https://github.com/rainbowyuyu/rainbow-skill" rel="noopener" target="_blank">rainbow-skill ↗</a>
-        <a href="https://github.com/rainbowyuyu/ai_engineer" rel="noopener" target="_blank">ai_engineer ↗</a>
-        <a href="https://github.com/rainbowyuyu/manim_extend_rainbow" rel="noopener" target="_blank">Manim Extend ↗</a>
-        <a href="https://github.com/rainbowyuyu/AI_revolution" rel="noopener" target="_blank"><span data-en="Evolution of AI" data-zh="AI 进化史">AI 进化史</span> ↗</a>
-        <a href="https://space.bilibili.com/343585138" rel="noopener" target="_blank"><span data-en="Bilibili Films" data-zh="B站科学影像">B站科学影像</span> ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ACT I · LIVING FLAGSHIP EXHIBITION SPREADS (IMMEDIATELY OPEN & MOVING!) -->
+  <!-- ACT I · FOUR LIVING FLAGSHIP WATERCOLOR CINEMA SPREADS (01–04 ALL MOVING!) -->
   <section aria-labelledby="projects-title" class="section wrap" id="projects">
     <div aria-hidden="true" class="divider-wrap"><img alt="" class="painted-divider" height="80" loading="lazy" src="assets/components/icons/divider-fish.png" width="1200"/></div>
     <div class="section-heading">
       <div>
-        <p class="section-eyebrow" data-en="LIVING EXHIBITION · 01–03" data-zh="核心动态展陈 · 01–03">核心动态展陈 · 01–03</p>
-        <h2 id="projects-title"><span data-en="Ideas, made tangible." data-zh="在好奇心里，动手。">在好奇心里，动手。</span></h2>
+        <p class="section-eyebrow" data-en="LIVING EXHIBITION · 01–04" data-zh="核心动态展陈 · 01–04">核心动态展陈 · 01–04</p>
+        <h2 id="projects-title"><span data-en="Four worlds, one thread." data-zh="四座相连的世界，正在运转。">四座相连的世界，正在运转。</span></h2>
       </div>
-      <p data-en="Three flagship worlds rendered in continuous watercolor loops — each grounded in its own craft, colour and rigour." data-zh="三组首尾连贯的实时水彩动态画幅，连接物理仿真、工程智能体与交互科学可视化。">三组首尾连贯的实时水彩动态画幅，连接物理仿真、工程智能体与交互科学可视化。</p>
+      <p data-en="Four seamless watercolor loops rendered with Nano Banana 3 and Google Flow — connecting physical world models, computable assemblies, 3D visual compilation and executable thought." data-zh="以 Nano Banana 3 与 Google Flow 绘制的四组首尾无缝水彩动态画幅，串联物理引擎、可计算构件、三维视界与演化计算世界。">以 Nano Banana 3 与 Google Flow 绘制的四组首尾无缝水彩动态画幅，串联物理引擎、可计算构件、三维视界与演化计算世界。</p>
     </div>
 
     <div class="flagship-stack">
-      <!-- 01 · PhysCast (Cinema Left, Story Right) -->
+      <!-- 01 · PhysCast × OceanForge (Cinema Left, Story Right) -->
       <article aria-labelledby="title-physcast" class="spread-card project-physcast" id="physcast">
         <div class="spread-media">
           <div class="art-frame">
-            <img alt="PhysCast 海上风电与尾流水彩图景" class="art-poster" data-alt-en="PhysCast watercolor coastal wind farm and wake dynamics" data-alt-zh="PhysCast 海上风电与尾流水彩图景" height="756" src="assets/components/illustrations/physcast.webp?v=flow-v3" width="1344"/>
-            <video aria-hidden="true" class="art-video flow-video" data-src="assets/profile/flow/physcast-loop.mp4?v=flow-v3" loop muted playsinline poster="assets/components/illustrations/physcast.webp?v=flow-v3" preload="none"></video>
+            <img alt="PhysCast × OceanForge 海洋世界与通用扩散物理全景水彩" class="art-poster" data-alt-en="PhysCast and OceanForge panoramic ocean world cross-section with typhoon, waves, turbines and glider" data-alt-zh="PhysCast × OceanForge 海洋世界与通用扩散物理全景水彩" height="756" src="assets/components/illustrations/physcast.webp?v=flow-v6" width="1344"/>
+            <video aria-hidden="true" class="art-video flow-video" data-src="assets/profile/flow/physcast-loop.mp4?v=flow-v6" loop muted playsinline poster="assets/components/illustrations/physcast.webp?v=flow-v6" preload="none"></video>
             <span aria-hidden="true" class="flow-chip"><span class="flow-dot"></span>01 · FLOW LIVE</span>
           </div>
         </div>
@@ -248,7 +213,7 @@
           </div>
           <h3 id="title-physcast"><span data-en="PhysCast × OceanForge" data-zh="PhysCast × OceanForge">PhysCast × OceanForge</span></h3>
           <p class="spread-lead" data-en="General diffusion physics engine &amp; Ocean World Model" data-zh="通用扩散物理引擎与海洋世界模型">通用扩散物理引擎与海洋世界模型</p>
-          <p class="spread-desc" data-en="Not just wind farms—PhysCast is a general physics-constrained diffusion engine conditioned on governing priors, sparse observations and control interventions across wind, waves, typhoons and coupled physical fields. OceanForge (oceanforge.org) presents the Ocean World Model vision as an interactive 3D dive with verifiable historical replays." data-zh="不止于风场——PhysCast 是面向连续物理系统的通用扩散物理引擎，以方程先验、稀疏观测与控制干预为条件，覆盖风场尾流、海浪破碎波、台风演变等物理场；OceanForge (oceanforge.org) 作为海洋世界模型交互宣言与三维潜航展台，呈现跨尺度海气演化与可复算历史数据回放。">不止于风场——PhysCast 是面向连续物理系统的通用扩散物理引擎，以方程先验、稀疏观测与控制干预为条件，覆盖风场尾流、海浪破碎波、台风演变等物理场；OceanForge (oceanforge.org) 作为海洋世界模型交互宣言与三维潜航展台，呈现跨尺度海气演化与可复算历史数据回放。</p>
+          <p class="spread-desc" data-en="Beyond wind farms—PhysCast is a general physics-constrained diffusion engine conditioned on governing priors, sparse observations and control interventions across wind wakes, breaking waves, typhoons and coupled physical fields. OceanForge (oceanforge.org) brings this Ocean World Model vision to life as a multi-scale 3D dive with verifiable historical replays." data-zh="不止于风场——PhysCast 是面向连续物理系统的通用扩散物理引擎，以方程先验、稀疏观测与控制干预为条件，覆盖风场尾流、海浪破碎波、台风演变与多物理场扩散；OceanForge (oceanforge.org) 以跨尺度三维潜航与可复算历史回放，呈现海洋世界模型愿景。">不止于风场——PhysCast 是面向连续物理系统的通用扩散物理引擎，以方程先验、稀疏观测与控制干预为条件，覆盖风场尾流、海浪破碎波、台风演变与多物理场扩散；OceanForge (oceanforge.org) 以跨尺度三维潜航与可复算历史回放，呈现海洋世界模型愿景。</p>
           <ol class="project-steps">
             <li><span data-en="Observe" data-zh="观测">观测</span></li>
             <li><span data-en="Constrain" data-zh="约束">约束</span></li>
@@ -267,12 +232,12 @@
         </div>
       </article>
 
-      <!-- 02 · OmniForge (Story Left, Cinema Right — Alternating Z-Pattern!) -->
+      <!-- 02 · OmniForge · 万象工坊 (Story Left, Cinema Right) -->
       <article aria-labelledby="title-omniforge" class="spread-card spread-reverse project-omniforge" id="omniforge">
         <div class="spread-media">
           <div class="art-frame">
-            <img alt="OmniForge 万象工坊黄铜工坊水彩图景" class="art-poster" data-alt-en="OmniForge brass automaton crafting topology-optimized structure" data-alt-zh="OmniForge 万象工坊黄铜工坊水彩图景" height="756" src="assets/components/illustrations/omniforge.webp?v=flow-v3" width="1344"/>
-            <video aria-hidden="true" class="art-video flow-video" data-src="assets/profile/flow/omniforge-loop.mp4?v=flow-v3" loop muted playsinline poster="assets/components/illustrations/omniforge.webp?v=flow-v3" preload="none"></video>
+            <img alt="OmniForge 万象工坊黄铜工坊水彩图景" class="art-poster" data-alt-en="OmniForge brass automaton crafting topology-optimized structure" data-alt-zh="OmniForge 万象工坊黄铜工坊水彩图景" height="756" src="assets/components/illustrations/omniforge.webp?v=flow-v6" width="1344"/>
+            <video aria-hidden="true" class="art-video flow-video" data-src="assets/profile/flow/omniforge-loop.mp4?v=flow-v6" loop muted playsinline poster="assets/components/illustrations/omniforge.webp?v=flow-v6" preload="none"></video>
             <span aria-hidden="true" class="flow-chip"><span class="flow-dot"></span>02 · FLOW LIVE</span>
           </div>
         </div>
@@ -304,12 +269,12 @@
         </div>
       </article>
 
-      <!-- 03 · Wiscomper (Cinema Left, Story Right) -->
+      <!-- 03 · Wiscomper · 智算视界 (Cinema Left, Story Right) -->
       <article aria-labelledby="title-wiscomper" class="spread-card project-wiscomper" id="wiscomper">
         <div class="spread-media">
           <div class="art-frame">
-            <img alt="Wiscomper 智算视界紫晶几何手账水彩图景" class="art-poster" data-alt-en="Wiscomper floating crystal polyhedron above geometric sketchbook" data-alt-zh="Wiscomper 智算视界紫晶几何手账水彩图景" height="756" src="assets/components/illustrations/wiscomper.webp?v=flow-v3" width="1344"/>
-            <video aria-hidden="true" class="art-video flow-video" data-src="assets/profile/flow/wiscomper-loop.mp4?v=flow-v3" loop muted playsinline poster="assets/components/illustrations/wiscomper.webp?v=flow-v3" preload="none"></video>
+            <img alt="Wiscomper 智算视界三维爆炸装配体与几何手账水彩" class="art-poster" data-alt-en="Wiscomper exploded 3D computable crystal-brass assembly hovering above architectural sketchbook" data-alt-zh="Wiscomper 智算视界三维爆炸装配体与几何手账水彩" height="756" src="assets/components/illustrations/wiscomper.webp?v=flow-v6" width="1344"/>
+            <video aria-hidden="true" class="art-video flow-video" data-src="assets/profile/flow/wiscomper-loop.mp4?v=flow-v6" loop muted playsinline poster="assets/components/illustrations/wiscomper.webp?v=flow-v6" preload="none"></video>
             <span aria-hidden="true" class="flow-chip"><span class="flow-dot"></span>03 · FLOW LIVE</span>
           </div>
         </div>
@@ -342,73 +307,85 @@
           </div>
         </div>
       </article>
-    </div>
 
-    <!-- ACT II-A · FRONTIER RESEARCH & OPEN SKILL ECOSYSTEM -->
-    <div class="sub-heading" id="frontiers">
-      <p class="section-eyebrow" data-en="FRONTIER TRACKS &amp; OPEN SKILLS" data-zh="前沿探索与开源生态">前沿探索与开源生态</p>
-      <h3><span data-en="New frontiers expanding the map." data-zh="正在拓展的新研究与工具生态。">正在拓展的新研究与工具生态。</span></h3>
-    </div>
-
-    <div class="frontiers-grid">
-      <article class="frontier-card">
-        <span class="frontier-kicker" data-en="Ocean World Model" data-zh="海洋世界模型">海洋世界模型</span>
-        <h4>OceanForge</h4>
-        <p data-en="Multi-scale WebGL2 ocean-world dive from planetary clouds through waterline optics to marine life, paired with verifiable NOAA ERSSTv5 and buoy replays." data-zh="从行星大气穿云、破浪入水、浮台尾流到微观海洋生命的跨尺度 WebGL2 潜航宣言，附可复算的 NOAA ERSSTv5 与浮标历史回放。">从行星大气穿云、破浪入水、浮台尾流到微观海洋生命的跨尺度 WebGL2 潜航宣言，附可复算的 NOAA ERSSTv5 与浮标历史回放。</p>
-        <div class="frontier-meta">
-          <span data-en="Live web · Private repo" data-zh="在线体验 · 源码私有">在线体验 · 源码私有</span>
-          <a href="https://oceanforge.org/" rel="noopener" target="_blank">oceanforge.org ↗</a>
+      <!-- 04 · TENET · Computational Worlds (Story Left, Cinema Right) -->
+      <article aria-labelledby="title-tenet" class="spread-card spread-reverse project-tenet" id="tenet">
+        <div class="spread-media">
+          <div class="art-frame">
+            <img alt="TENET 演化计算世界黄铜浑天仪与神经星图水彩" class="art-poster" data-alt-en="TENET observatory brass armillary astrolabe with glowing neural constellation filaments" data-alt-zh="TENET 演化计算世界黄铜浑天仪与神经星图水彩" height="756" src="assets/components/illustrations/tenet.webp?v=flow-v6" width="1344"/>
+            <video aria-hidden="true" class="art-video flow-video" data-src="assets/profile/flow/tenet-loop.mp4?v=flow-v6" loop muted playsinline poster="assets/components/illustrations/tenet.webp?v=flow-v6" preload="none"></video>
+            <span aria-hidden="true" class="flow-chip"><span class="flow-dot"></span>04 · FLOW LIVE</span>
+          </div>
         </div>
-      </article>
-
-      <article class="frontier-card">
-        <span class="frontier-kicker" data-en="Computational Worlds" data-zh="演化计算世界">演化计算世界</span>
-        <h4>TENET / Genesis</h4>
-        <p data-en="Towards Evolving Networks of Executable Thought—separating personal baselines from item rankings in model weights with deterministic offline audits." data-zh="探索演化可执行思维网络（TENET），在模型权重中分离个人基线与内容排序，并建立严格可复核的离线重算与核查协议。">探索演化可执行思维网络（TENET），在模型权重中分离个人基线与内容排序，并建立严格可复核的离线重算与核查协议。</p>
-        <div class="frontier-meta">
-          <span data-en="Research · Private repo" data-zh="研究中 · 源码私有">研究中 · 源码私有</span>
-          <a href="#collaborate"><span data-en="Discuss" data-zh="交流合作">交流合作</span> →</a>
-        </div>
-      </article>
-
-      <article class="frontier-card">
-        <span class="frontier-kicker" data-en="Model Diagnostics" data-zh="模型机理诊断">模型机理诊断</span>
-        <h4>Neural Acupoints</h4>
-        <p data-en="Investigating non-local bidirectional homeostatic control singularities and probability density dynamics in foundation models with transparent empirical bounds." data-zh="研究基础模型中的非局部双向稳态控制奇点与概率密度演化机制，以公开可审的实证边界记录有效性与局限。">研究基础模型中的非局部双向稳态控制奇点与概率密度演化机制，以公开可审的实证边界记录有效性与局限。</p>
-        <div class="frontier-meta">
-          <span data-en="Research · Private repo" data-zh="研究中 · 源码私有">研究中 · 源码私有</span>
-          <a href="#collaborate"><span data-en="Discuss" data-zh="交流合作">交流合作</span> →</a>
-        </div>
-      </article>
-
-      <article class="frontier-card">
-        <span class="frontier-kicker" data-en="Open Skill Library" data-zh="开源技能生态">开源技能生态</span>
-        <h4>rainbow-skill</h4>
-        <p data-en="Curated open-source AI agent skills covering scientific figures, camera presets, motion libraries, video direction, knowledge distillation and publishing." data-zh="持续维护的开源 AI 智能体技能库，涵盖科研绘图配色、运镜预设、动效库、视频导演、知识蒸馏与多平台发布工作流。">持续维护的开源 AI 智能体技能库，涵盖科研绘图配色、运镜预设、动效库、视频导演、知识蒸馏与多平台发布工作流。</p>
-        <div class="frontier-meta">
-          <span data-en="Open source" data-zh="开源仓库">开源仓库</span>
-          <a href="https://github.com/rainbowyuyu/rainbow-skill" rel="noopener" target="_blank">GitHub ↗</a>
+        <div class="spread-copy" id="frontiers">
+          <div class="folio-brand">
+            <img alt="" height="40" src="assets/projects/tenet.svg" width="40"/>
+            <div class="folio-brand-meta">
+              <span class="project-tag">04 · EXECUTABLE THOUGHT &amp; DIAGNOSTICS</span>
+              <span class="project-state" data-en="Frontier research · Private source" data-zh="前沿研究中 · 源码私有">前沿研究中 · 源码私有</span>
+            </div>
+          </div>
+          <h3 id="title-tenet"><span data-en="TENET · Computational Worlds" data-zh="TENET · 计算世界">TENET · 计算世界</span></h3>
+          <p class="spread-lead" data-en="Evolving executable thought &amp; foundation model diagnostics" data-zh="演化可执行思维网络与基础模型机理诊断">演化可执行思维网络与基础模型机理诊断</p>
+          <p class="spread-desc" data-en="Toward verifiable computational worlds: TENET / TENET Genesis explores evolving networks of executable thought, separating personal baselines from item rankings in model weights with deterministic offline audits—paired with Neural Acupoints for diagnosing non-local homeostatic control singularities." data-zh="面向新一代可验证计算世界：TENET / TENET Genesis 探索演化可执行思维网络、模型权重个体基线与排序分离及离线复核重算；Neural Acupoints 聚焦基础模型非局部双向稳态控制奇点与概率密度演化诊断，明确记录实证边界。">面向新一代可验证计算世界：TENET / TENET Genesis 探索演化可执行思维网络、模型权重个体基线与排序分离及离线复核重算；Neural Acupoints 聚焦基础模型非局部双向稳态控制奇点与概率密度演化诊断，明确记录实证边界。</p>
+          <ol class="project-steps">
+            <li><span data-en="Hypothesize" data-zh="假设">假设</span></li>
+            <li><span data-en="Evolve" data-zh="演化">演化</span></li>
+            <li><span data-en="Diagnose" data-zh="诊断">诊断</span></li>
+            <li><span data-en="Verify" data-zh="复核">复核</span></li>
+          </ol>
+          <div class="spread-footer">
+            <div class="mini-tags">
+              <span>TENET Genesis</span><span>Neural Acupoints</span><span>Verifiable Audits</span>
+            </div>
+            <div class="project-actions">
+              <a class="pill-button pill-accent" href="#collaborate"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="24" src="assets/components/icons/fish.webp" width="24"/><span data-en="Discuss this research" data-zh="交流前沿研究">交流前沿研究</span> →</a>
+            </div>
+          </div>
         </div>
       </article>
     </div>
 
-    <!-- ACT II · 2x2 OPEN-SOURCE EXHIBITION BENTO GRID (04–07) -->
-    <div class="sub-heading">
-      <p class="section-eyebrow" data-en="OPEN-SOURCE ARCHIVE · 04–07" data-zh="开源研究与创作 · 04–07">开源研究与创作 · 04–07</p>
-      <h3><span data-en="Four more worlds in code &amp; motion." data-zh="另外四个开源研究与创作项目。">另外四个开源研究与创作项目。</span></h3>
+    <!-- ACT II · OPEN-SOURCE ILLUSTRATED EXHIBITION (05 FEATURED + 06–09 2x2 GRID) -->
+    <div class="sub-heading" id="open-archive">
+      <p class="section-eyebrow" data-en="OPEN-SOURCE ECOSYSTEM · 05–09" data-zh="开源技能与研究创作 · 05–09">开源技能与研究创作 · 05–09</p>
+      <h3><span data-en="Five open works in skills, code &amp; motion." data-zh="五个开源技能库、工程后端与科学影像项目。">五个开源技能库、工程后端与科学影像项目。</span></h3>
     </div>
+
+    <!-- 05 · Featured Wide Open-Source Skill Library -->
+    <article aria-labelledby="title-rainbow-skill" class="gallery-featured project-rainbow-skill" id="rainbow-skill">
+      <div class="art-frame">
+        <img alt="rainbow-skill 开源技能库水彩静物手账" class="art-poster" decoding="async" height="756" loading="lazy" src="assets/components/illustrations/notebook.webp?v=flow-v6" width="1344"/>
+      </div>
+      <div class="gallery-body">
+        <div class="folio-brand">
+          <img alt="" height="36" src="assets/projects/rainbow-skill.svg" width="36"/>
+          <div class="folio-brand-meta">
+            <span class="project-tag">05 · OPEN AI SKILL ECOSYSTEM</span>
+            <span class="project-state" data-en="Actively maintained · Open source" data-zh="持续更新 · 开源">持续更新 · 开源</span>
+          </div>
+        </div>
+        <h3 id="title-rainbow-skill">rainbow-skill</h3>
+        <p class="gallery-lead" data-en="Open-source AI agent skills for scientific figures, cinema &amp; research workflows" data-zh="科研绘图、视频创作与工程工作流开源技能库">科研绘图、视频创作与工程工作流开源技能库</p>
+        <p class="gallery-desc" data-en="A curated collection of reusable AI agent skills covering journal-grade scientific figure palettes, camera presets, reusable motion libraries, narrative video direction, knowledge distillation and publishing." data-zh="持续维护的开源 AI 智能体技能集合，覆盖顶刊科研绘图配色、运镜预设、动效库、完整叙事视频导演、知识蒸馏与多平台自动化发布工作流。">持续维护的开源 AI 智能体技能集合，覆盖顶刊科研绘图配色、运镜预设、动效库、完整叙事视频导演、知识蒸馏与多平台自动化发布工作流。</p>
+        <div class="mini-tags"><span>Agent Skills</span><span>Scientific Figures</span><span>Video &amp; Research</span></div>
+        <div class="project-actions">
+          <a class="pill-button pill-accent" href="https://github.com/rainbowyuyu/rainbow-skill" rel="noopener" target="_blank"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="24" src="assets/components/icons/github.webp" width="24"/><span data-en="Open skill library" data-zh="打开开源技能库">打开开源技能库</span> ↗</a>
+        </div>
+      </div>
+    </article>
 
     <div class="gallery-grid">
-      <!-- 04 · The AI Engineer -->
+      <!-- 06 · The AI Engineer -->
       <article aria-labelledby="title-ai-engineer" class="gallery-card project-ai-engineer" id="ai-engineer">
         <div class="art-frame">
-          <img alt="The AI Engineer 拱桥结构与游标卡尺水彩画" class="art-poster" decoding="async" height="756" loading="lazy" src="assets/components/illustrations/ai-engineer.webp?v=flow-v3" width="1344"/>
+          <img alt="The AI Engineer 拱桥结构与游标卡尺水彩画" class="art-poster" decoding="async" height="756" loading="lazy" src="assets/components/illustrations/ai-engineer.webp?v=flow-v6" width="1344"/>
         </div>
         <div class="gallery-body">
           <div class="folio-brand">
             <img alt="" height="36" src="assets/projects/ai-engineer.svg" width="36"/>
             <div class="folio-brand-meta">
-              <span class="project-tag">04 · COMPUTATIONAL DESIGN</span>
+              <span class="project-tag">06 · COMPUTATIONAL DESIGN</span>
               <span class="project-state" data-en="Research code · Open source" data-zh="研究代码 · 开源">研究代码 · 开源</span>
             </div>
           </div>
@@ -423,16 +400,16 @@
         </div>
       </article>
 
-      <!-- 05 · AI 进化史 -->
+      <!-- 07 · AI 进化史 -->
       <article aria-labelledby="title-ai-revolution" class="gallery-card project-ai-revolution" id="ai-revolution">
         <div class="art-frame">
-          <img alt="AI 进化史 胶片与折纸水晶鸟水彩画" class="art-poster" decoding="async" height="756" loading="lazy" src="assets/components/illustrations/ai-revolution.webp?v=flow-v3" width="1344"/>
+          <img alt="AI 进化史 胶片与折纸水晶鸟水彩画" class="art-poster" decoding="async" height="756" loading="lazy" src="assets/components/illustrations/ai-revolution.webp?v=flow-v6" width="1344"/>
         </div>
         <div class="gallery-body">
           <div class="folio-brand">
             <img alt="" height="36" src="assets/projects/ai-revolution.svg" width="36"/>
             <div class="folio-brand-meta">
-              <span class="project-tag">05 · IDEAS IN MOTION</span>
+              <span class="project-tag">07 · IDEAS IN MOTION</span>
               <span class="project-state" data-en="Ongoing series · Open source" data-zh="系列创作 · 开源">系列创作 · 开源</span>
             </div>
           </div>
@@ -447,16 +424,16 @@
         </div>
       </article>
 
-      <!-- 06 · rainbow鱼 · 科普工作台 -->
+      <!-- 08 · rainbow鱼 · 科普工作台 -->
       <article aria-labelledby="title-science-studio" class="gallery-card project-science-studio" id="science-studio">
         <div class="art-frame">
-          <img alt="rainbow鱼科普工作台 摄影机望远镜与彩虹水彩画" class="art-poster" decoding="async" height="756" loading="lazy" src="assets/components/illustrations/science-studio.webp?v=flow-v3" width="1344"/>
+          <img alt="rainbow鱼科普工作台 摄影机望远镜与彩虹水彩画" class="art-poster" decoding="async" height="756" loading="lazy" src="assets/components/illustrations/science-studio.webp?v=flow-v6" width="1344"/>
         </div>
         <div class="gallery-body">
           <div class="folio-brand">
             <img alt="" height="36" src="assets/projects/science-studio.svg" width="36"/>
             <div class="folio-brand-meta">
-              <span class="project-tag">06 · SCIENCE / STORYTELLING</span>
+              <span class="project-tag">08 · SCIENCE / STORYTELLING</span>
               <span class="project-state" data-en="Ongoing creation · Open source" data-zh="持续创作 · 开源">持续创作 · 开源</span>
             </div>
           </div>
@@ -471,16 +448,16 @@
         </div>
       </article>
 
-      <!-- 07 · Manim Extend Rainbow -->
+      <!-- 09 · Manim Extend Rainbow -->
       <article aria-labelledby="title-manim" class="gallery-card project-manim" id="manim">
         <div class="art-frame">
-          <img alt="Manim Extend Rainbow 翡翠立方体与轨道水彩画" class="art-poster" decoding="async" height="756" loading="lazy" src="assets/components/illustrations/manim.webp?v=flow-v3" width="1344"/>
+          <img alt="Manim Extend Rainbow 翡翠立方体与轨道水彩画" class="art-poster" decoding="async" height="756" loading="lazy" src="assets/components/illustrations/manim.webp?v=flow-v6" width="1344"/>
         </div>
         <div class="gallery-body">
           <div class="folio-brand">
             <img alt="" height="36" src="assets/projects/manim.svg" width="36"/>
             <div class="folio-brand-meta">
-              <span class="project-tag">07 · VISUAL LEARNING TOOLS</span>
+              <span class="project-tag">09 · VISUAL LEARNING TOOLS</span>
               <span class="project-state" data-en="Animation components · Open source" data-zh="动画组件 · 开源">动画组件 · 开源</span>
             </div>
           </div>
@@ -652,30 +629,33 @@
     </div>
   </section>
 
-  <!-- ACT V · ABOUT ATELIER & CONTACT -->
-  <section aria-labelledby="about-title" class="section about-section wrap" id="about">
+  <!-- ACT V · LIVING COLLABORATION ATELIER (SUNLIT DESK + PRISM RAINBOW + FISH-SEALED LETTER) -->
+  <section aria-labelledby="collaborate-title" class="section atelier-closing wrap" id="collaborate">
+    <span aria-hidden="true" id="about"></span>
+    <span aria-hidden="true" id="contact"></span>
     <div aria-hidden="true" class="divider-wrap"><img alt="" class="painted-divider" height="80" loading="lazy" src="assets/components/icons/divider-fish.png" width="1200"/></div>
-    <div class="about-art">
-      <div class="art-frame">
-        <img alt="手绘笔记本、棱镜彩虹与画笔静物" data-alt-en="Linen field journal, crystal prism spectrum and watercolor brushes" data-alt-zh="手绘笔记本、棱镜彩虹与画笔静物" decoding="async" height="756" loading="lazy" src="assets/components/illustrations/notebook.webp?v=flow-v3" width="1344"/>
-      </div>
-    </div>
-    <div class="about-copy">
-      <p class="section-eyebrow" data-en="ATELIER NOTE" data-zh="关于工作室">关于工作室</p>
-      <h2 id="about-title"><span data-en="Science meets imagination." data-zh="连接科学与想象。">连接科学与想象。</span></h2>
-      <p class="about-lead" data-en="I’m rainbow鱼, a PhD student at Zhejiang University." data-zh="我是 rainbow鱼，浙江大学博士在读。">我是 rainbow鱼，浙江大学博士在读。</p>
-      <p data-en="I explore AI, physical simulation and engineering, and turn complex ideas into visual, interactive work. Rigour in research; imagination in expression." data-zh="在 AI、物理仿真与工程之间探索，也把复杂知识做成可视、可交互的作品。研究需要严谨，表达可以有想象力。">在 AI、物理仿真与工程之间探索，也把复杂知识做成可视、可交互的作品。研究需要严谨，表达可以有想象力。</p>
-    </div>
-  </section>
 
-  <section aria-labelledby="contact-title" class="contact-section" id="collaborate">
-    <div class="wrap contact-inner-stack" id="contact">
-      <div class="contact-top">
-        <div>
-          <p class="section-eyebrow" data-en="COLLABORATE · HOW WE CAN WORK TOGETHER" data-zh="与我合作 · 欢迎交流与共创">与我合作 · 欢迎交流与共创</p>
-          <h2 id="contact-title"><span data-en="Let’s build rigorous worlds together." data-zh="下一页，一起把硬核想法做出来。">下一页，一起把硬核想法做出来。</span></h2>
-          <p data-en="Whether you are working on physical world models, computable engineering workflows, model diagnostics, or visual science storytelling—I’d love to hear from you." data-zh="如果你在物理世界模型、可计算工程构件、模型机理诊断或硬核科学可视化方向有想法或课题，非常欢迎直接联系交流合作。">如果你在物理世界模型、可计算工程构件、模型机理诊断或硬核科学可视化方向有想法或课题，非常欢迎直接联系交流合作。</p>
+    <div class="atelier-spread">
+      <div class="atelier-media">
+        <div class="art-frame">
+          <img alt="阳光木质书桌、折射彩虹的水晶棱镜、地球仪、桁架拱桥模型与游鱼封蜡信笺" class="art-poster" data-alt-en="Sunlit wooden scholar drafting table with crystal prism rainbow, globe, brass arch and fish-sealed letter" data-alt-zh="阳光木质书桌、折射彩虹的水晶棱镜、地球仪、桁架拱桥模型与游鱼封蜡信笺" decoding="async" height="756" loading="lazy" src="assets/components/illustrations/atelier.webp?v=flow-v6" width="1344"/>
+          <video aria-hidden="true" class="art-video flow-video" data-src="assets/profile/flow/atelier-loop.mp4?v=flow-v6" loop muted playsinline poster="assets/components/illustrations/atelier.webp?v=flow-v6" preload="none"></video>
+          <span aria-hidden="true" class="flow-chip"><span class="flow-dot"></span>ATELIER LIVE</span>
         </div>
+      </div>
+
+      <div class="atelier-copy">
+        <p class="section-eyebrow" data-en="ATELIER &amp; COLLABORATION" data-zh="关于工作室 · 写一封信">关于工作室 · 写一封信</p>
+        <h2 id="collaborate-title"><span data-en="Science meets imagination — let's build together." data-zh="连接科学与想象，一起把硬核想法做出来。">连接科学与想象，一起把硬核想法做出来。</span></h2>
+        <p class="about-lead" data-en="I'm rainbow鱼, a PhD student at Zhejiang University. Rigour in research; imagination in expression." data-zh="我是 rainbow鱼，浙江大学博士在读。研究需要严谨，表达可以有想象力。">我是 rainbow鱼，浙江大学博士在读。研究需要严谨，表达可以有想象力。</p>
+
+        <ul class="collab-tracks">
+          <li class="track-teal"><span class="track-dot"></span><div><strong data-en="Ocean World &amp; Diffusion Physics" data-zh="海洋世界与扩散物理">海洋世界与扩散物理</strong><span data-en="Multi-physics conditional diffusion, wind/wave/typhoon dynamics &amp; uncertainty validation." data-zh="多物理场条件扩散、风场/海浪/台风演化与不确定性联合验证。">多物理场条件扩散、风场/海浪/台风演化与不确定性联合验证。</span></div></li>
+          <li class="track-amber"><span class="track-dot"></span><div><strong data-en="Computable Assemblies &amp; Agents" data-zh="可计算构件与工程智能体">可计算构件与工程智能体</strong><span data-en="3D scene compilation, printability checks, FEM/topology optimization &amp; agent platforms." data-zh="三维场景构件编译、可打印性检验、有限元/拓扑优化与智能体工作台。">三维场景构件编译、可打印性检验、有限元/拓扑优化与智能体工作台。</span></div></li>
+          <li class="track-indigo"><span class="track-dot"></span><div><strong data-en="Computational Worlds &amp; Audits" data-zh="计算世界与模型机理">计算世界与模型机理</strong><span data-en="Evolving executable thought (TENET), weight decomposition &amp; non-local control diagnostics." data-zh="演化可执行思维（TENET）、权重基线分解与非局部稳态奇点诊断。">演化可执行思维（TENET）、权重基线分解与非局部稳态奇点诊断。</span></div></li>
+          <li class="track-violet"><span class="track-dot"></span><div><strong data-en="Visual Science &amp; Open Skills" data-zh="科学可视化与开源共创">科学可视化与开源共创</strong><span data-en="Interactive 3D / Manim storytelling, science films &amp; open-source rainbow-skill library." data-zh="交互式 3D / Manim 表达、硬核科普影像与 rainbow-skill 技能库共建。">交互式 3D / Manim 表达、硬核科普影像与 rainbow-skill 技能库共建。</span></div></li>
+        </ul>
+
         <div class="contact-actions">
           <a class="pill-button pill-primary" href="mailto:rainbowyu619@163.com"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="24" src="assets/components/icons/notebook.webp" width="24"/><span data-en="Email me" data-zh="邮件联系">邮件联系</span> ↗</a>
           <a class="pill-button pill-secondary" href="https://github.com/rainbowyuyu" rel="noopener" target="_blank"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="24" src="assets/components/icons/github.webp" width="24"/><span data-en="GitHub" data-zh="GitHub">GitHub</span> ↗</a>
@@ -683,28 +663,9 @@
           <a class="pill-button pill-secondary" href="https://www.wiscomper.com/" rel="noopener" target="_blank"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="24" src="assets/components/icons/fish.webp" width="24"/><span data-en="Wiscomper" data-zh="智算视界">智算视界</span> ↗</a>
           <a class="pill-button pill-secondary" href="https://space.bilibili.com/343585138" rel="noopener" target="_blank"><img alt="" aria-hidden="true" class="pill-icon" decoding="async" height="24" src="assets/components/icons/film.webp" width="24"/><span data-en="Science films" data-zh="科学影像">科学影像</span> ↗</a>
         </div>
-      </div>
 
-      <div class="collab-grid">
-        <div class="collab-card">
-          <h3><span data-en="01 · Diffusion Physics &amp; Ocean Models" data-zh="01 · 海洋世界与扩散物理">01 · 海洋世界与扩散物理</span></h3>
-          <p data-en="Joint research on multi-physics conditional diffusion, wind/wave/typhoon dynamics, sparse-observation forecasting and OOD uncertainty validation." data-zh="多物理场条件扩散、风场/海浪/台风演化、稀疏观测外推与不确定性评估的学术合作与数据联合验证。">多物理场条件扩散、风场/海浪/台风演化、稀疏观测外推与不确定性评估的学术合作与数据联合验证。</p>
-        </div>
-        <div class="collab-card">
-          <h3><span data-en="02 · Computable Assemblies &amp; Agents" data-zh="02 · 可计算构件与工程智能体">02 · 可计算构件与工程智能体</span></h3>
-          <p data-en="3D scene-assembly compilation, CAD/printability checks, FEM &amp; topology optimization backends, and traceable agentic engineering platforms." data-zh="三维场景构件编译、可打印性检验、有限元/拓扑优化后端接入，以及可追溯工程智能体工作台共研。">三维场景构件编译、可打印性检验、有限元/拓扑优化后端接入，以及可追溯工程智能体工作台共研。</p>
-        </div>
-        <div class="collab-card">
-          <h3><span data-en="03 · Computational Worlds &amp; Audits" data-zh="03 · 计算世界与模型机理">03 · 计算世界与模型机理</span></h3>
-          <p data-en="Evolving executable thought (TENET), weight-level decomposition, non-local control diagnostics and deterministic reproduction suites." data-zh="演化可执行思维网络（TENET）、权重基线分解、非局部控制奇点诊断与可复核评测基准交流。">演化可执行思维网络（TENET）、权重基线分解、非局部控制奇点诊断与可复核评测基准交流。</p>
-        </div>
-        <div class="collab-card">
-          <h3><span data-en="04 · Visual Science &amp; Open Skills" data-zh="04 · 科学可视化与开源共创">04 · 科学可视化与开源共创</span></h3>
-          <p data-en="Interactive 3D / Manim explanations, technical video storytelling, and open-source AI agent skill ecosystems (rainbow-skill)." data-zh="交互式 3D / Manim 科学表达、硬核科普影像制作，以及开源 AI 技能库（rainbow-skill）共建。">交互式 3D / Manim 科学表达、硬核科普影像制作，以及开源 AI 技能库（rainbow-skill）共建。</p>
-        </div>
+        <p class="contact-email-note"><span data-en="Direct email:" data-zh="直达邮箱：">直达邮箱：</span><code>rainbowyu619@163.com</code> · <span data-en="Or open an Issue / PR in any public repo." data-zh="也欢迎在任意公开仓库提 Issue / PR。">也欢迎在任意公开仓库提 Issue / PR。</span></p>
       </div>
-
-      <p class="contact-email-note"><span data-en="Direct email:" data-zh="直达邮箱：">直达邮箱：</span><code>rainbowyu619@163.com</code> · <span data-en="You can also open an Issue or PR in any public repository." data-zh="也欢迎在任意公开仓库提 Issue / PR，或附上你的方向与想法直接发信。">也欢迎在任意公开仓库提 Issue / PR，或附上你的方向与想法直接发信。</span></p>
     </div>
   </section>
 </main>
@@ -723,20 +684,19 @@
   <label class="sr-only" for="command-search"><span data-en="Search projects or pages" data-zh="搜索项目或页面">搜索项目或页面</span></label>
   <input autocomplete="off" data-placeholder-en="Search projects or pages…" data-placeholder-zh="搜索项目或页面…" id="command-search" placeholder="搜索项目或页面…" type="search"/>
   <div class="command-list" id="command-list">
-    <a data-search="ecosystem map 体系 架构 研究地图 关联" href="#ecosystem"><span data-en="Research architecture map" data-zh="研究体系全景">研究体系全景</span><small>Map</small></a>
-    <a data-search="projects 作品 Showcase" href="#projects"><span data-en="Living showcase" data-zh="动态作品集">动态作品集</span><small>Projects</small></a>
-    <a data-search="frontiers TENET Genesis Neural Acupoints OceanForge rainbow-skill 前沿 计算世界" href="#frontiers"><span data-en="Frontier tracks &amp; skills" data-zh="前沿探索与技能库">前沿探索与技能库</span><small>Frontiers</small></a>
-    <a data-search="collaborate contact 合作 联系 邮箱 email" href="#collaborate"><span data-en="Collaborate with me" data-zh="与我合作">与我合作</span><small>Contact</small></a>
-    <a data-search="toolkit skills 技能 工具箱 Python Manim Blender" href="#toolbox"><span data-en="My toolkit" data-zh="我的工具箱">我的工具箱</span><small>Toolkit</small></a>
-    <a data-search="activity 动态与统计 Activity &amp; statistics" href="#activity"><span data-en="Activity &amp; statistics" data-zh="动态与统计">动态与统计</span><small>Activity</small></a>
-    <a data-search="about 关于 · 浙江大学博士在读 About · ZJU PhD student" href="#about"><span data-en="About · ZJU PhD student" data-zh="关于 · 浙江大学博士在读">关于 · 浙江大学博士在读</span><small>About</small></a>
+    <a data-search="projects worlds 作品 四座世界 Showcase" href="#projects"><span data-en="Four living worlds" data-zh="四座核心动态世界">四座核心动态世界</span><small>01–04</small></a>
     <a data-search="physcast oceanforge PhysCast OceanForge 海洋世界 扩散 物理引擎 风场 海浪 台风" href="#physcast"><span data-en="PhysCast × OceanForge" data-zh="PhysCast × OceanForge">PhysCast × OceanForge</span><small>01 · Flow</small></a>
     <a data-search="omniforge OmniForge 万象工坊 可计算构件 可打印 拓扑优化" href="#omniforge"><span data-en="OmniForge" data-zh="OmniForge · 万象工坊">OmniForge · 万象工坊</span><small>02 · Flow</small></a>
     <a data-search="wiscomper Wiscomper 智算视界 构件编译 计算世界 Three.js" href="#wiscomper"><span data-en="Wiscomper" data-zh="Wiscomper · 智算视界">Wiscomper · 智算视界</span><small>03 · Flow</small></a>
-    <a data-search="ai-engineer The AI Engineer 有限元" href="#ai-engineer"><span data-en="The AI Engineer" data-zh="The AI Engineer">The AI Engineer</span><small>04 · Open</small></a>
-    <a data-search="ai-revolution AI 进化史 The Evolution of AI" href="#ai-revolution"><span data-en="The Evolution of AI" data-zh="AI 进化史">AI 进化史</span><small>05 · Open</small></a>
-    <a data-search="science-studio rainbow鱼科普工作台 Science Studio" href="#science-studio"><span data-en="rainbow鱼 Science Studio" data-zh="rainbow鱼 · 科普工作台">rainbow鱼 · 科普工作台</span><small>06 · Open</small></a>
-    <a data-search="manim Manim Extend Rainbow" href="#manim"><span data-en="Manim Extend Rainbow" data-zh="Manim Extend Rainbow">Manim Extend Rainbow</span><small>07 · Open</small></a>
+    <a data-search="tenet genesis neural acupoints TENET 计算世界 演化思维 神经奇点 前沿" href="#tenet"><span data-en="TENET · Computational Worlds" data-zh="TENET · 计算世界">TENET · 计算世界</span><small>04 · Flow</small></a>
+    <a data-search="rainbow-skill skill 开源技能库 科研绘图 视频导演" href="#rainbow-skill"><span data-en="rainbow-skill" data-zh="rainbow-skill 开源技能库">rainbow-skill 开源技能库</span><small>05 · Open</small></a>
+    <a data-search="ai-engineer The AI Engineer 有限元" href="#ai-engineer"><span data-en="The AI Engineer" data-zh="The AI Engineer">The AI Engineer</span><small>06 · Open</small></a>
+    <a data-search="ai-revolution AI 进化史 The Evolution of AI" href="#ai-revolution"><span data-en="The Evolution of AI" data-zh="AI 进化史">AI 进化史</span><small>07 · Open</small></a>
+    <a data-search="science-studio rainbow鱼科普工作台 Science Studio" href="#science-studio"><span data-en="rainbow鱼 Science Studio" data-zh="rainbow鱼 · 科普工作台">rainbow鱼 · 科普工作台</span><small>08 · Open</small></a>
+    <a data-search="manim Manim Extend Rainbow" href="#manim"><span data-en="Manim Extend Rainbow" data-zh="Manim Extend Rainbow">Manim Extend Rainbow</span><small>09 · Open</small></a>
+    <a data-search="toolkit skills 技能 工具箱 Python Manim Blender" href="#toolbox"><span data-en="My toolkit" data-zh="我的工具箱">我的工具箱</span><small>Toolkit</small></a>
+    <a data-search="activity 动态与统计 Activity &amp; statistics" href="#activity"><span data-en="Activity &amp; statistics" data-zh="动态与统计">动态与统计</span><small>Activity</small></a>
+    <a data-search="collaborate contact about 合作 联系 邮箱 email 工作室" href="#collaborate"><span data-en="Atelier &amp; Collaboration" data-zh="关于工作室与合作">关于工作室与合作</span><small>Atelier</small></a>
   </div>
   <p class="command-empty" hidden id="command-empty"><span data-en="No matches. Try a project name." data-zh="没有匹配结果，试试项目名称。">没有匹配结果，试试项目名称。</span></p>
   <p class="command-footer"><span data-en="Type to search · Arrows to select · Enter to go · Esc to close" data-zh="输入搜索 · 方向键选择 · Enter 前往 · Esc 关闭">输入搜索 · 方向键选择 · Enter 前往 · Esc 关闭</span></p>

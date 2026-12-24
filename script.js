@@ -428,7 +428,7 @@ if ('IntersectionObserver' in window) {
     arrivals.add(anim);
     anim.onfinish = () => arrivals.delete(anim);
   }), { threshold: 0.12 });
-  qa('.spread-card, .gallery-card, .tool-shelf, .about-art').forEach(el => arrObs.observe(el));
+  qa('.spread-card, .gallery-featured, .gallery-card, .tool-shelf, .atelier-media').forEach(el => arrObs.observe(el));
 }
 window.addEventListener('rainbow-motion', () => {
   if (paused || reduced.matches) {

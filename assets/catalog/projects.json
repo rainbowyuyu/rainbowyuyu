@@ -6,13 +6,12 @@
     "tag": "OCEAN WORLD & DIFFUSION PHYSICS",
     "zh": "通用扩散物理引擎与海洋世界模型",
     "title": "General diffusion physics engine & Ocean World Model",
-    "desc": "不止于风场——PhysCast 以方程先验、稀疏观测与控制干预为条件，覆盖风场尾流、海浪破碎波、台风演变与多物理场扩散；OceanForge (oceanforge.org) 作为海洋世界模型交互宣言与三维潜航展台，呈现跨尺度海气演化与历史数据回放。",
+    "desc": "不止于风场——PhysCast 以方程先验、稀疏观测与控制干预为条件，覆盖风场尾流、海浪破碎波、台风演变与多物理场扩散；OceanForge (oceanforge.org) 作为海洋世界模型交互宣言与三维潜航展台，呈现跨尺度海气演化与可复算历史回放。",
     "en_desc": "Beyond wind farms—PhysCast is a general physics-constrained diffusion engine spanning wind wakes, breaking waves, typhoons and coupled physical fields, paired with OceanForge (oceanforge.org) as the interactive Ocean World Model showcase.",
     "status": "研究中 · PhysCast 源码私有 · OceanForge 在线体验",
     "en_status": "RESEARCH IN PROGRESS · PRIVATE SOURCE · LIVE AT OCEANFORGE.ORG",
     "url": "https://oceanforge.org/",
     "repo": null,
-    "detail_html": "<div class=\"project-detail-body\">\n<p class=\"project-status\">\n<span data-en=\"Research in progress · Private source · Live showcase at oceanforge.org\" data-zh=\"持续研究 · 源码私有 · oceanforge.org 在线展台\">\n           持续研究 · 源码私有 · oceanforge.org 在线展台\n          </span>\n</p>\n<p>\n<span data-en=\"PhysCast provides the general physics-constrained diffusion engine across wind, waves, typhoons and equation-conditioned fields, while OceanForge brings the Ocean World Model vision to life as an interactive multi-scale 3D dive with verifiable historical data replays.\" data-zh=\"PhysCast 提供覆盖风场、海浪破碎波、台风演变与方程条件多物理场的通用扩散物理引擎；OceanForge (oceanforge.org) 以跨尺度三维潜航与可复算历史数据回放，呈现海洋世界模型愿景。\">\n           PhysCast 提供覆盖风场、海浪破碎波、台风演变与方程条件多物理场的通用扩散物理引擎；OceanForge (oceanforge.org) 以跨尺度三维潜航与可复算历史数据回放，呈现海洋世界模型愿景。\n          </span>\n</p>\n<ol class=\"project-steps\">\n<li>\n<span data-en=\"Observe\" data-zh=\"观测\">\n            观测\n           </span>\n</li>\n<li>\n<span data-en=\"Constrain\" data-zh=\"约束\">\n            约束\n           </span>\n</li>\n<li>\n<span data-en=\"Forecast\" data-zh=\"预测\">\n            预测\n           </span>\n</li>\n<li>\n<span data-en=\"Validate\" data-zh=\"验证\">\n            验证\n           </span>\n</li>\n</ol>\n</div>",
     "tags": [
       "Diffusion Physics Engine",
       "Ocean World Model",
@@ -32,7 +31,6 @@
     "en_status": "IN DEVELOPMENT · PRIVATE SOURCE",
     "url": "#omniforge",
     "repo": null,
-    "detail_html": "<div class=\"project-detail-body\">\n<p class=\"project-status\">\n<span data-en=\"In development · Private source\" data-zh=\"开发中 · 源码私有\">\n           开发中 · 源码私有\n          </span>\n</p>\n<p>\n<span data-en=\"An adaptive agent and tool workbench for computable assemblies, 3D printability checks, finite elements and topology optimization. Inputs, execution traces, results and reports remain connected.\" data-zh=\"围绕可计算构件、三维可打印性检验、有限元与拓扑优化组织自适应智能体和工程工具，让输入、执行轨迹、求解结果与交付报告全程可追溯。\">\n           围绕可计算构件、三维可打印性检验、有限元与拓扑优化组织自适应智能体和工程工具，让输入、执行轨迹、求解结果与交付报告全程可追溯。\n          </span>\n</p>\n<ol class=\"project-steps\">\n<li>\n<span data-en=\"Intent\" data-zh=\"需求\">\n            需求\n           </span>\n</li>\n<li>\n<span data-en=\"Assemble\" data-zh=\"构件\">\n            构件\n           </span>\n</li>\n<li>\n<span data-en=\"Solve\" data-zh=\"求解\">\n            求解\n           </span>\n</li>\n<li>\n<span data-en=\"Deliver\" data-zh=\"交付\">\n            交付\n           </span>\n</li>\n</ol>\n</div>",
     "tags": [
       "Adaptive Agents",
       "Printability / FEM",
@@ -49,14 +47,52 @@
     "desc": "从文字、公式、图片或草图出发，将数学、物理与工程结构编译为可拆解、可调参、可联动的二维/三维场景构件与交互计算世界，以知识图谱和版本历史串联持续迭代。",
     "en_desc": "Compile words, equations, images and sketches into explorable, decomposable 2D/3D scene assemblies and interactive computational worlds—backed by version history and a knowledge graph.",
     "status": "开源 · 交互可视化工作台",
-    "en_status": "Open source · Interactive visual workspace",
+    "en_status": "OPEN SOURCE · INTERACTIVE VISUAL WORKSPACE",
     "url": "https://www.wiscomper.com/",
     "repo": "Wisdom_Computing_Perspective",
-    "detail_html": "<div class=\"project-detail-body\">\n<p class=\"project-status\">\n<span data-en=\"Open source · Interactive visual workspace\" data-zh=\"开源 · 交互可视化工作台\">开源 · 交互可视化工作台</span>\n</p>\n<p>\n<span data-en=\"Start with an idea, an equation or a sketch. Agents compile Three.js, Canvas 2D and Manim into interactive 3D assemblies and computational worlds you can rotate, dissect, parameterize and refine iteratively.\" data-zh=\"从想法、公式或草图出发，智能体编排 Three.js、Canvas 2D 与 Manim，将结构、运动与关系编译成可旋转、可拆解、可调参的三维构件与计算世界，通过版本历史与知识图谱持续演进。\">从想法、公式或草图出发，智能体编排 Three.js、Canvas 2D 与 Manim，将结构、运动与关系编译成可旋转、可拆解、可调参的三维构件与计算世界，通过版本历史与知识图谱持续演进。</span>\n</p>\n<ol class=\"project-steps\">\n<li>\n<span data-en=\"Describe\" data-zh=\"表达想法\">表达想法</span>\n</li>\n<li>\n<span data-en=\"Compile\" data-zh=\"构件编译\">构件编译</span>\n</li>\n<li>\n<span data-en=\"Explore\" data-zh=\"交互探索\">交互探索</span>\n</li>\n<li>\n<span data-en=\"Refine\" data-zh=\"迭代世界\">迭代世界</span>\n</li>\n</ol>\n</div>",
     "tags": [
       "3D Assemblies",
       "Three.js / Manim",
       "Knowledge Graph"
+    ]
+  },
+  {
+    "slug": "tenet",
+    "name": "TENET · 计算世界",
+    "en": "TENET · Computational Worlds",
+    "tag": "EXECUTABLE THOUGHT & DIAGNOSTICS",
+    "zh": "演化可执行思维网络与基础模型机理诊断",
+    "title": "Evolving executable thought & foundation model diagnostics",
+    "desc": "面向新一代计算世界与可验证智能：TENET / TENET Genesis 探索演化可执行思维网络、模型权重个体基线与排序分离及离线复核重算；Neural Acupoints 诊断基础模型中的非局部双向稳态控制奇点与概率密度演化。",
+    "en_desc": "Toward verifiable computational worlds: TENET / Genesis investigates evolving networks of executable thought, weight-level baseline-ranking separation and deterministic offline audits, paired with Neural Acupoints for non-local homeostatic control diagnostics.",
+    "status": "前沿研究中 · 源码私有",
+    "en_status": "FRONTIER RESEARCH · PRIVATE SOURCE",
+    "url": "#tenet",
+    "repo": null,
+    "tags": [
+      "TENET Genesis",
+      "Neural Acupoints",
+      "Verifiable Audits"
+    ]
+  },
+  {
+    "slug": "rainbow-skill",
+    "name": "rainbow-skill",
+    "en": "rainbow-skill",
+    "tag": "OPEN AI SKILL ECOSYSTEM",
+    "zh": "科研绘图、视频创作与工程工作流开源技能库",
+    "title": "Open-source AI agent skills for science figures, video & research",
+    "desc": "持续维护的开源 AI 智能体技能集合，覆盖顶刊科研绘图配色、运镜预设、可复用动效库、完整叙事视频导演、知识蒸馏与多平台自动化发布工作流。",
+    "en_desc": "A curated open-source AI agent skill library spanning journal-grade scientific figures, camera presets, motion libraries, narrative video direction, knowledge distillation and publishing workflows.",
+    "status": "持续更新 · 开源",
+    "en_status": "ACTIVELY MAINTAINED · OPEN SOURCE",
+    "url": "https://github.com/rainbowyuyu/rainbow-skill",
+    "repo": "rainbow-skill",
+    "art": "notebook",
+    "tags": [
+      "Agent Skills",
+      "Scientific Figures",
+      "Video & Research"
     ]
   },
   {
@@ -72,7 +108,6 @@
     "en_status": "RESEARCH CODE · OPEN SOURCE",
     "url": "https://github.com/rainbowyuyu/ai_engineer",
     "repo": "ai_engineer",
-    "detail_html": "<div class=\"project-detail-body\">\n<p class=\"project-status\">\n<span data-en=\"Research code · Open source\" data-zh=\"研究代码 · 开源\">\n           研究代码 · 开源\n          </span>\n</p>\n<p>\n<span data-en=\"Exploring an engineering workflow from natural-language requirements to design deliverables. Geometry processing, finite-element computation and optimization are organized around traceable evidence.\" data-zh=\"探索从自然语言需求到设计交付的工程流程。把几何处理、有限元计算和优化任务组织起来，以过程记录和计算结果支持设计判断。\">\n           探索从自然语言需求到设计交付的工程流程。把几何处理、有限元计算和优化任务组织起来，以过程记录和计算结果支持设计判断。\n          </span>\n</p>\n<ol class=\"project-steps\">\n<li>\n<span data-en=\"Intent\" data-zh=\"意图\">\n            意图\n           </span>\n</li>\n<li>\n<span data-en=\"Geometry\" data-zh=\"几何\">\n            几何\n           </span>\n</li>\n<li>\n<span data-en=\"Compute\" data-zh=\"计算\">\n            计算\n           </span>\n</li>\n<li>\n<span data-en=\"Optimize\" data-zh=\"优化\">\n            优化\n           </span>\n</li>\n</ol>\n</div>",
     "tags": [
       "Geometry",
       "FEM",
@@ -90,9 +125,8 @@
     "en_desc": "Exploring vision, generative models, language, multimodality and spatial reconstruction through animation and experiments. The agents and world-models chapter is planned.",
     "status": "系列创作 · 开源",
     "en_status": "ONGOING SERIES · OPEN SOURCE",
-    "url": "#ai-revolution",
+    "url": "https://github.com/rainbowyuyu/AI_revolution",
     "repo": "AI_revolution",
-    "detail_html": "<div class=\"project-detail-body\">\n<p class=\"project-status\">\n<span data-en=\"Ongoing series · Open source\" data-zh=\"系列创作 · 开源\">\n           系列创作 · 开源\n          </span>\n</p>\n<p>\n<span data-en=\"A six-chapter route through animated explanations, visual narratives and reproducible experiments. Materials for the first five chapters are organized; further work is ongoing.\" data-zh=\"以六章路线组织动态演示、视觉叙事与可复现实验，让算法不只停留在名词上。前五章资料已整理，后续内容继续推进。\">\n           以六章路线组织动态演示、视觉叙事与可复现实验，让算法不只停留在名词上。前五章资料已整理，后续内容继续推进。\n          </span>\n</p>\n<ol class=\"project-steps\">\n<li>\n<span data-en=\"Question\" data-zh=\"问题\">\n            问题\n           </span>\n</li>\n<li>\n<span data-en=\"Mechanism\" data-zh=\"机制\">\n            机制\n           </span>\n</li>\n<li>\n<span data-en=\"Experiment\" data-zh=\"实验\">\n            实验\n           </span>\n</li>\n<li>\n<span data-en=\"Explain\" data-zh=\"表达\">\n            表达\n           </span>\n</li>\n</ol>\n</div>",
     "tags": [
       "AI Education",
       "Visual Narratives",
@@ -112,7 +146,6 @@
     "en_status": "ONGOING CREATION · OPEN SOURCE",
     "url": "https://space.bilibili.com/343585138",
     "repo": "Popula_science_video",
-    "detail_html": "<div class=\"project-detail-body\">\n<p class=\"project-status\">\n<span data-en=\"Actively built · Open source\" data-zh=\"持续构建 · 开源\">\n           持续构建 · 开源\n          </span>\n</p>\n<p>\n<span data-en=\"A workspace for scientific imagery, AI video editing, storyboards and animation components. It brings research material and production together to explain complex knowledge clearly.\" data-zh=\"组织科学影像、AI 视频编辑、分镜与动画组件。让选题、材料、画面和制作过程能够协作，让复杂知识有清晰、可信的表达。\">\n           组织科学影像、AI 视频编辑、分镜与动画组件。让选题、材料、画面和制作过程能够协作，让复杂知识有清晰、可信的表达。\n          </span>\n</p>\n<ol class=\"project-steps\">\n<li>\n<span data-en=\"Question\" data-zh=\"选题\">\n            选题\n           </span>\n</li>\n<li>\n<span data-en=\"Script\" data-zh=\"脚本\">\n            脚本\n           </span>\n</li>\n<li>\n<span data-en=\"Visuals\" data-zh=\"画面\">\n            画面\n           </span>\n</li>\n<li>\n<span data-en=\"Produce\" data-zh=\"制作\">\n            制作\n           </span>\n</li>\n</ol>\n</div>",
     "tags": [
       "Science Communication",
       "Video Tools",
@@ -132,7 +165,6 @@
     "en_status": "ANIMATION COMPONENTS · OPEN SOURCE",
     "url": "https://github.com/rainbowyuyu/manim_extend_rainbow",
     "repo": "manim_extend_rainbow",
-    "detail_html": "<div class=\"project-detail-body\">\n<p class=\"project-status\">\n<span data-en=\"Animation extensions · Open source\" data-zh=\"动画扩展 · 开源\">\n           动画扩展 · 开源\n          </span>\n</p>\n<p>\n<span data-en=\"Manim extensions, animation components and examples for mathematics and science communication. Abstract relationships become visible motion, and each production informs the next.\" data-zh=\"为数学和科普创作整理 Manim 扩展、动画组件与示例。让抽象关系拥有直观的运动，让制作经验成为下一次创作的起点。\">\n           为数学和科普创作整理 Manim 扩展、动画组件与示例。让抽象关系拥有直观的运动，让制作经验成为下一次创作的起点。\n          </span>\n</p>\n<ol class=\"project-steps\">\n<li>\n<span data-en=\"Abstract\" data-zh=\"抽象\">\n            抽象\n           </span>\n</li>\n<li>\n<span data-en=\"Compose\" data-zh=\"构图\">\n            构图\n           </span>\n</li>\n<li>\n<span data-en=\"Animate\" data-zh=\"运动\">\n            运动\n           </span>\n</li>\n<li>\n<span data-en=\"Reuse\" data-zh=\"复用\">\n            复用\n           </span>\n</li>\n</ol>\n</div>",
     "tags": [
       "Python",
       "Manim",

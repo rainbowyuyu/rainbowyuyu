@@ -1,8 +1,8 @@
-"""Generate synchronized GitHub profiles featuring immediately visible living Flow scenes."""
+"""Generate synchronized GitHub profiles featuring 4 living Flow spreads + illustrated Atelier closing."""
 from pathlib import Path
 from html import escape
 import json
-from profile_components import SKILLS, FLOW_SLUGS, pill_button, generate, svg, text, lines, skill_card
+from profile_components import SKILLS, pill_button, generate, svg, text, lines, skill_card
 from handpainted_icons import painted_icon, brush_divider
 from studio_banner import write_static_banners
 
@@ -10,21 +10,25 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/components'
 SITE = 'https://rainbowyuyu.github.io/rainbowyuyu/'
 RAW = 'https://raw.githubusercontent.com/rainbowyuyu/rainbowyuyu/main/'
-VER = 'flow-v5'
+VER = 'flow-v6'
 PROJECTS = json.loads((ROOT / 'assets/catalog/projects.json').read_text(encoding='utf-8'))
 
 WORKFLOW_STEPS = {
     'physcast':      ('观测 · 约束 · 扩散 · 验证', 'Observe · Constrain · Diffuse · Validate'),
     'omniforge':     ('需求 · 构件 · 求解 · 交付', 'Intent · Assemble · Solve · Deliver'),
     'wiscomper':     ('表达 · 编译 · 探索 · 迭代', 'Describe · Compile · Explore · Refine'),
+    'tenet':         ('假设 · 演化 · 诊断 · 复核', 'Hypothesize · Evolve · Diagnose · Verify'),
+    'rainbow-skill': ('提炼 · 封装 · 复用 · 共创', 'Distill · Package · Reuse · Share'),
     'ai-engineer':   ('意图 · 几何 · 计算 · 优化', 'Intent · Geometry · Compute · Optimize'),
     'ai-revolution': ('问题 · 机制 · 实验 · 表达', 'Question · Mechanism · Experiment · Explain'),
     'science-studio':('选题 · 脚本 · 画面 · 制作', 'Question · Script · Visuals · Produce'),
     'manim':         ('抽象 · 构图 · 运动 · 复用', 'Abstract · Compose · Animate · Reuse'),
 }
 
+
 def source(path):
     return RAW + path if '?v=' in path else path
+
 
 def picture(dark, light, alt, width=None, height=None):
     size = (f' width="{width}"' if width else '') + (f' height="{height}"' if height else '')
@@ -35,6 +39,7 @@ def picture(dark, light, alt, width=None, height=None):
         f'<img src="{source(light)}"{size} alt="{escape(alt, quote=True)}"/>'
         f'</picture>'
     )
+
 
 def hero_banner():
     alt = 'rainbow鱼 · 浙江大学博士在读 / PhD student at Zhejiang University'
@@ -48,9 +53,10 @@ def hero_banner():
         f'</picture>'
     )
 
+
 def component(stem, alt, width=None, height=None):
     result = picture(f'assets/components/{stem}-dark.svg?v={VER}', f'assets/components/{stem}-light.svg?v={VER}', alt, width, height)
-    if stem.startswith(('project-', 'skills-', 'drawer-', 'identity-', 'ecosystem-')):
+    if stem.startswith(('project-', 'skills-', 'drawer-', 'identity-')):
         narrow = ''.join(
             f'<source media="(max-width: 600px) and (prefers-color-scheme: {theme})" srcset="{source(f"assets/components/{stem}-mobile-{theme}.svg?v={VER}")}"/>'
             for theme in ('dark', 'light')
@@ -58,13 +64,15 @@ def component(stem, alt, width=None, height=None):
         result = result.replace('<picture>', '<picture>' + narrow, 1)
     return result
 
-def pill_action(stem, zh, en, url, lang, icon='arrow', primary=False, slug=None, height='42'):
+
+def pill_action(stem, zh, en, url, lang, icon='arrow', primary=False, slug=None, height='40'):
     label = en if lang == 'en' else zh
     for theme in ('light', 'dark'):
         (OUT / f'button-{stem}-{lang}-{theme}.svg').write_text(
             pill_button(label, theme, icon=icon, primary=primary, slug=slug), encoding='utf-8'
         )
     return f'<a href="{escape(url, quote=True)}">' + component(f'button-{stem}-{lang}', label, height=height) + '</a>'
+
 
 def drawer(stem, zh, en, lang):
     label = en if lang == 'en' else zh
@@ -86,8 +94,9 @@ def drawer(stem, zh, en, lang):
             (OUT / f'drawer-{stem}-{lang}{suffix}-{theme}.svg').write_text(svg(w, h, label + ' — ' + hint, body), encoding='utf-8')
     return '<summary>' + component(f'drawer-{stem}-{lang}', label + ' · ' + hint, '100%') + '</summary>'
 
+
 def flagship_spread(p, idx, lang):
-    """Immediately visible, alternating Z-pattern editorial spread with live moving Flow cinema!"""
+    """Alternating Z-pattern living watercolor cinema spread (01-04 all moving in HD!)."""
     en = lang == 'en'
     slug = p['slug']
     site = SITE + ('?lang=en' if en else '')
@@ -114,6 +123,11 @@ def flagship_spread(p, idx, lang):
             pill_action('oceanforge', '体验海洋世界 ↗', 'OceanForge ↗', 'https://oceanforge.org/', lang, icon='arrow', primary=True, slug=slug, height='36')
             + ' ' + pill_action(slug, '项目详情', 'Details', site + '#physcast', lang, icon='book', primary=False, slug=slug, height='36')
         )
+    elif slug == 'tenet':
+        btns = (
+            pill_action('tenet', '前沿详情 ↗', 'Explore ↗', site + '#tenet', lang, icon='arrow', primary=True, slug=slug, height='36')
+            + ' ' + pill_action('tenet-collab', '研究交流', 'Collaborate', '#collaborate', lang, icon='leaf', primary=False, slug=slug, height='36')
+        )
     else:
         btns = pill_action(slug, '查看项目 ↗', 'Explore ↗', url, lang, icon='arrow', primary=True, slug=slug, height='36')
         if p['repo'] and not url.startswith('https://github.com/'):
@@ -130,21 +144,48 @@ def flagship_spread(p, idx, lang):
         f'</td>'
     )
 
-    # Alternating editorial rhythm: 01 Cinema Left, 02 Cinema Right, 03 Cinema Left!
     cells = (cinema_cell + '\n' + copy_cell) if idx % 2 == 0 else (copy_cell + '\n' + cinema_cell)
     return f'<table>\n<tr>\n{cells}\n</tr>\n</table>'
 
-def gallery_card_cell(p, lang):
-    """Crisp exhibition cell for the 2x2 open-source gallery inside the single drawer."""
+
+def featured_open_spread(p, lang):
+    """Wide horizontal illustrated banner for rainbow-skill inside the open-source archive."""
     en = lang == 'en'
     slug = p['slug']
+    art_name = p.get('art', slug)
+    title = p['en'] if en else p['name']
+    subtitle = p['title'] if en else p['zh']
+    desc = p['en_desc'] if en else p['desc']
+    status = p['en_status'] if en else p['status']
+    url = p['url']
+    img_src = source(f'assets/components/illustrations/{art_name}.webp?v={VER}')
+    badge = picture(f'assets/components/badge-{slug}-dark.svg?v={VER}', f'assets/components/badge-{slug}-light.svg?v={VER}', p['tag'], height='30')
+    btn = pill_action(slug, '打开技能库 ↗', 'Open Skills ↗', url, lang, icon='code', primary=True, slug=slug, height='35')
+    return (
+        f'<table>\n<tr>\n'
+        f'<td width="46%" valign="middle"><a href="{escape(url, quote=True)}"><img src="{img_src}" width="100%" alt="{escape(title, quote=True)}"/></a></td>\n'
+        f'<td width="54%" valign="middle">\n'
+        f'<p>{badge}</p>\n'
+        f'<h4>{escape(title)}</h4>\n'
+        f'<p><strong>{escape(subtitle)}</strong></p>\n'
+        f'<p>{escape(desc)}</p>\n'
+        f'<p><sub>{escape(status)} · {escape(" / ".join(p["tags"]))}</sub></p>\n'
+        f'<p>{btn}</p>\n'
+        f'</td>\n</tr>\n</table>'
+    )
+
+
+def gallery_card_cell(p, lang):
+    en = lang == 'en'
+    slug = p['slug']
+    art_name = p.get('art', slug)
     site = SITE + ('?lang=en' if en else '')
     title = p['en'] if en else p['name']
     subtitle = p['title'] if en else p['zh']
     desc = p['en_desc'] if en else p['desc']
     status = p['en_status'] if en else p['status']
     url = site + p['url'] if p['url'].startswith('#') else p['url']
-    img_src = source(f'assets/components/illustrations/{slug}.webp?v={VER}')
+    img_src = source(f'assets/components/illustrations/{art_name}.webp?v={VER}')
     badge = picture(f'assets/components/badge-{slug}-dark.svg?v={VER}', f'assets/components/badge-{slug}-light.svg?v={VER}', p['tag'], height='28')
     btns = pill_action(slug, '查看项目 ↗', 'Explore ↗', url, lang, icon='arrow', primary=False, slug=slug, height='34')
     if p['repo'] and not url.startswith('https://github.com/'):
@@ -162,8 +203,55 @@ def gallery_card_cell(p, lang):
         f'</td>'
     )
 
+
+def collaboration_spread(lang):
+    """Illustrated sunlit wooden drafting-table closing spread with living prism rainbow."""
+    en = lang == 'en'
+    tr = lambda z, e: e if en else z
+    alt = tr('rainbow鱼的阳光书桌、棱镜彩虹与游鱼封蜡信笺', 'Sunlit scholar drafting table with crystal prism rainbow and fish-sealed letter')
+    art_cell = (
+        f'<td width="52%" valign="middle">'
+        f'<a href="mailto:rainbowyu619@163.com"><picture>'
+        f'<source media="(prefers-reduced-motion: reduce)" srcset="{source(f"assets/components/illustrations/atelier.webp?v={VER}")}"/>'
+        f'<img src="{source(f"assets/profile/flow/atelier-flow.webp?v={VER}")}" width="100%" alt="{escape(alt, quote=True)}"/>'
+        f'</picture></a>'
+        f'</td>'
+    )
+    tracks = (
+        '<p>'
+        '🔹 <strong>Ocean World &amp; Diffusion Physics</strong> · Multi-physics diffusion, wind/wave/typhoon dynamics<br/>'
+        '🔸 <strong>Computable Assemblies &amp; Agents</strong> · 3D assembly compilation, printability, FEM &amp; topology<br/>'
+        '🔹 <strong>Computational Worlds &amp; Audits</strong> · Evolving executable thought (TENET) &amp; model diagnostics<br/>'
+        '🔸 <strong>Visual Science &amp; Open Skills</strong> · Interactive 3D / Manim films &amp; <code>rainbow-skill</code>'
+        '</p>'
+        if en else
+        '<p>'
+        '🔹 <strong>海洋世界与扩散物理</strong> · 多物理场条件扩散、海浪/台风/风场与不确定性验证<br/>'
+        '🔸 <strong>可计算构件与工程智能体</strong> · 三维场景编译、可打印性检验、FEM 与拓扑优化<br/>'
+        '🔹 <strong>计算世界与模型机理</strong> · 演化可执行思维（TENET）与非局部控制奇点诊断<br/>'
+        '🔸 <strong>科学可视化与开源技能</strong> · 交互 3D / Manim 硬核科普与 <code>rainbow-skill</code> 共建'
+        '</p>'
+    )
+    btns = (
+        pill_action('email-collab', '邮件联系 ↗', 'Email Me ↗', 'mailto:rainbowyu619@163.com', lang, 'leaf', primary=True, height='36') + ' '
+        + pill_action('ocean-collab', '海洋世界 ↗', 'OceanForge ↗', 'https://oceanforge.org/', lang, 'arrow', slug='physcast', height='36') + ' '
+        + pill_action('skills-collab', '开源技能 ↗', 'rainbow-skill ↗', 'https://github.com/rainbowyuyu/rainbow-skill', lang, 'code', slug='rainbow-skill', height='36')
+    )
+    copy_cell = (
+        f'<td width="48%" valign="middle">\n'
+        f'<h3>{escape(tr("连接科学与想象，一起把硬核想法做出来。", "Science meets imagination — let\'s build together."))}</h3>\n'
+        f'<p>{escape(tr("如果你在海洋物理、工程构件、计算世界或硬核科学表达方向有课题与想法，欢迎随时来信或提 Issue 交流。", "Open to academic collaborations, engineering co-development and open-source exchanges across these four tracks:"))}</p>\n'
+        f'{tracks}\n'
+        f'<p>{btns}</p>\n'
+        f'<p><sub>{tr("直达邮箱：", "Direct email: ")}<code>rainbowyu619@163.com</code> · <a href="https://rainbowyuyu.github.io/rainbowyuyu/{("?lang=en" if en else "")}">{tr("浏览动态主页 ↗", "Live portfolio ↗")}</a></sub></p>\n'
+        f'</td>'
+    )
+    return f'<a id="collaborate"></a>\n\n{section_heading(tr("写一封信，从好奇心开始合作。", "Open an envelope — let\'s collaborate."))}\n\n<table>\n<tr>\n{art_cell}\n{copy_cell}\n</tr>\n</table>'
+
+
 def metric(stem, alt, width):
     return picture(f'github-metrics/{stem}-dark.svg?v=icons-v8', f'github-metrics/{stem}-light.svg?v=icons-v8', alt, width)
+
 
 def landscape():
     prefix = 'profile-3d-contrib/profile-rainbow-'
@@ -173,8 +261,10 @@ def landscape():
     )
     return picture(prefix + 'dark.svg?v=studio-v6', prefix + 'light.svg?v=studio-v6', 'Rainbow contribution landscape', '100%').replace('<picture>', '<picture>' + reduced, 1)
 
+
 def section_heading(label):
     return '<p align="center"><img src="' + RAW + f'assets/components/icons/divider-fish.png?v={VER}" width="88%" alt=""/></p><h3>' + escape(label) + '</h3>'
+
 
 def main():
     write_static_banners()
@@ -194,84 +284,34 @@ def main():
             + '</p>'
         )
 
-        # 2x2 grid for the 4 additional open-source projects inside the single drawer
-        more_projects = PROJECTS[3:]
+        # Open-source archive inside drawer: featured rainbow-skill banner + 2x2 grid
+        featured_skill = PROJECTS[4]
+        grid_projects = PROJECTS[5:]
         grid_rows = []
-        for i in range(0, len(more_projects), 2):
-            pair = more_projects[i:i+2]
+        for i in range(0, len(grid_projects), 2):
+            pair = grid_projects[i:i+2]
             grid_rows.append('<tr>\n' + '\n'.join(gallery_card_cell(p, lang) for p in pair) + '\n</tr>')
-        more_grid = '<table>\n' + '\n'.join(grid_rows) + '\n</table>'
-
-        frontiers_table = (
-            '| Direction | Project | Positioning & Status | Link |\n'
-            '| --- | --- | --- | --- |\n'
-            '| Ocean World Model | **OceanForge** | Interactive 3D ocean-world dive & multi-scale historical data replay (Private source · Live web) | [oceanforge.org ↗](https://oceanforge.org/) |\n'
-            '| Computational Worlds | **TENET / TENET Genesis** | Evolving Networks of Executable Thought, baseline-ranking separation & reproducible audits (Research · Private) | [Portfolio #frontiers](https://rainbowyuyu.github.io/rainbowyuyu/?lang=en#frontiers) |\n'
-            '| Foundation Diagnostics | **Neural Acupoints** | Non-local bidirectional homeostatic control singularities & probability density dynamics (Research · Private) | [Portfolio #frontiers](https://rainbowyuyu.github.io/rainbowyuyu/?lang=en#frontiers) |\n'
-            '| Open Skill Ecosystem | **rainbow-skill** | Open-source AI skills for scientific figures, video production, research workflows & publishing | [rainbowyuyu/rainbow-skill ↗](https://github.com/rainbowyuyu/rainbow-skill) |'
-            if en else
-            '| 方向 | 项目 | 定位与状态 | 入口 |\n'
-            '| --- | --- | --- | --- |\n'
-            '| 海洋世界模型 | **OceanForge** | 跨尺度三维海洋世界潜航展台与可复算历史数据回放（源码私有 · 在线可体验） | [oceanforge.org ↗](https://oceanforge.org/) |\n'
-            '| 计算世界前沿 | **TENET / TENET Genesis** | 演化可执行思维网络、模型权重个体基线与排序分离及离线核查（研究中 · 私有） | [主页前沿板块](https://rainbowyuyu.github.io/rainbowyuyu/#frontiers) |\n'
-            '| 模型机理诊断 | **Neural Acupoints** | 基础模型非局部双向稳态控制奇点与概率密度演化诊断（研究中 · 私有） | [主页前沿板块](https://rainbowyuyu.github.io/rainbowyuyu/#frontiers) |\n'
-            '| 开源技能生态 | **rainbow-skill** | 科研绘图、视频制作、知识蒸馏与工程发布开源技能库（持续更新 · 开源） | [rainbowyuyu/rainbow-skill ↗](https://github.com/rainbowyuyu/rainbow-skill) |'
-        )
-
-        collab_block = (
-            '<a id="collaborate"></a>\n\n'
-            + section_heading(tr('与我合作，一起把硬核想法做出来。', 'Collaborate — let’s build rigorous things together.')) + '\n\n'
-            + tr(
-                '如果你对以下方向感兴趣，欢迎随时发邮件或通过 GitHub 联系我交流与合作：\n\n'
-                '- **海洋世界模型与扩散物理**：多物理场条件扩散、海浪/台风/风场建模、稀疏观测与不确定性评估。\n'
-                '- **可计算构件与工程智能体**：三维场景构件编译、可打印性验证、有限元/拓扑优化与工程工具编排。\n'
-                '- **计算世界与基础模型机理**：演化可执行思维（TENET）、权重可解释分解与可复核评测协议。\n'
-                '- **科学可视化与硬核科普**：交互式 3D / Manim / 科研影像共创与开源技能建设。',
-                'Open to academic collaborations, engineering co-development and open-source exchanges across:\n\n'
-                '- **Ocean World Models & Diffusion Physics**: multi-physics conditional diffusion, wind/wave/typhoon modeling and uncertainty validation.\n'
-                '- **Computable Assemblies & Engineering Agents**: 3D scene-assembly compilation, printability checks, FEM/topology workflows and agent orchestration.\n'
-                '- **Computational Worlds & Model Diagnostics**: evolving executable thought (TENET), mechanistic audits and reproducible benchmarks.\n'
-                '- **Scientific Visualization & Storytelling**: interactive 3D / Manim tools, science films and open AI skill ecosystems.'
-            ) + '\n\n<p>'
-            + pill_action('email-collab', '邮件联系 ↗', 'Email Me ↗', 'mailto:rainbowyu619@163.com', lang, 'leaf', primary=True, height='38') + ' '
-            + pill_action('ocean-collab', '体验海洋世界 ↗', 'OceanForge ↗', 'https://oceanforge.org/', lang, 'arrow', slug='physcast', height='38') + ' '
-            + pill_action('wiscomper-collab', '智算视界 ↗', 'Wiscomper ↗', 'https://www.wiscomper.com/', lang, 'book', slug='wiscomper', height='38') + ' '
-            + pill_action('skills-collab', '开源技能库 ↗', 'rainbow-skill ↗', 'https://github.com/rainbowyuyu/rainbow-skill', lang, 'code', height='38')
-            + '</p>\n\n'
-            + '<sub>' + tr(
-                '直达邮箱：`rainbowyu619@163.com` · 也可以在任意公开仓库提 Issue / PR，或前往 [个人动态主页](https://rainbowyuyu.github.io/rainbowyuyu/) 完整浏览。',
-                'Direct email: `rainbowyu619@163.com` · Feel free to open an Issue / PR in any public repo, or browse the [live portfolio](https://rainbowyuyu.github.io/rainbowyuyu/?lang=en).'
-            ) + '</sub>'
-        )
+        more_grid = featured_open_spread(featured_skill, lang) + '\n\n<table>\n' + '\n'.join(grid_rows) + '\n</table>'
 
         blocks = [
             '<!-- Generated by scripts/generate_readme.py from assets/catalog/projects.json. -->',
             '<p align="right">' + ('<a href="README.md">简体中文</a> / <strong>English</strong>' if en else '<strong>简体中文</strong> / <a href="README.en.md">English</a>') + '</p>',
             '<a href="' + site + '">' + hero_banner() + '</a>',
             nav_bar,
-            '<p>' + component(f'identity-pillars-{lang}', 'Ocean World & Diffusion Physics · Computable Assemblies & Agents · Computational Worlds', '100%') + '</p>',
-            '<a id="ecosystem"></a>',
-            '<p>' + component(f'ecosystem-{lang}', 'Research Architecture & Project Connections', '100%') + '</p>',
+            '<p>' + component(f'identity-pillars-{lang}', 'Ocean World · Computable Assemblies · Visual Worlds · TENET', '100%') + '</p>',
             '<a id="projects"></a>',
-            section_heading(tr('在好奇心里，动手。', 'Ideas, made tangible.')),
-            tr('海洋世界模型与通用扩散物理、可计算构件与工程智能体、交互计算世界——三组实时水彩动态画幅，连接我当前的核心主线。', 'Ocean world models & diffusion physics, computable assemblies & engineering agents, and interactive computational worlds — three living spreads connecting my core research.'),
+            section_heading(tr('四座相连的世界，正在实时运转。', 'Four connected worlds, alive in motion.')),
+            tr('从海洋世界模型与通用扩散物理、可计算构件与工程智能体、三维智算视界，到演化计算世界与模型机理——四组首尾无缝的实时水彩动态画幅。', 'Ocean world models & diffusion physics, computable engineering assemblies, 3D visual compilation, and evolving computational worlds — four seamless living watercolor loops.'),
         ]
 
-        # 3 Flagship living spreads ALWAYS visible and moving directly on the homepage!
-        for idx, p in enumerate(PROJECTS[:3]):
+        # 4 Flagship Living Flow Spreads (01-04) ALWAYS visible and moving directly on GitHub!
+        for idx, p in enumerate(PROJECTS[:4]):
             blocks.append(flagship_spread(p, idx, lang))
 
-        # Frontier tracks & open skill ecosystem (always scannable!)
-        blocks += [
-            '<a id="frontiers"></a>',
-            section_heading(tr('前沿探索与开源生态。', 'Frontier research & open ecosystem.')),
-            frontiers_table,
-        ]
-
-        # 4 Additional open-source projects inside one clean native disclosure drawer (2x2 gallery!)
+        # 5 Open-source works (rainbow-skill + 4 repos) inside one clean illustrated drawer
         blocks += [
             '<details>',
-            drawer('projects', '还有 4 个开源研究与创作项目', 'Four more open-source projects', lang),
+            drawer('projects', '还有 5 个开源技能库与研究创作项目', 'Five more open-source skills & projects', lang),
             '',
             more_grid,
             '',
@@ -316,11 +356,12 @@ def main():
             + '</p>',
             '<p><sub>' + tr('目录中的旧版卡片为历史快照，不代表当前统计。', 'Older cards in the directory are archived snapshots, not current statistics.') + '</sub></p>',
             '</details>',
-            collab_block,
+            collaboration_spread(lang),
             '<p align="center"><sub>' + tr('保持好奇，持续创造。', 'Stay curious. Keep creating.') + ' · <a href="assets/readme/ATTRIBUTION.md">' + tr('素材与致谢', 'Artwork & credits') + '</a></sub></p>',
         ]
         (ROOT / ('README.en.md' if en else 'README.md')).write_text('\n\n'.join(blocks).rstrip() + '\n', encoding='utf-8', newline='\n')
-    print('Generated living-gallery bilingual profiles, pillars, badges, pills and drawers.')
+    print('Generated v6 living-gallery bilingual profiles with 4 Flow spreads + illustrated Atelier closing.')
+
 
 if __name__ == '__main__':
     main()

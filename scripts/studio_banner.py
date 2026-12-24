@@ -34,8 +34,8 @@ def banner(theme):
 {brush_divider(52, 314, 460, 22)}
 <text x="58" y="408" fill="{ink}" font-family="{SERIF}" font-size="42" font-weight="700">浙江大学博士在读</text>
 <text x="60" y="454" fill="{muted}" font-size="23" font-weight="500">PhD student at Zhejiang University</text>
-<text x="58" y="544" fill="{ink}" font-family="{SERIF}" font-size="31" font-weight="600">让 AI 理解物理，让知识看得见。</text>
-<text x="60" y="586" fill="{muted}" font-size="20">Physical AI · Engineering Agents · Visual Stories</text>
+<text x="58" y="544" fill="{ink}" font-family="{SERIF}" font-size="31" font-weight="600">让物理可计算，让思想看得见。</text>
+<text x="60" y="586" fill="{muted}" font-size="19">Ocean World · Assemblies · Computational Worlds</text>
 <line x1="58" y1="678" x2="404" y2="678" stroke="{pill_stroke}" stroke-width="1.2"/>
 <text x="58" y="716" fill="{accent}" font-size="19" font-weight="500">保持好奇，持续创造 · Stay curious.</text>
 </g></g><rect x="1" y="1" width="1438" height="808" rx="30" fill="none" stroke="{frame_stroke}" stroke-width="2"/></svg>'''

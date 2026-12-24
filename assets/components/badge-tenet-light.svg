@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="465" height="46" viewBox="0 0 465 46" role="img" aria-label="04 · EXECUTABLE THOUGHT &amp; DIAGNOSTICS"><g font-family="Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif"><rect x="1" y="1" width="463" height="44" rx="23" fill="#eef2f8" stroke="#c8d6ea" stroke-width="1.5"/><rect x="7" y="5" width="36" height="36" rx="11" fill="#ffffff" stroke="#c8d6ea" stroke-width="1"/><svg  xmlns="http://www.w3.org/2000/svg" viewBox="10 10 80 80" fill="none" role="img" aria-labelledby="tenet-icon-title" x="11" y="9" width="28" height="28">
+  <title id="tenet-icon-title">TENET</title>
+  <defs>
+    <linearGradient id="tenet-ring" x1="16" y1="16" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#385b8f"/>
+      <stop offset="0.52" stop-color="#6084b8"/>
+      <stop offset="1" stop-color="#d49844"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="32" stroke="url(#tenet-ring)" stroke-width="3"/>
+  <ellipse cx="50" cy="50" rx="31" ry="13" transform="rotate(-28 50 50)" stroke="url(#tenet-ring)" stroke-width="2.6"/>
+  <ellipse cx="50" cy="50" rx="31" ry="13" transform="rotate(28 50 50)" stroke="url(#tenet-ring)" stroke-width="2.6"/>
+  <circle cx="50" cy="50" r="5.5" fill="#d49844"/>
+  <circle cx="29" cy="36" r="3" fill="#4f74ab"/>
+  <circle cx="71" cy="64" r="3" fill="#4f74ab"/>
+  <circle cx="71" cy="36" r="3" fill="#d49844"/>
+</svg>
+<text x="54" y="29" fill="#335482" font-size="14" font-weight="700" letter-spacing="1.4">04 · EXECUTABLE THOUGHT &amp; DIAGNOSTICS</text></g></svg>
