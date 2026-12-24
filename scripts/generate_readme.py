@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/components'
 SITE = 'https://rainbowyuyu.github.io/rainbowyuyu/'
 RAW = 'https://raw.githubusercontent.com/rainbowyuyu/rainbowyuyu/main/'
-VER = 'flow-v3'
+VER = 'flow-v4'
 PROJECTS = json.loads((ROOT / 'assets/catalog/projects.json').read_text(encoding='utf-8'))
 
 WORKFLOW_STEPS = {

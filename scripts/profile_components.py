@@ -80,8 +80,8 @@ def identity_pillars(lang, theme, mobile=False):
     ink = '#f0f3ee' if dark else '#193039'
     muted = '#aec0c6' if dark else '#4c626a'
     items = [
-        ('01', 'PHYSICAL AI', '物理智能 · PhysCast' if lang == 'zh' else 'Physics & World Models',
-         '流体尾流预测、条件扩散与可核验物理约束' if lang == 'zh' else 'Wind wakes, conditional diffusion & physical rigor',
+        ('01', 'PHYSICAL AI', '物理智能 · PhysCast' if lang == 'zh' else 'Diffusion Physics · PhysCast',
+         '通用扩散物理引擎、方程先验与可核验约束' if lang == 'zh' else 'Diffusion physics engine, governing priors & rigor',
          '#8cd0e6' if dark else '#26698a'),
         ('02', 'AGENTIC ENGINEERING', '工程智能体 · 万象工坊' if lang == 'zh' else 'Engineering Agents · OmniForge',
          '从自然意图到建模、有限元与拓扑优化闭环' if lang == 'zh' else 'Intent to modeling, FEM & topology optimization',

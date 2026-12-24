@@ -4,19 +4,19 @@
     "name": "PhysCast",
     "en": "PhysCast",
     "tag": "PHYSICAL AI",
-    "zh": "物理约束的生成式风场预测",
-    "title": "Generative wind forecasting, grounded in physics",
-    "desc": "连接 OpenFAST / FAST.Farm、条件扩散预测与独立验证，探索稀疏观测和控制干预下的风场变化。",
-    "en_desc": "Connecting OpenFAST / FAST.Farm, conditional diffusion and independent validation to study wind fields under sparse observations and control interventions.",
+    "zh": "物理约束的通用扩散物理引擎",
+    "title": "A physics-constrained diffusion engine across physical systems",
+    "desc": "以物理方程、稀疏观测与控制干预为条件，构建面向风场、海浪、台风与多物理场演化的扩散物理引擎，连接机理仿真、概率生成与独立验证。",
+    "en_desc": "A general physics-constrained diffusion engine conditioned on governing priors, sparse observations and control interventions—unifying simulation, probabilistic forecasting and independent validation across wind, waves, typhoons and broader physical fields.",
     "status": "研究中 · 源码私有",
     "en_status": "RESEARCH IN PROGRESS · PRIVATE SOURCE",
     "url": "#physcast",
     "repo": null,
-    "detail_html": "<div class=\"project-detail-body\">\n<p class=\"project-status\">\n<span data-en=\"Research in progress · Private source\" data-zh=\"持续研究 · 源码私有\">\n           持续研究 · 源码私有\n          </span>\n</p>\n<p>\n<span data-en=\"Connecting physical simulation, generative forecasting and independent validation to study wind-field responses to control interventions. Reliability and uncertainty matter as much as the prediction.\" data-zh=\"围绕控制干预后的风场响应，将物理仿真、生成式预测与独立验证连接起来。关注模型在什么条件下可靠、何时应表达不确定性。\">\n           围绕控制干预后的风场响应，将物理仿真、生成式预测与独立验证连接起来。关注模型在什么条件下可靠、何时应表达不确定性。\n          </span>\n</p>\n<ol class=\"project-steps\">\n<li>\n<span data-en=\"Observe\" data-zh=\"观测\">\n            观测\n           </span>\n</li>\n<li>\n<span data-en=\"Constrain\" data-zh=\"约束\">\n            约束\n           </span>\n</li>\n<li>\n<span data-en=\"Forecast\" data-zh=\"预测\">\n            预测\n           </span>\n</li>\n<li>\n<span data-en=\"Validate\" data-zh=\"验证\">\n            验证\n           </span>\n</li>\n</ol>\n</div>",
+    "detail_html": "<div class=\"project-detail-body\">\n<p class=\"project-status\">\n<span data-en=\"Research in progress · Private source\" data-zh=\"持续研究 · 源码私有\">\n           持续研究 · 源码私有\n          </span>\n</p>\n<p>\n<span data-en=\"A general physics-constrained diffusion engine extending beyond wind farms to waves, typhoons and coupled physical fields. It connects governing priors, conditional diffusion and independent validation—measuring both predictive fidelity and when uncertainty must be surfaced.\" data-zh=\"不止于单一风场，而是面向多物理系统的通用扩散物理引擎，覆盖风场尾流、海浪破碎波、台风演变与方程条件扩散。将物理先验、条件扩散预测与独立验证连接起来，同等关注预测精度与不确定性边界。\">\n           不止于单一风场，而是面向多物理系统的通用扩散物理引擎，覆盖风场尾流、海浪破碎波、台风演变与方程条件扩散。将物理先验、条件扩散预测与独立验证连接起来，同等关注预测精度与不确定性边界。\n          </span>\n</p>\n<ol class=\"project-steps\">\n<li>\n<span data-en=\"Observe\" data-zh=\"观测\">\n            观测\n           </span>\n</li>\n<li>\n<span data-en=\"Constrain\" data-zh=\"约束\">\n            约束\n           </span>\n</li>\n<li>\n<span data-en=\"Forecast\" data-zh=\"预测\">\n            预测\n           </span>\n</li>\n<li>\n<span data-en=\"Validate\" data-zh=\"验证\">\n            验证\n           </span>\n</li>\n</ol>\n</div>",
     "tags": [
       "Python",
       "PyTorch",
-      "OpenFAST / FAST.Farm"
+      "Diffusion Physics Engine"
     ]
   },
   {
