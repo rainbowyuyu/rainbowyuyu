@@ -80,14 +80,14 @@ def identity_pillars(lang, theme, mobile=False):
     ink = '#f0f3ee' if dark else '#193039'
     muted = '#aec0c6' if dark else '#4c626a'
     items = [
-        ('01', 'PHYSICAL AI', '物理智能 · PhysCast' if lang == 'zh' else 'Diffusion Physics · PhysCast',
-         '通用扩散物理引擎、方程先验与可核验约束' if lang == 'zh' else 'Diffusion physics engine, governing priors & rigor',
+        ('01', 'OCEAN WORLD & DIFFUSION', '海洋世界模型 · OceanForge × PhysCast' if lang == 'zh' else 'Ocean World & Diffusion Physics',
+         '通用扩散物理引擎、海浪/台风/风场与跨尺度潜航' if lang == 'zh' else 'OceanForge.org & PhysCast multi-physics diffusion',
          '#8cd0e6' if dark else '#26698a'),
-        ('02', 'AGENTIC ENGINEERING', '工程智能体 · 万象工坊' if lang == 'zh' else 'Engineering Agents · OmniForge',
-         '从自然意图到建模、有限元与拓扑优化闭环' if lang == 'zh' else 'Intent to modeling, FEM & topology optimization',
+        ('02', 'COMPUTABLE ASSEMBLIES', '可计算构件 · 万象工坊 × 智算视界' if lang == 'zh' else 'Computable Assemblies & Agents',
+         '三维构件编译、可打印性检验、有限元与拓扑优化' if lang == 'zh' else '3D assembly compilation, OmniForge & Wiscomper',
          '#f0b16c' if dark else '#b85c22'),
-        ('03', 'VISUAL SCIENCE', '视觉与科普 · 智算视界' if lang == 'zh' else 'Interactive Visual Science',
-         '将公式、算法与机制化为可交互的动态故事' if lang == 'zh' else 'Turning math, algorithms & research into living stories',
+        ('03', 'COMPUTATIONAL WORLDS', '计算世界与前沿 · TENET × 开源生态' if lang == 'zh' else 'Computational Worlds & Science',
+         '演化可执行思维、神经奇点、技能库与科学影像' if lang == 'zh' else 'TENET, Neural Acupoints, open skills & films',
          '#c9b4f2' if dark else '#6b529e'),
     ]
     if mobile:
@@ -115,6 +115,93 @@ def identity_pillars(lang, theme, mobile=False):
         body += text(x, 82, title, 22, ink, 700, family=SERIF if lang == 'zh' else FONT)
         body += text(x, 108, desc, 15, muted)
     return svg(w, h, 'Physical AI · Agentic Engineering · Visual Science', body)
+
+def research_ecosystem(lang, theme, mobile=False):
+    """Unified poster-style architecture map linking Ocean World Model, Computable Assemblies & Computational Worlds."""
+    dark = theme == 'dark'
+    bg = '#172128' if dark else '#f8f4ea'
+    card_bg = '#1f2b33' if dark else '#ffffff'
+    base_bg = '#223039' if dark else '#efeae0'
+    border = '#2f414b' if dark else '#ded7c6'
+    ink = '#f0f3ee' if dark else '#193039'
+    muted = '#aec0c6' if dark else '#4d636b'
+    quiet = '#859ba3' if dark else '#6b7e84'
+    c1 = '#8cd0e6' if dark else '#26698a'
+    c2 = '#f0b16c' if dark else '#b85c22'
+    c3 = '#c9b4f2' if dark else '#6b529e'
+    c4 = '#94dac2' if dark else '#1f7266'
+    zh = lang == 'zh'
+
+    header = '研究体系与项目关联地图 · 一眼看懂我在做什么' if zh else 'RESEARCH ARCHITECTURE · HOW MY PROJECTS CONNECT'
+    cols = [
+        ('01 · 物理世界底座' if zh else '01 · PHYSICAL WORLD',
+         '海洋世界模型与扩散物理' if zh else 'Ocean World & Diffusion Physics',
+         c1,
+         [('OceanForge (oceanforge.org)', '跨尺度海洋世界交互宣言与实景潜航' if zh else 'Interactive Ocean World Model showcase'),
+          ('PhysCast · 私有源码' if zh else 'PhysCast · Private', '通用扩散物理引擎：风场/海浪/台风/多物理场' if zh else 'General diffusion engine: wind, waves, typhoons')]),
+        ('02 · 工程与构件主干' if zh else '02 · ASSEMBLIES & AGENTS',
+         '可计算构件与工程智能体' if zh else 'Computable Assemblies & Agents',
+         c2,
+         [('OmniForge · 万象工坊 (私有)' if zh else 'OmniForge · Private', '主控工作台 · 可打印构件 · FEM/拓扑优化' if zh else 'Host workbench · printability · FEM/topology'),
+          ('Wiscomper · 智算视界 (开源)' if zh else 'Wiscomper · Open Source', '三维场景构件编译与交互可视化 (wiscomper.com)' if zh else '3D assembly compiler & visual world (wiscomper.com)')]),
+        ('03 · 计算世界前沿' if zh else '03 · COMPUTATIONAL WORLDS',
+         '演化思维与机理诊断' if zh else 'Executable Thought & Diagnostics',
+         c3,
+         [('TENET / Genesis · 私有' if zh else 'TENET / Genesis · Private', '演化可执行思维网络 · 权重分解与可复核重算' if zh else 'Evolving executable thought & reproducible audits'),
+          ('Neural Acupoints · 私有' if zh else 'Neural Acupoints · Private', '基础模型非局部稳态奇点与概率演化诊断' if zh else 'Non-local control singularities & hallucination dynamics')]),
+    ]
+    base_title = '开源工具与科学表达底座 · OPEN TOOLS & SCIENCE COMMUNICATION' if zh else 'OPEN-SOURCE TOOLCHAIN & SCIENCE COMMUNICATION'
+    base_items = ('rainbow-skill（工程与科研技能库） · ai_engineer（计算设计后端） · Manim Extend（动画组件） · AI 进化史 · B站硬核科普'
+                  if zh else
+                  'rainbow-skill (AI/research skills) · ai_engineer (FEM backend) · Manim Extend · Evolution of AI · Bilibili Science Films')
+
+    if mobile:
+        w, h = 640, 620
+        body = f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="26" fill="{bg}" stroke="{border}" stroke-width="2"/>'
+        body += text(28, 42, header, 16, quiet, 700, spacing='1.2')
+        y = 62
+        for tag, title, col, subs in cols:
+            body += f'<rect x="24" y="{y}" width="{w-48}" height="140" rx="18" fill="{card_bg}" stroke="{border}" stroke-width="1.4"/>'
+            body += f'<rect x="24" y="{y}" width="8" height="140" rx="4" fill="{col}"/>'
+            body += text(46, y + 26, tag, 13, col, 700, spacing='1.2')
+            body += text(46, y + 52, title, 21, ink, 700, family=SERIF if zh else FONT)
+            for j, (sn, sd) in enumerate(subs):
+                sy = y + 82 + j * 30
+                body += text(46, sy, f'▸ {sn}', 14.5, ink, 600)
+                body += text(46, sy + 16, sd, 12.5, muted)
+            y += 152
+        body += f'<rect x="24" y="{y+4}" width="{w-48}" height="82" rx="16" fill="{base_bg}" stroke="{border}" stroke-width="1.2"/>'
+        body += f'<rect x="24" y="{y+4}" width="8" height="82" rx="4" fill="{c4}"/>'
+        body += text(46, y + 28, base_title, 12.5, c4, 700, spacing='1.0')
+        for i, ln in enumerate(lines(base_items, 38 if zh else 58)[:2]):
+            body += text(46, y + 52 + i * 20, ln, 13, muted)
+        return svg(w, h, header, body)
+
+    w, h = 1200, 326
+    body = f'<rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="28" fill="{bg}" stroke="{border}" stroke-width="2"/>'
+    body += text(34, 42, header, 14.5, quiet, 700, spacing='1.5')
+    card_w = 356
+    gap = 32
+    start_x = 34
+    for idx, (tag, title, col, subs) in enumerate(cols):
+        x = start_x + idx * (card_w + gap)
+        body += f'<rect x="{x}" y="60" width="{card_w}" height="176" rx="20" fill="{card_bg}" stroke="{border}" stroke-width="1.4"/>'
+        body += f'<rect x="{x+20}" y="60" width="72" height="4" rx="2" fill="{col}"/>'
+        body += text(x + 20, 86, tag, 12.5, col, 700, spacing='1.3')
+        body += text(x + 20, 114, title, 20, ink, 700, family=SERIF if zh else FONT)
+        for j, (sn, sd) in enumerate(subs):
+            sy = 148 + j * 44
+            body += text(x + 20, sy, f'▸ {sn}', 14.5, ink, 650)
+            body += text(x + 32, sy + 20, sd, 12.5, muted)
+        if idx < 2:
+            ax = x + card_w + 5
+            body += text(ax, 152, '⇄', 20, quiet, 700)
+    # Bottom open-source & communication foundation bar
+    body += f'<rect x="34" y="252" width="{w-68}" height="52" rx="16" fill="{base_bg}" stroke="{border}" stroke-width="1.2"/>'
+    body += f'<rect x="34" y="252" width="8" height="52" rx="4" fill="{c4}"/>'
+    body += text(54, 273, base_title, 12, c4, 700, spacing='1.2')
+    body += text(54, 294, base_items, 13.5, muted)
+    return svg(w, h, header, body)
 
 def project_badge(p, index_label, theme):
     """Compact crisp project emblem + index + domain pill for live homepage spreads."""
@@ -253,6 +340,8 @@ def generate():
                 suffix = '-mobile' if mobile else ''
                 (OUT / f'identity-pillars-{lang}{suffix}-{theme}.svg').write_text(
                     identity_pillars(lang, theme, mobile), encoding='utf-8')
+                (OUT / f'ecosystem-{lang}{suffix}-{theme}.svg').write_text(
+                    research_ecosystem(lang, theme, mobile), encoding='utf-8')
                 for p in projects:
                     (OUT / f'project-{p["slug"]}-{lang}{suffix}-{theme}.svg').write_text(
                         project_card(p, lang, theme, mobile), encoding='utf-8')
