@@ -3,7 +3,10 @@ from pathlib import Path
 import base64
 import io
 from functools import lru_cache
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 ROOT = Path(__file__).resolve().parents[1]
 ICONS = ROOT / 'assets/components/icons'
@@ -21,7 +24,7 @@ TOOL_ICONS = {
 @lru_cache(maxsize=256)
 def data_uri(name, max_w=None, max_h=None):
     src = ICONS / (name + '.png')
-    if max_w is None:
+    if max_w is None or Image is None:
         return 'data:image/png;base64,' + base64.b64encode(src.read_bytes()).decode('ascii')
     im = Image.open(src).convert('RGBA')
     target_w = min(im.width, int(max_w))
