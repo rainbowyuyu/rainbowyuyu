@@ -1,24 +1,19 @@
 name: Warm Cloudflare & GitHub Edge Cache
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'README.md'
-      - 'README.en.md'
-      - 'assets/**'
-      - 'github-metrics/**'
-      - 'profile-3d-contrib/**'
-      - 'profile-snake-contrib/**'
+  workflow_run:
+    workflows: ["Deploy Profile Pages"]
+    types: [completed]
   workflow_dispatch:
 
 jobs:
   warm-cache:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Wait briefly for Pages & CDN origin propagation
-        run: sleep 25
+      - name: Wait briefly for Pages propagation
+        run: sleep 10
       - name: Warm Cloudflare Edge CDN and GitHub Profile cache
         run: |
           python3 - <<'PY'
