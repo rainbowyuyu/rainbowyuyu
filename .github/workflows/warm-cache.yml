@@ -1,0 +1,63 @@
+name: Warm Cloudflare & GitHub Edge Cache
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'README.en.md'
+      - 'assets/**'
+      - 'github-metrics/**'
+      - 'profile-3d-contrib/**'
+      - 'profile-snake-contrib/**'
+  workflow_dispatch:
+
+jobs:
+  warm-cache:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait briefly for Pages & CDN origin propagation
+        run: sleep 25
+      - name: Warm Cloudflare Edge CDN and GitHub Profile cache
+        run: |
+          python3 - <<'PY'
+          import re, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+
+          urls = set()
+          for fname in ("README.md", "README.en.md"):
+              p = Path(fname)
+              if p.exists():
+                  for u in re.findall(r'https://cdn\.oceanforge\.org/[^\s"\'<>]+', p.read_text(encoding="utf-8")):
+                      urls.add(u)
+
+          def warm(u):
+              try:
+                  req = urllib.request.Request(u, headers={"User-Agent": "rainbowyuyu-warmer/1.0"})
+                  with urllib.request.urlopen(req, timeout=15) as r:
+                      r.read()
+                      return (r.status, r.headers.get("X-Rainbow-Cache", ""), u)
+              except Exception as e:
+                  return (0, str(e), u)
+
+          with ThreadPoolExecutor(max_workers=8) as ex:
+              results = list(ex.map(warm, sorted(urls)))
+
+          ok = sum(1 for s, _, _ in results if s == 200)
+          fail = [(s, c, u) for s, c, u in results if s != 200]
+          print(f"Warmed {ok}/{len(results)} Cloudflare CDN assets.")
+          for item in fail[:10]:
+              print("  FAIL:", item)
+
+          # Also touch GitHub profile page once so GitHub Camo warms up
+          for page in ("https://github.com/rainbowyuyu", "https://rainbowyuyu.github.io/rainbowyuyu/"):
+              try:
+                  req = urllib.request.Request(page, headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req, timeout=15) as r:
+                      r.read()
+                      print(f"Warmed page {page} -> HTTP {r.status}")
+              except Exception as e:
+                  print(f"Page warm skip {page}: {e}")
+          PY

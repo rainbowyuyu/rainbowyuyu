@@ -9,8 +9,8 @@ from studio_banner import write_static_banners
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/components'
 SITE = 'https://rainbowyuyu.github.io/rainbowyuyu/'
-RAW = 'https://raw.githubusercontent.com/rainbowyuyu/rainbowyuyu/main/'
-VER = 'flow-v6'
+RAW = 'https://cdn.oceanforge.org/'
+VER = 'cf-v7'
 PROJECTS = json.loads((ROOT / 'assets/catalog/projects.json').read_text(encoding='utf-8'))
 
 WORKFLOW_STEPS = {
@@ -27,7 +27,7 @@ WORKFLOW_STEPS = {
 
 
 def source(path):
-    return RAW + path if '?v=' in path else path
+    return path if path.startswith(('http://', 'https://')) else RAW + path
 
 
 def picture(dark, light, alt, width=None, height=None):
@@ -342,7 +342,7 @@ def main():
             landscape(),
             '<details>',
             drawer('activity', '贡献动画与更多记录', 'Contribution motion & more records', lang),
-            '<picture><source media="(prefers-color-scheme: dark)" srcset="profile-snake-contrib/github-contribution-grid-snake-dark.svg"/><img src="profile-snake-contrib/github-contribution-grid-snake.svg" width="100%" alt="Animated contribution snake"/></picture>',
+            '<picture><source media="(prefers-color-scheme: dark)" srcset="' + source('profile-snake-contrib/github-contribution-grid-snake-dark.svg') + '"/><img src="' + source('profile-snake-contrib/github-contribution-grid-snake.svg') + '" width="100%" alt="Animated contribution snake"/></picture>',
             '<p>' + metric('calendar.full', 'Contribution calendar', '100%') + '</p>',
             '<p>' + metric('activity', 'Recent public activity', '100%') + '</p>',
             '</details>',

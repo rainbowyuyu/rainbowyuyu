@@ -441,4 +441,25 @@ window.addEventListener('rainbow-motion', () => {
 setThemePreference(themeChoice, false);
 setLanguage(lang);
 updateProgress();
+
+/* Silent exponential-backoff retry for transient image hiccups + Service Worker cache */
+qa('img').forEach(img => {
+  img.addEventListener('error', () => {
+    const tries = Number(img.dataset.retryCount || 0);
+    if (tries >= 2) return;
+    const raw = img.getAttribute('src');
+    if (!raw || raw.startsWith('data:')) return;
+    img.dataset.retryCount = String(tries + 1);
+    setTimeout(() => {
+      const sep = raw.includes('?') ? '&' : '?';
+      img.src = raw.replace(/([?&])_r=\d+/, '') + sep + '_r=' + (tries + 1);
+    }, 600 * (tries + 1));
+  });
+});
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+  });
+}
 })();
